@@ -133,7 +133,6 @@ class StatementInfoTest extends DebugTestFramework
                                 {"key": "value"},
                                 {"key": "type"}
                             ],
-                            "haveObjectRow": false,
                             "sortable": true
                         },
                         "rows": [
@@ -284,7 +283,6 @@ EOD;
                                 {"key": "value"},
                                 {"key": "type"}
                             ],
-                            "haveObjectRow": false,
                             "sortable": true
                         },
                         "rows": [

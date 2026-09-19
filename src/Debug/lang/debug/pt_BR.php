@@ -1,4 +1,4 @@
-<?php
+<?php // @phpcs:ignore SlevomatCodingStandard.Files.FileLength.FileTooLong
 
 return array(
     'abs.max-depth' => 'PROFUNDIDADE MÁXIMA',
@@ -254,6 +254,7 @@ return array(
     'word.environment' => 'ambiente',
     'word.error' => 'Erro',
     'word.excluded' => 'excluído',
+    'word.functions' => 'funções',
     'word.limit' => 'limite',
     'word.locale' => 'localidade',
     'word.no' => 'não',

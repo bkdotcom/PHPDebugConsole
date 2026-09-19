@@ -2,68 +2,27 @@
 
 namespace bdk\Debug\Collector;
 
-use bdk\Debug;
 use bdk\Debug\Collector\SimpleCache\CallInfo;
-use bdk\Proxy\ListenerInterface;
 use bdk\PubSub\Event;
-use Exception;
-use Psr\SimpleCache\CacheInterface;
 use RuntimeException;
 use Traversable;
 
 /**
  * Listener for SimpleCache proxy
  */
-class SimpleCacheProxyListener implements ListenerInterface
+class SimpleCacheProxyListener extends AbstractProxyListener
 {
-    /** @var array arguments passed to method */
-    private $arguments = [];
-
-    /** @var Debug */
-    private $debug;
-
-    /** @var Exception|null */
-    private $exception = null;
-
-    /** @var string */
-    private $icon = ':cache:';
-
-    /** @var array */
-    private $initValues = array();
-
     /** @var list<CallInfo> */
     protected $loggedActions = array();
 
-    /** @var CacheInterface */
-    private $proxy;
-
-    /** @var mixed method return value */
-    private $result = null;
-
-    /** @var CacheInterface */
-    private $subject;
-
-    /**
-     * Constructor
-     *
-     * @param Debug|null $debug (optional) $debug instance
-     */
-    public function __construct($debug = null)
-    {
-        $channelKey = 'SimpleCache';
-        $channelOptions = array(
-            'channelIcon' => $this->icon,
-            'channelname' => 'SimpleCache',
-        );
-
-        if (!$debug) {
-            $debug = Debug::getChannel($channelKey, $channelOptions);
-        } elseif ($debug === $debug->rootInstance) {
-            $debug = $debug->getChannel($channelKey, $channelOptions);
-        }
-
-        $this->debug = $debug;
-    }
+    /** @var array<string,mixed> */
+    protected $options = array(
+        'channelKey' => 'SimpleCache',
+        'channelOptions' => array(
+            'channelIcon' => ':cache:',
+            'channelName' => 'SimpleCache',
+        ),
+    );
 
     /**
      * {@inheritDoc}
@@ -82,16 +41,6 @@ class SimpleCacheProxyListener implements ListenerInterface
     }
 
     /**
-     * {@inheritDoc}
-     */
-    public function init($subject, $proxy)
-    {
-        $this->subject = $subject;
-        $this->proxy = $proxy;
-        $this->debug->eventManager->subscribe(Debug::EVENT_OUTPUT, [$this, 'onDebugOutput'], 1);
-    }
-
-    /**
      * Debug::EVENT_OUTPUT subscriber
      *
      * @param Event $event Event instance
@@ -105,7 +54,7 @@ class SimpleCacheProxyListener implements ListenerInterface
         $debug->groupCollapsed(
             'SimpleCache info',
             $debug->meta(array(
-                'icon' => $this->icon,
+                'icon' => $this->options['channelOptions']['channelIcon'],
                 'level' => 'info',
             ))
         );
@@ -229,7 +178,7 @@ class SimpleCacheProxyListener implements ListenerInterface
             $errMessage,
             $this->debug->meta(array(
                 'glue' => ' ',
-                'icon' => $this->icon,
+                'icon' => $this->options['channelOptions']['channelIcon'],
             )),
         ];
         $args = \array_filter($args);

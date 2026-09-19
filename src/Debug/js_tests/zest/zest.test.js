@@ -49,9 +49,9 @@ describe('Zest function', () => {
   });
 
   test('selector returns MicroDom', () => {
-    document.body.innerHTML = '<div class="findme"></div>';
-    const dom = zest('.findme');
-    expect(dom[0].classList.contains('findme')).toBe(true);
+    document.body.innerHTML = '<div class="find_me"></div>';
+    const dom = zest('.find_me');
+    expect(dom[0].classList.contains('find_me')).toBe(true);
   });
 
   test('MicroDom returns MicroDom', () => {

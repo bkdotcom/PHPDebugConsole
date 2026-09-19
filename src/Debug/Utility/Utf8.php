@@ -225,11 +225,11 @@ class Utf8
      */
     private static function toUtf8Unknown($str)
     {
-        $strConv = \iconv('Windows-1252', 'UTF-8', $str);
-        if ($strConv === false) {
-            $strConv = \htmlentities($str, ENT_COMPAT);
-            $strConv = \html_entity_decode($strConv, ENT_COMPAT, 'UTF-8');
+        $strUtf8 = \iconv('Windows-1252', 'UTF-8', $str);
+        if ($strUtf8 === false) {
+            $strUtf8 = \htmlentities($str, ENT_COMPAT);
+            $strUtf8 = \html_entity_decode($strUtf8, ENT_COMPAT, 'UTF-8');
         }
-        return $strConv;
+        return $strUtf8;
     }
 }

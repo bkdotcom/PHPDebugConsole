@@ -315,7 +315,7 @@ class LogRequestTest extends DebugTestFramework
                                 ),
                                 array('key' => \bdk\Table\Factory::KEY_SCALAR),
                             ],
-                            'haveObjectRow' => false,
+                            // 'haveObjectRow' => false,
                             'sortable' => true,
                         ),
                         'rows' => [
@@ -370,7 +370,7 @@ class LogRequestTest extends DebugTestFramework
                                 ),
                                 array('key' => \bdk\Table\Factory::KEY_SCALAR),
                             ],
-                            'haveObjectRow' => false,
+                            // 'haveObjectRow' => false,
                             'sortable' => true,
                         ),
                         'rows' => [

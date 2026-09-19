@@ -11,6 +11,7 @@
 namespace bdk\Debug\Plugin;
 
 use bdk\Debug;
+use bdk\Debug\Collector\HttpMessageLogger;
 use bdk\HttpMessage\Utility\ContentType;
 use bdk\HttpMessage\Utility\Stream as StreamUtility;
 use bdk\PubSub\Event;
@@ -22,6 +23,9 @@ use bdk\PubSub\SubscriberInterface;
  */
 class LogRequest extends AbstractLogReqRes implements SubscriberInterface
 {
+    /** @var HttpMessageLogger|null */
+    private $httpMessageLogger;
+
     /**
      * Constructor
      *
@@ -65,6 +69,8 @@ class LogRequest extends AbstractLogReqRes implements SubscriberInterface
             return;
         }
         $this->debug = $this->debug->rootInstance->getChannel($this->cfg['channelKey'], $this->cfg['channelOptions']);
+        $this->httpMessageLogger = new HttpMessageLogger($this->debug);
+
         $collectWas = $this->debug->setCfg('collect', true);
         $this->debug->log($this->debug->i18n->trans('request'), $this->debug->meta(array(
             'attribs' => array( 'style' => $this->headerStyle ),
@@ -83,6 +89,8 @@ class LogRequest extends AbstractLogReqRes implements SubscriberInterface
         $this->logPostOrInput();
         $this->logFiles();
         $this->debug->setCfg('collect', $collectWas, Debug::CONFIG_NO_RETURN);
+
+        $this->httpMessageLogger = null;
     }
 
     /**
@@ -162,22 +170,19 @@ class LogRequest extends AbstractLogReqRes implements SubscriberInterface
         }
         $request = $this->debug->serverRequest;
         $method = $request->getMethod();
-        $mediaTypeUser = (string) $request->getMediaType();
-        $mediaType = $this->detectContentType(
-            StreamUtility::getContents($request->getBody()),
-            $mediaTypeUser
-        );
+        $contentTypeMessage = (string) $request->getMediaType(); // we know request is ServerRequestExtended
+        $contentTypeDetected = $this->detectContentType($request);
         $parsedBody = $request->getParsedBody();
-        $this->assertCorrectContentType($mediaType, $mediaTypeUser, $method);
+        $this->assertCorrectContentType($contentTypeDetected, $contentTypeMessage, $method);
         if (
             $method === 'POST'
-            && \in_array($mediaType, [ContentType::FORM, ContentType::FORM_MULTIPART], true)
+            && \in_array($contentTypeDetected, [ContentType::FORM, ContentType::FORM_MULTIPART], true)
             && $parsedBody
         ) {
             $this->debug->log('$_POST', $parsedBody, $this->debug->meta('redact'));
             return;
         }
-        $this->logInput($method, $mediaType);
+        $this->logInput($method, $contentTypeDetected);
     }
 
     /**
@@ -216,23 +221,10 @@ class LogRequest extends AbstractLogReqRes implements SubscriberInterface
         if ($this->debug->getCfg('logRequestInfo.headers', Debug::CONFIG_DEBUG) === false) {
             return;
         }
-        $headers = $this->debug->serverRequest->getHeaders();
-        $headers = $this->debug->redactHeaders($headers);
-        $headers = \array_map(function ($vals) {
-            $val = \join(', ', $vals);
-            if (\is_numeric($val)) {
-                $val = $this->debug->abstracter->crateWithVals($val, array(
-                    'attribs' => array(
-                        'class' => 'text-left',
-                    ),
-                ));
-            }
-            return $val;
-        }, $headers);
-        if ($headers) {
-            \ksort($headers, SORT_NATURAL);
-            $this->debug->table($this->debug->i18n->trans('request.headers'), $headers);
+        if (!$this->debug->serverRequest->getHeaders()) {
+            return;
         }
+        $this->httpMessageLogger->logHeaders($this->debug->serverRequest, true);
     }
 
     /**

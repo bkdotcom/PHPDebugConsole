@@ -32,8 +32,8 @@ class EventsSubscriber
      * Constructor
      *
      * @param Debug|null $debug (optional) Specify Debug instance
-     *                            if not passed, will create PDO channel on singleton instance
-     *                            if root channel is specified, will create a PDO channel
+     *                            if not passed, will create events channel on singleton instance
+     *                            if root channel is specified, will create a events channel
      *
      * @SuppressWarnings(PHPMD.StaticAccess)
      */

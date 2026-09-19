@@ -19,7 +19,7 @@ use bdk\Debug\Abstraction\Abstracter;
 /**
  * Web-browser/javascript like console class for PHP
  *
- * @method static $this alert(string $message, string $level = error, bool $dismissible = false)
+ * @method static $this alert(...$args)
  * @method static $this assert(bool $assertion, mixed ...$msg = null)
  * @method static $this clear(int $bitmask = bdk\Debug::CLEAR_LOG)
  * @method static $this count($label = null, int $flags = null)
@@ -273,8 +273,8 @@ class Debug extends AbstractDebug
      */
     public function __construct(array $cfg = array())
     {
-        $this->cfg['errorMask'] = E_ERROR | E_PARSE | E_COMPILE_ERROR | E_CORE_ERROR
-            | E_WARNING | E_USER_ERROR | E_RECOVERABLE_ERROR;
+        $this->cfg['errorMask'] = E_ERROR | E_PARSE | E_COMPILE_ERROR
+            | E_CORE_ERROR | E_USER_ERROR | E_RECOVERABLE_ERROR;
         parent::__construct($cfg);
     }
 

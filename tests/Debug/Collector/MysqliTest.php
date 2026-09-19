@@ -14,6 +14,7 @@ use bdk\Test\Debug\DebugTestFramework;
  * @covers \bdk\Debug\Abstraction\AbstractObject
  * @covers \bdk\Debug\Abstraction\Object\Subscriber
  * @covers \bdk\Debug\Collector\MySqli
+ * @covers \bdk\Debug\Collector\AbstractProxyListener
  * @covers \bdk\Debug\Collector\MySqliProxyListener
  * @covers \bdk\Debug\Collector\MySqli\MySqliStmt
  * @covers \bdk\Debug\Collector\StatementInfo
@@ -381,7 +382,6 @@ EOD;
                                 { "key": "value" },
                                 { "key": "type" }
                             ],
-                            "haveObjectRow": false,
                             "sortable": true
                         },
                         "rows": [

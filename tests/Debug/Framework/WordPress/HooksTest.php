@@ -113,7 +113,6 @@ class HooksTest extends DebugTestFramework
                             ),
                             array('key' => 'count'),
                         ],
-                        'haveObjectRow' => false,
                         'sortable' => true,
                     ),
                     'rows' => [

@@ -25,7 +25,7 @@ use bdk\Debug\Dump\Html\Table;
  * Dump val as HTML
  *
  * @property HtmlObject $object lazy-loaded HtmlObject... only loaded if dumping an object
- * @property HtmlTable  $table  lazy-loaded HtmlTable... only loaded if outputting a table
+ * @property Table      $table  lazy-loaded HtmlTable... only loaded if outputting a table
  */
 class Value extends BaseValue
 {
@@ -228,7 +228,7 @@ class Value extends BaseValue
         if ($this->optionGet('tagName') !== 'td') {
             $this->optionSet('tagName', null);
         }
-        return '<span class="t_type">callable</span> '
+        return (!$abs['hideType'] ? '<span class="t_type">callable</span> ' : '')
             . '<span class="t_identifier" data-type-more="callable">'
             . $this->markupIdentifier($abs['value'], Type::TYPE_IDENTIFIER_METHOD)
             . '</span>';

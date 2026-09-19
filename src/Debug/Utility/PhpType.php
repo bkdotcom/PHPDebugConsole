@@ -21,6 +21,12 @@ use UnitEnum;
  */
 class PhpType
 {
+    const IS_CALLABLE_ARRAY_ONLY = 1;
+    const IS_CALLABLE_OBJ_ONLY = 2;
+    const IS_CALLABLE_SYNTAX_ONLY = 4;
+    const IS_CALLABLE_NO_CALL = 8; // don't test for __call / __callStatic methods
+    const ENUM_AS_OBJECT = 16; // getDebugType treat enum as plain object (vs returning class::name)
+
     /**
      * Assert that a value is of specified type
      *
@@ -64,7 +70,7 @@ class PhpType
      *
      * like php's `get_debug_type`, but will return
      *  - 'callable' for callable array
-     *  - enumClass::name for enums (unless Php::ENUM_AS_OBJECT flag passed)
+     *  - enumClass::name for enums (unless Php::ENUM_AS_OBJECT opt/flag passed)
      *
      * @param mixed $val      The value being type checked
      * @param int   $opts     Bitmask of ENUM_AS_OBJECT flag
@@ -165,12 +171,12 @@ class PhpType
         if (\is_array($val)) {
             return self::isCallableArray($val, $opts);
         }
-        if ($opts & Php::IS_CALLABLE_ARRAY_ONLY) {
+        if ($opts & self::IS_CALLABLE_ARRAY_ONLY) {
             return false;
         }
         $syntaxOnly = \is_string($val) && \preg_match('/(::|\\\)/', $val) !== 1
             ? false // string without namespace: do a full check
-            : ($opts & Php::IS_CALLABLE_SYNTAX_ONLY) === Php::IS_CALLABLE_SYNTAX_ONLY;
+            : ($opts & self::IS_CALLABLE_SYNTAX_ONLY) === self::IS_CALLABLE_SYNTAX_ONLY;
         return \is_callable($val, $syntaxOnly);
     }
 
@@ -253,7 +259,7 @@ class PhpType
         if (\is_object($val[0])) {
             return self::isCallableArrayObj($val, $opts);
         }
-        return $opts & Php::IS_CALLABLE_OBJ_ONLY
+        return $opts & self::IS_CALLABLE_OBJ_ONLY
             ? false
             : self::isCallableArrayString($val, $opts);
     }
@@ -268,13 +274,13 @@ class PhpType
      */
     private static function isCallableArrayObj(array $val, $opts)
     {
-        if ($opts & Php::IS_CALLABLE_SYNTAX_ONLY) {
+        if ($opts & self::IS_CALLABLE_SYNTAX_ONLY) {
             return true;
         }
         if (\method_exists($val[0], $val[1])) {
             return true;
         }
-        return $opts & Php::IS_CALLABLE_NO_CALL
+        return $opts & self::IS_CALLABLE_NO_CALL
             ? false
             : \method_exists($val[0], '__call');
     }
@@ -289,7 +295,7 @@ class PhpType
      */
     private static function isCallableArrayString(array $val, $opts)
     {
-        if ($opts & Php::IS_CALLABLE_SYNTAX_ONLY) {
+        if ($opts & self::IS_CALLABLE_SYNTAX_ONLY) {
             // is_callable syntaxOnly only tested if 1st val is obj or string
             //    we'll test that string is a valid label
             $regexClass = '/^(\\\\?[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff]*)+$/';
@@ -302,7 +308,7 @@ class PhpType
         if (\method_exists($val[0], $val[1])) {
             return true;
         }
-        return $opts & Php::IS_CALLABLE_NO_CALL
+        return $opts & self::IS_CALLABLE_NO_CALL
             ? false
             : \method_exists($val[0], '__callStatic');
     }

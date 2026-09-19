@@ -20,10 +20,10 @@ use InvalidArgumentException;
 trait StringUtilHelperTrait
 {
     /** @var array|object Interpolation context*/
-    private static $interpContext = array();
+    private static $interpolationContext = array();
 
     /** @var bool */
-    private static $interpIsArrayAccess = false;
+    private static $interpolationIsArrayAccess = false;
 
     /**
      * Typecast values for comparison like Php 8 does it
@@ -213,9 +213,9 @@ trait StringUtilHelperTrait
         $path = \array_filter(\preg_split('#[\./]#', $placeholder), 'strlen');
         $key0 = $path[0];
         $noValue = "\x00noValue\x00";
-        $val = self::$interpIsArrayAccess
-            ? (\array_key_exists($key0, self::$interpContext) ? self::$interpContext[$key0] : $noValue)
-            : (isset(self::$interpContext->{$key0}) ? self::$interpContext->{$key0} : $noValue);
+        $val = self::$interpolationIsArrayAccess
+            ? (\array_key_exists($key0, self::$interpolationContext) ? self::$interpolationContext[$key0] : $noValue)
+            : (isset(self::$interpolationContext->{$key0}) ? self::$interpolationContext->{$key0} : $noValue);
         if (\count($path) > 1) {
             $val = ArrayUtil::pathGet($val, \array_slice($path, 1), $noValue);
         }

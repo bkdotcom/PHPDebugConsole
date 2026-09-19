@@ -260,7 +260,7 @@ return array (
                                 'key' => 'population',
                             ),
                         ),
-                        'haveObjectRow' => false,
+                        // 'haveObjectRow' => false,
                         'sortable' => true,
                     ),
                     'rows' => array(

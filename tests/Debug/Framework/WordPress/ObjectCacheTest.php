@@ -100,7 +100,6 @@ class ObjectCacheTest extends DebugTestFramework
                                     'key' => 'size',
                                 ),
                             ],
-                            'haveObjectRow' => false,
                             'sortable' => true,
                         ),
                         'rows' => [

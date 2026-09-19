@@ -14,6 +14,7 @@ use bdk\Test\Debug\DebugTestFramework;
 /**
  * PHPUnit tests for Debug class
  *
+ * @covers \bdk\Debug\Collector\AbstractProxyListener
  * @covers \bdk\Debug\Collector\Pdo
  * @covers \bdk\Debug\Collector\PdoProxyListener
  * @covers \bdk\Debug\Collector\Pdo\Statement
@@ -206,7 +207,7 @@ EOD;
                                 array('key' => 'value'),
                                 array('key' => 'type'),
                             ),
-                            'haveObjectRow' => false,
+                            // 'haveObjectRow' => false,
                             'sortable' => true,
                         ),
                         'rows' => [

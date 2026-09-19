@@ -54,10 +54,10 @@ class Utility
     {
         $caughtException = null;
         $return = null;
-        \set_error_handler(static function ($errNo, $errStr, $errFile, $errLine) use (&$caughtException) {
+        \set_error_handler(static function ($errNo, $errStr, $file, $line) use (&$caughtException) {
             $isError = \in_array($errNo, [E_USER_ERROR, E_RECOVERABLE_ERROR], true);
             if ($isError && $caughtException === null) {
-                $caughtException = new ErrorException($errStr, 0, $errNo, $errFile, $errLine);
+                $caughtException = new ErrorException($errStr, 0, $errNo, $file, $line);
             }
             return true;
         }, E_ALL);

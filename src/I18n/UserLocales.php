@@ -14,7 +14,7 @@ use bdk\I18n;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Get user prefered locales via ServerRequest and I18n config
+ * Get user preferred locales via ServerRequest and I18n config
  */
 class UserLocales
 {

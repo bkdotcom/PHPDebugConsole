@@ -169,7 +169,7 @@ class ObjectBuilder
             return $this->getParamTypesPhpDoc($refParam);
         }
         // ReflectionUnionType:  php 8.0
-        // ReflectionIntersecionType:  php 8.1
+        // ReflectionIntersectionType:  php 8.1
         $refTypes = $refType instanceof ReflectionUnionType || $refType instanceof ReflectionIntersectionType
             ? $refType->getTypes()
             : [$refType];
@@ -230,9 +230,9 @@ class ObjectBuilder
     }
 
     /**
-     * Determine fully qualified classname from name specofied in phpDoc
+     * Determine fully qualified classname from name specified in phpDoc
      *
-     * @param string              $type     clasaname
+     * @param string              $type     classname
      * @param ReflectionParameter $refParam ReflectionParameter instance
      *
      * @return string

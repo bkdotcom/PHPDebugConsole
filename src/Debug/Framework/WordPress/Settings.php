@@ -262,7 +262,7 @@ class Settings extends AbstractComponent implements AssetProviderInterface, Subs
     }
 
     /**
-     * Inititalize ControlBuilder
+     * Initialize ControlBuilder
      *
      * @return void
      */

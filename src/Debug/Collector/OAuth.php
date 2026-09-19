@@ -30,7 +30,7 @@ class OAuth extends \OAuthProxy
      * @param string     $consumerSecret  The consumer secret provided by the service provide
      * @param string     $signatureMethod (OAUTH_SIG_METHOD_HMACSHA1) defines which signature method to use
      * @param int        $authType        (OAUTH_AUTH_TYPE_AUTHORIZATION) defines how to pass the OAuth parameters to a consumer
-     * @param Debug|null $debug           (optional) $debug instance
+     * @param Debug|null $debug           (optional) Debug instance
      */
     public function __construct($consumerKey, $consumerSecret, $signatureMethod = OAUTH_SIG_METHOD_HMACSHA1, $authType = OAUTH_AUTH_TYPE_AUTHORIZATION, $debug = null)
     {

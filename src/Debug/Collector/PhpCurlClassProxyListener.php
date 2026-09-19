@@ -4,26 +4,23 @@ namespace bdk\Debug\Collector;
 
 use bdk\Debug;
 use bdk\Debug\Abstraction\Type;
-use bdk\Proxy\ListenerInterface;
-use Curl\Curl;
 use ReflectionObject;
 
 /**
  * Listener for PhpCurlClass proxy
  */
-class PhpCurlClassProxyListener implements ListenerInterface
+class PhpCurlClassProxyListener extends AbstractProxyListener
 {
     /** @var array curl options */
     private $curlOptions = array();
 
-    /** @var Debug */
-    private $debug;
-
     /** @var array<string,mixed> */
-    private $debugOptions = array(
-        'channelIcon' => ':send-receive:',
+    protected $options = array(
         'channelKey' => 'Curl',
-        'channelName' => 'Curl',
+        'channelOptions' => array(
+            'channelIcon' => ':send-receive:',
+            'channelName' => 'Curl',
+        ),
         'inclInfo' => false,
         'inclOptions' => false,
         'inclRequestBody' => false,
@@ -32,17 +29,8 @@ class PhpCurlClassProxyListener implements ListenerInterface
         'verbose' => false,
     );
 
-    /** @var Exception|null */
-    private $exception = null;
-
-    /** @var array */
-    private $initValues = array();
-
     /** @var array<int,list<string>> constant value to array of names */
     private static $optionConstants = array();
-
-    /** @var Curl */
-    private $proxy;
 
     /** @var string */
     private $rawRequestHeaders = '';
@@ -50,32 +38,8 @@ class PhpCurlClassProxyListener implements ListenerInterface
     /** @var array<string,\Reflector> */
     private $reflection = array();
 
-    /** @var Curl */
-    private $subject;
-
     /** @var string|null */
     private $verboseOutput = null;
-
-    /**
-     * Constructor
-     *
-     * @param array      $debugOptions (optional) debug options
-     * @param Debug|null $debug        (optional) $debug instance
-     */
-    public function __construct(array $debugOptions = array(), $debug = null)
-    {
-        $this->debugOptions = \array_merge($this->debugOptions, $debugOptions);
-        $channelOptions = array(
-            'channelIcon' => $this->debugOptions['channelIcon'],
-            'channelName' => $this->debugOptions['channelName'],
-        );
-        if (!$debug) {
-            $debug = Debug::getChannel($this->debugOptions['channelKey'], $channelOptions);
-        } elseif ($debug === $debug->rootInstance) {
-            $debug = $debug->getChannel($this->debugOptions['channelKey'], $channelOptions);
-        }
-        $this->debug = $debug;
-    }
 
     /**
      * {@inheritDoc}
@@ -96,11 +60,10 @@ class PhpCurlClassProxyListener implements ListenerInterface
      */
     public function init($subject, $proxy)
     {
-        $this->subject = $subject;
-        $this->proxy = $proxy;
+        parent::init($subject, $proxy);
 
         $this->buildConstLookup();
-        if ($this->debugOptions['verbose']) {
+        if ($this->options['verbose']) {
             $this->subject->verbose(true, \fopen('php://temp', 'rw'));
         }
 
@@ -120,11 +83,11 @@ class PhpCurlClassProxyListener implements ListenerInterface
             $this->getHttpMethod(),
             $this->curlOptions['CURLOPT_URL'],
             $this->debug->meta(array(
-                'icon' => $this->debugOptions['channelIcon'],
+                'icon' => $this->options['channelOptions']['channelIcon'],
                 'redact' => true,
             ))
         );
-        if ($this->debugOptions['inclOptions']) {
+        if ($this->options['inclOptions']) {
             $this->debug->log('options', $this->curlOptions, $this->debug->meta('redact'));
         }
         $this->logRequestResponse();
@@ -209,7 +172,7 @@ class PhpCurlClassProxyListener implements ListenerInterface
             return null;
         }
         $contentType = $this->subject->responseHeaders['content-type'];
-        return $this->debugOptions['prettyResponseBody']
+        return $this->options['prettyResponseBody']
             ? $this->debug->prettify($body, $contentType)
             : $body;
     }
@@ -258,7 +221,7 @@ class PhpCurlClassProxyListener implements ListenerInterface
             $this->debug->log('Redirect(s)', $matches[2]);
         }
         $this->logResponse();
-        if ($this->debugOptions['inclInfo']) {
+        if ($this->options['inclInfo']) {
             $this->debug->log($this->debug->i18n->trans('info'), $this->subject->getInfo());
         }
         if ($this->verboseOutput) {
@@ -276,7 +239,7 @@ class PhpCurlClassProxyListener implements ListenerInterface
         if ($this->rawRequestHeaders) {
             $this->debug->log($this->debug->i18n->trans('request.headers'), $this->debug->redactHeaders($this->rawRequestHeaders));
         }
-        if ($this->debugOptions['inclRequestBody'] && isset($this->curlOptions['CURLOPT_POSTFIELDS'])) {
+        if ($this->options['inclRequestBody'] && isset($this->curlOptions['CURLOPT_POSTFIELDS'])) {
             $requestBody = \is_array($this->curlOptions['CURLOPT_POSTFIELDS'])
                 ? $this->debug->abstracter->getAbstraction(\http_build_query($this->curlOptions['CURLOPT_POSTFIELDS']), null, [Type::TYPE_STRING, Type::TYPE_STRING_FORM])
                 : $this->curlOptions['CURLOPT_POSTFIELDS'];

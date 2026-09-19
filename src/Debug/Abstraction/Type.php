@@ -12,7 +12,7 @@ namespace bdk\Debug\Abstraction;
 
 use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\Abstraction;
-use bdk\Debug\Utility\Php;
+use bdk\Debug\Utility\PhpType;
 use Closure;
 use UnitEnum;
 
@@ -132,7 +132,7 @@ class Type
     {
         $type = self::TYPE_ARRAY;
         $typeMore = self::TYPE_RAW;  // needs abstracted (references removed / values abstracted if necessary)
-        if (\count($val) === 2 && $this->abstracter->debug->php->isCallable($val, Php::IS_CALLABLE_ARRAY_ONLY)) {
+        if (\count($val) === 2 && $this->abstracter->debug->php->isCallable($val, PhpType::IS_CALLABLE_ARRAY_ONLY)) {
             $type = self::TYPE_CALLABLE;
         }
         return [$type, $typeMore];

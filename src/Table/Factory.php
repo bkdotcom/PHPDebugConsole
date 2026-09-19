@@ -2,11 +2,8 @@
 
 namespace bdk\Table;
 
-use bdk\Debug\Utility\Php;
-use bdk\Debug\Utility\PhpType;
+use bdk\Table\FactoryHelper;
 use bdk\Table\TableRow;
-use Exception;
-use Throwable;
 
 /**
  * Create Table structure via iterable (array or object)
@@ -20,6 +17,9 @@ class Factory
 
     /** @var array|object $data Data being processed */
     private $data;
+
+    /** @var FactoryHelper */
+    private $helper;
 
     /** @var array<string, mixed> */
     private $options = array(
@@ -54,7 +54,13 @@ class Factory
             //    'total' => null,
             // )
         ),
-        'haveObjectRow' => false, // temporary (not store in table's meta)
+        'haveObjectRow' => false, // temporary (not stored in table's meta)
+        'rowTypes' => array(
+            'array' => 0,
+            'object' => 0,
+            'objectWithScalar' => 0,
+            'scalar' => 0,
+        ),
     );
 
     /** @var array<string, mixed> */
@@ -71,13 +77,14 @@ class Factory
     public function __construct(array $options = array())
     {
         $this->optionsDefault = \array_replace_recursive($this->options, $options);
+        $this->helper = new FactoryHelper($this->options, $this->meta);
     }
 
     /**
      * Create Table
      *
      * @param array|object $data    Data to populate table
-     * @param array        $options options
+     * @param array        $options Options
      *
      * @return Table
      */
@@ -87,13 +94,13 @@ class Factory
         $this->table = new Table();
         $this->options = \array_replace_recursive($this->optionsDefault, $options);
         $this->initMeta();
-        $this->preProcess();
+        $this->preProcess(); // Convert data to array of arrays
         // data is now array of arrays,
-        //  keys/cols not yet determined
-        //  keys/cols not necessarily in consistent order
-        $keys = $this->columnKeys();
-        $this->initMeta($keys);
-        $this->processRows($keys);
+        //  keys/cols not yet determined or in consistent order
+        $this->determineToString();
+        $columnKeys = $this->columnKeys();
+        $this->initMeta($columnKeys);
+        $this->processRows($columnKeys);
         $this->addHeader();
         $this->addFooter();
         $this->meta['columns'] = \array_map(static function ($columnMeta) {
@@ -104,6 +111,8 @@ class Factory
             unset($columnMeta['totalShow']);
             return $columnMeta;
         }, $this->meta['columns']);
+        unset($this->meta['haveObjectRow']);
+        unset($this->meta['rowTypes']);
         $this->table->setMeta($this->meta);
         $this->data = [];
         return $this->table;
@@ -207,15 +216,45 @@ class Factory
     }
 
     /**
-     * Initialize temporary meta info
+     * Clean up rows with __toString KEY_SCALAR value
      *
-     * @param array $keys column keys
+     * whether using __toString or not or the iterable object properties
      *
      * @return void
      */
-    private function initMeta(array $keys = [])
+    private function determineToString()
     {
-        if (empty($keys)) {
+        if ($this->meta['rowTypes']['objectWithScalar'] === 0) {
+            return;
+        }
+        $useToString = $this->meta['rowTypes']['scalar'] > 0;
+        foreach ($this->data as $key => $row) {
+            if ($row[self::KEY_CLASS_NAME] === self::VAL_UNDEFINED) {
+                continue;
+            }
+            // we are an object row
+            if ($useToString === false || empty($row[self::KEY_SCALAR])) {
+                unset($this->data[$key][self::KEY_SCALAR]);
+                continue;
+            }
+            $this->data[$key] = \array_intersect_key($row, \array_flip([
+                self::KEY_INDEX,
+                self::KEY_CLASS_NAME,
+                self::KEY_SCALAR,
+            ]));
+        }
+    }
+
+    /**
+     * Initialize temporary meta info
+     *
+     * @param array $columnKeys column keys
+     *
+     * @return void
+     */
+    private function initMeta(array $columnKeys = [])
+    {
+        if (empty($columnKeys)) {
             $this->meta = array(
                 'class' => null, // if table derived from object, store class name here
                 'columns' => array(
@@ -227,9 +266,10 @@ class Factory
                     // )
                 ),
                 'haveObjectRow' => false,
+                'rowTypes' => \array_fill_keys(['array', 'object', 'objectWithScalar', 'scalar'], 0),
             );
         }
-        foreach ($keys as $key) {
+        foreach ($columnKeys as $key) {
             $columnMeta = isset($this->options['columnMeta'][$key]) && \is_array($this->options['columnMeta'][$key])
                 ? $this->options['columnMeta'][$key]
                 : array();
@@ -246,113 +286,6 @@ class Factory
     }
 
     /**
-     * Get row values
-     *
-     * @param mixed      $row Row (object, array, or scalar value)
-     * @param int|string $key Row's index/key
-     *
-     * @return array key->value array
-     */
-    private function getRowValues($row, $key)
-    {
-        $valInfo = $this->getValInfo($row, true);
-        if ($valInfo['type'] === 'array') {
-            return \array_replace(array(
-                self::KEY_INDEX => $key,
-            ), $row);
-        }
-        if ($valInfo['type'] === 'object' && $valInfo['iterable']) {
-            $values = $this->options['columns']
-                ? $this->getObjectValuesKeys($row, $this->options['columns'])
-                : $this->getObjectValues($row);
-            // @phpcs:ignore SlevomatCodingStandard.Arrays.AlphabeticallySortedByKeys
-            return \array_replace(array(
-                self::KEY_INDEX => $key,
-                self::KEY_CLASS_NAME => $valInfo['className'],
-            ), $values);
-        }
-
-        // @phpcs:ignore SlevomatCodingStandard.Arrays.AlphabeticallySortedByKeys
-        return array(
-            self::KEY_INDEX => $key,
-            self::KEY_CLASS_NAME => $valInfo['type'] === 'object'
-                ? $valInfo['className']
-                : self::VAL_UNDEFINED,
-            self::KEY_SCALAR => $row,
-        );
-    }
-
-    /**
-     * Get object values as key->value array
-     *
-     * @param object $obj Object
-     *
-     * @return array
-     */
-    private function getObjectValues($obj)
-    {
-        $vals = array();
-        foreach ($obj as $k => $v) {
-            $vals[$k] = $v;
-        }
-        return $vals;
-    }
-
-    /**
-     * Get object values as key->value array while specifying keys
-     *
-     * @param object $obj  Object
-     * @param array  $keys Keys to retrieve
-     *
-     * @return array
-     */
-    private function getObjectValuesKeys($obj, $keys = [])
-    {
-        $valsAll = $this->getObjectValues($obj);
-        \set_error_handler(static function ($type, $message) {
-            throw new Exception($message);
-        });
-        $vals = array();
-        foreach ($keys as $key) {
-            try {
-                $vals[$key] = \array_key_exists($key, $valsAll)
-                    ? $valsAll[$key]
-                    : $obj->{$key};
-            } catch (Exception $e) {
-                $vals[$key] = self::VAL_UNDEFINED;
-            } catch (Throwable $e) {
-                $vals[$key] = self::VAL_UNDEFINED;
-            }
-        }
-        \restore_error_handler();
-        return $vals;
-    }
-
-    /**
-     * Get value type
-     *
-     * @param mixed $value Value to get type of
-     * @param bool  $isRow Does value represent a row
-     *
-     * @return array
-     */
-    private function getValInfo($value, $isRow = false)
-    {
-        if (\is_callable($this->options['getValInfo'])) {
-            return \call_user_func($this->options['getValInfo'], $value);
-        }
-        $isObject = false;
-        $type = PhpType::getDebugType($value, $isRow ? 0 : Php::ENUM_AS_OBJECT, $isObject);
-        return array(
-            'className' => $type,
-            'iterable' => $isObject,
-            'type' => $isObject
-                ? 'object'
-                : $type,
-        );
-    }
-
-    /**
      * Convert data to array of arrays
      *
      * @return void
@@ -361,14 +294,14 @@ class Factory
     {
         if (\is_object($this->data)) {
             $this->meta['class'] = \get_class($this->data);
-            $this->data = $this->getObjectValues($this->data);
+            $this->data = $this->helper->getObjectValues($this->data);
         }
         if (\is_array($this->data) === false) {
             $this->data = [];
         }
         // $data is now array of unknowns (objects, arrays, or scalars)
         foreach ($this->data as $key => $row) {
-            $values = $this->getRowValues($row, $key);
+            $values = $this->helper->getRowValues($row, $key);
             $this->meta['haveObjectRow'] = $this->meta['haveObjectRow'] || (isset($values[self::KEY_CLASS_NAME]) && $values[self::KEY_CLASS_NAME] !== self::VAL_UNDEFINED);
             $this->data[$key] = $values;
         }
@@ -377,16 +310,16 @@ class Factory
     /**
      * Process data... add table rows
      *
-     * @param array $keys column keys
+     * @param array $columnKeys column keys
      *
      * @return void
      */
-    private function processRows(array $keys)
+    private function processRows(array $columnKeys)
     {
-        $defaultValues = \array_fill_keys($keys, self::VAL_UNDEFINED);
+        $defaultValues = \array_fill_keys($columnKeys, self::VAL_UNDEFINED);
         foreach ($this->data as $row) {
             $values = \array_replace($defaultValues, \array_intersect_key($row, $defaultValues));
-            $this->updateRowMeta($values);
+            $this->updateColumnMeta($values);
             $row = new TableRow(\array_map(static function ($val) {
                 return new TableCell($val);
             }, $values));
@@ -404,7 +337,7 @@ class Factory
      *
      * @return void
      */
-    private function updateRowMeta(array $values)
+    private function updateColumnMeta(array $values)
     {
         $values = \array_values($values);
         \array_walk($values, function ($val, $i) {
@@ -413,7 +346,7 @@ class Factory
             if ($columnClass === false || \in_array($val, [self::VAL_UNDEFINED, null], true)) {
                 return;
             }
-            $valInfo = $this->getValInfo($val, false);
+            $valInfo = $this->helper->getValInfo($val);
             $this->meta['columns'][$i]['class'] = $valInfo['type'] === 'object' && \in_array($columnClass, [$valInfo['className'], null], true)
                 ? $valInfo['className']
                 : false;

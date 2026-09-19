@@ -81,7 +81,7 @@ class WampTest extends DebugTestFramework
                                     array('key' => 'line'),
                                     array('key' => 'function'),
                                 ),
-                                'haveObjectRow' => false,
+                                // 'haveObjectRow' => false,
                                 'inclArgs' => false,
                                 'inclContext' => false,
                                 'sortable' => false,
@@ -240,10 +240,10 @@ class WampTest extends DebugTestFramework
     public function testOnError()
     {
         $error = new Error($this->debug->errorHandler, array(
-            'type' => E_WARNING,
-            'message' => 'bogus error',
             'file' => __FILE__,
             'line' => 42,
+            'message' => 'bogus error',
+            'type' => E_WARNING,
         ));
         $this->debug->getRoute('wamp')->onError($error);
         $msg = $this->debug->getRoute('wamp')->wamp->messages[0];
@@ -265,7 +265,7 @@ class WampTest extends DebugTestFramework
             ),
         ), $this->helper->deObjectifyData($msg['args'][1]));
         self::assertSame(array(
-            'class' => ['error'],
+            'class' => ['warn'],
         ), $msg['args'][2]['attribs']);
     }
 

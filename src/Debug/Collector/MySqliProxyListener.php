@@ -6,77 +6,31 @@ use bdk\Debug;
 use bdk\Debug\Collector\DatabaseTrait;
 use bdk\Debug\Collector\MySqli\MySqliStmt;
 use bdk\Debug\Collector\StatementInfo;
-use bdk\Proxy\ListenerInterface;
 use bdk\PubSub\Event;
 use Exception;
-use mysqli as mysqliBase;
 
 /**
  * Listener for MySqli proxy
  */
-class MySqliProxyListener implements ListenerInterface
+class MySqliProxyListener extends AbstractProxyListener
 {
     use DatabaseTrait;
 
     /** @var bool */
     public $connectionAttempted = false;
 
-    /** @var array arguments passed to method */
-    private $arguments = [];
-
-    /** @var Exception|null */
-    private $exception = null;
-
-    /** @var array */
-    private $initValues = array();
-
-    /** @var mysqliBase */
-    private $proxy;
-
-    /** @var mixed method return value */
-    private $result = null;
-
     /** @var list<string> */
     private $savePoints = array();
-
-    /** @var mysqliBase */
-    private $subject;
 
     /**
      * Constructor
      *
-     * @param Debug|null $debug (optional) $debug instance
+     * @param Debug|null $debug (optional) Debug instance
      */
     public function __construct($debug = null)
     {
         $this->traitInit($debug, 'MySqli');
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function afterCall($methodName, array $arguments, $result, array $initValues, $exception = null)
-    {
-        $listenerMethod = 'afterCall' . \str_replace(' ', '', \ucwords(\str_replace('_', ' ', $methodName)));
-        if (\method_exists($this, $listenerMethod)) {
-            $this->arguments = $arguments;
-            $this->exception = $exception;
-            $this->initValues = $initValues;
-            $this->result = $result;
-            $this->$listenerMethod();
-            $result = $this->result;
-        }
-        return $result;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function init($subject, $proxy)
-    {
-        $this->subject = $subject;
-        $this->proxy = $proxy;
-        $this->debug->eventManager->subscribe(Debug::EVENT_OUTPUT, [$this, 'onDebugOutput'], 1);
+        parent::__construct($this->debug);
     }
 
     /**
@@ -143,7 +97,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::autocommit()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallAutoCommit()
     {
@@ -153,13 +107,13 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::begin_transaction()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallBeginTransaction()
     {
         if ($this->result === false) {
             $this->debug->warn($this->subject->error);
-            return $this->result;
+            return;
         }
         $name = isset($this->arguments[1])
             ? $this->arguments[1]
@@ -174,13 +128,13 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::commit()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallCommit()
     {
         if ($this->result === false) {
             $this->debug->warn($this->subject->error);
-            return $this->result;
+            return;
         }
         $this->savePoints = array();
         if (isset($this->arguments[1])) {
@@ -192,7 +146,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::execute_query()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallExecuteQuery()
     {
@@ -202,7 +156,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::multi_query()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallMultiQuery()
     {
@@ -212,7 +166,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::prepare()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallPrepare()
     {
@@ -222,7 +176,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::query()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallQuery()
     {
@@ -232,7 +186,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::real_connect()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallRealConnect()
     {
@@ -243,7 +197,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::real_query()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallRealQuery()
     {
@@ -253,7 +207,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::release_savepoint()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallReleaseSavePoint()
     {
@@ -273,7 +227,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::rollback()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallRollback()
     {
@@ -291,7 +245,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::savepoint()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallSavePoint()
     {
@@ -308,7 +262,7 @@ class MySqliProxyListener implements ListenerInterface
     /**
      * Called after mysqli::stmt_init()
      *
-     * @return mixed
+     * @return void
      */
     protected function afterCallStmtInit()
     {

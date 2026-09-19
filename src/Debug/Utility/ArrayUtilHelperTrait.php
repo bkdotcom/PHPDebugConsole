@@ -11,7 +11,7 @@
 namespace bdk\Debug\Utility;
 
 use ArrayAccess;
-use bdk\Debug\Utility\Php;
+use bdk\Debug\Utility\PhpType;
 use Countable;
 use InvalidArgumentException;
 use UnexpectedValueException;
@@ -42,13 +42,13 @@ trait ArrayUtilHelperTrait
         }
         if ($path === []) {
             throw new InvalidArgumentException(\bdk\Debug\Utility::trans('exception.method-expects', array(
-                'actual' => Php::getDebugType($value),
+                'actual' => PhpType::getDebugType($value),
                 'expect' => 'array or ArrayAccess',
                 'method' => $method . '()',
             )));
         }
         throw new UnexpectedValueException(\bdk\Debug\Utility::trans('exception.method-expects-at', array(
-            'actual' => Php::getDebugType($value),
+            'actual' => PhpType::getDebugType($value),
             'expect' => 'array or ArrayAccess',
             'method' => $method . '()',
             'path' => \implode('.', $path),
@@ -74,7 +74,7 @@ trait ArrayUtilHelperTrait
             return;
         }
         throw new UnexpectedValueException(\bdk\Debug\Utility::trans('exception.method-expects-at', array(
-            'actual' => Php::getDebugType($value),
+            'actual' => PhpType::getDebugType($value),
             'expect' => 'array or Countable',
             'method' => $method . '()',
             'path' => \implode('.', $path),
@@ -150,7 +150,7 @@ trait ArrayUtilHelperTrait
      */
     private static function isMergeable($value)
     {
-        return \is_array($value) && Php::isCallable($value, Php::IS_CALLABLE_ARRAY_ONLY) === false;
+        return \is_array($value) && PhpType::isCallable($value, PhpType::IS_CALLABLE_ARRAY_ONLY) === false;
     }
 
     /**
@@ -165,7 +165,7 @@ trait ArrayUtilHelperTrait
     private static function isValidKey($val)
     {
         $validTypes = ['string', 'int', 'float', 'bool', 'resource', 'null'];
-        return \in_array(Php::getDebugType($val), $validTypes, true);
+        return \in_array(PhpType::getDebugType($val), $validTypes, true);
     }
 
     /**
@@ -226,7 +226,7 @@ trait ArrayUtilHelperTrait
         $frame = \debug_backtrace(\DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1];
         if (\is_array($path) === false) {
             throw new InvalidArgumentException(\bdk\Debug\Utility::trans('exception.method-expects-param', array(
-                'actual' => Php::getDebugType($path),
+                'actual' => PhpType::getDebugType($path),
                 'expect' => 'string or list of string|int',
                 'method' => $frame['class'] . '::' . $frame['function'] . '()',
                 'param' => '$path',
@@ -260,7 +260,7 @@ trait ArrayUtilHelperTrait
         }
         if (\is_array($array) === false) {
             throw new UnexpectedValueException(\bdk\Debug\Utility::trans('exception.array-special-key', array(
-                'actual' => Php::getDebugType($array),
+                'actual' => PhpType::getDebugType($array),
                 'key' => $key,
                 'method' => $method . '()',
             )));

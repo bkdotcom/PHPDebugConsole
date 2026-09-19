@@ -154,6 +154,9 @@ class UnserializeLogBackwards
         if ($abs->getValue('type') === Type::TYPE_OBJECT) {
             return UnserializeLogBackwardsObject::updateObjectAbstraction($abs, self::$debug);
         }
+        if ($abs->getValue('type') === Type::TYPE_TABLE) {
+            unset($abs['meta']['haveObjectRow']);
+        }
         $values = $abs->getValues();
         $values = \array_diff_assoc($values, array(
             'strlen' => null,

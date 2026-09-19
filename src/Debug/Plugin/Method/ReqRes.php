@@ -12,6 +12,8 @@ namespace bdk\Debug\Plugin\Method;
 
 use bdk\Debug;
 use bdk\Debug\Plugin\CustomMethodTrait;
+use bdk\HttpMessage\Response;
+use bdk\HttpMessage\Stream;
 use bdk\HttpMessage\Utility\HttpFoundationBridge;
 use bdk\HttpMessage\Utility\Response as ResponseUtil;
 use bdk\PubSub\SubscriberInterface;
@@ -33,8 +35,10 @@ class ReqRes implements SubscriberInterface
         'getHeaders',
         'getInterface',
         'getResponseCode',
+        'getResponseFromEmitted',
         'getResponseHeader',
         'getResponseHeaders',
+        'getResponseReasonPhrase',
         'getServerParam',
         'isCli',
         'requestId',
@@ -76,7 +80,7 @@ class ReqRes implements SubscriberInterface
     /**
      * Returns sent/pending response headers
      *
-     * It is preferred to use PSR-7 (Http-Messaage) response interface over this method
+     * It is preferred to use PSR-7 (Http-Message) response interface over this method
      *
      * The keys represent the header name as it will be sent over the wire, and
      * each value is an array of strings associated with the header.
@@ -168,6 +172,27 @@ class ReqRes implements SubscriberInterface
     }
 
     /**
+     * Build a PSR-7 ResponseInterface from emitted headers and output buffer
+     *
+     * @return Response
+     */
+    public function getResponseFromEmitted()
+    {
+        $response = new Response(\http_response_code());
+        $headers = $this->getEmittedHeaders();
+        $headers = static::mergeDefaultHeaders($headers);
+        foreach ($headers as $name => $vals) {
+            $response = $response->withHeader($name, $vals);
+        }
+        /*
+            get the contents of the output buffer we started
+            Note that we don't clear, echo, flush, or end the buffer here
+        */
+        $response = $response->withBody(new Stream(\ob_get_contents()));
+        return $response;
+    }
+
+    /**
      * Return the response header value(s) for specified header
      *
      * Header value is pulled from PSR-7 response interface (if `Debug::writeToResponse()` is being used)
@@ -210,13 +235,17 @@ class ReqRes implements SubscriberInterface
             ? $response->getHeaders()
             : static::getEmittedHeaders();
         $headers = static::mergeDefaultHeaders($headers);
+        if (\func_num_args() > 0) {
+            \user_error('getResponseHeaders() $asString is deprecated', E_USER_DEPRECATED);
+        }
         if (!$asString) {
             return $headers;
         }
         $protocol = $this->getServerParam('SERVER_PROTOCOL') ?: 'HTTP/1.0';
         $code = $this->getResponseCode();
+        $reasonPhrase = $this->getResponseReasonPhrase();
         $headersAll = [
-            $protocol . ' ' . $code . ' ' . ResponseUtil::codePhrase($code),
+            $protocol . ' ' . $code . ' ' . $reasonPhrase,
         ];
         foreach ($headers as $k => $vals) {
             foreach ($vals as $val) {
@@ -224,6 +253,20 @@ class ReqRes implements SubscriberInterface
             }
         }
         return \join("\n", $headersAll);
+    }
+
+    /**
+     * Get HTTP response reason phrase
+     *
+     * @return string Reason phrase
+     */
+    public function getResponseReasonPhrase()
+    {
+        $response = $this->debug->response;
+        $phrase = $response
+            ? $response->getReasonPhrase()
+            : null;
+        return $phrase ?: ResponseUtil::codePhrase($this->getResponseCode());
     }
 
     /**

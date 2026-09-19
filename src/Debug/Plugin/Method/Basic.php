@@ -95,7 +95,7 @@ class Basic implements SubscriberInterface
      *
      * @return Debug
      *
-     * @since 3.0 first param now gets `htmlspecialchar()`'d by default
+     * @since 3.0 first param now gets passed to `htmlspecialchars()`'by default
      *            use `meta('sanitizeFirst', false)` to allow html
      */
     public function error()
@@ -113,7 +113,7 @@ class Basic implements SubscriberInterface
      *
      * @return Debug
      *
-     * @since 3.0 first param now gets `htmlspecialchar()`'d by default
+     * @since 3.0 first param now gets passed to `htmlspecialchars()`'by default
      *            use `meta('sanitizeFirst', false)` to allow html
      */
     public function info()
@@ -146,7 +146,7 @@ class Basic implements SubscriberInterface
      *
      * @return Debug
      *
-     * @since 3.0 first param now gets `htmlspecialchar()`'d by default
+     * @since 3.0 first param now gets passed to `htmlspecialchars()`'by default
      *            use `meta('sanitizeFirst', false)` to allow html
      */
     public function log()
@@ -233,7 +233,7 @@ class Basic implements SubscriberInterface
      *
      * @return Debug
      *
-     * @since 3.0 first param now gets `htmlspecialchar()`'d by default
+     * @since 3.0 first param now gets passed to `htmlspecialchars()`'by default
      *            use `meta('sanitizeFirst', false)` to allow html
      */
     public function warn()

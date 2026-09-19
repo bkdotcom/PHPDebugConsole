@@ -8,8 +8,9 @@ use bdk\Debug\Collector\SoapClient;
 use bdk\Test\Debug\DebugTestFramework;
 
 /**
- * PHPUnit tests for Debug class
+ * PHPUnit tests for debug SoapClient
  *
+ * @covers \bdk\Debug\Collector\AbstractProxyListener
  * @covers \bdk\Debug\Collector\SoapClient
  * @covers \bdk\Debug\Collector\SoapClientProxyListener
  */

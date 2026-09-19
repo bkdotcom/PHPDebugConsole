@@ -47,6 +47,9 @@ class PhpTypeTest extends DebugTestFramework
     {
         $type = Php::getDebugType($val);
         self::assertSame($expectedType, $type);
+
+        $type = PhpType::getDebugType($val);
+        self::assertSame($expectedType, $type);
     }
 
     /**
@@ -60,12 +63,21 @@ class PhpTypeTest extends DebugTestFramework
                 ? Php::isCallable($input, $flags)
                 : Php::isCallable($input)
         );
+        self::assertSame(
+            $isCallable,
+            $flags !== null
+                ? PhpType::isCallable($input, $flags)
+                : PhpType::isCallable($input)
+        );
     }
 
     public function testIsThrowable()
     {
         self::assertTrue(Php::isThrowable(new \Exception('thrown')));
         self::assertFalse(Php::isThrowable((object) array('stdObj')));
+
+        self::assertTrue(PhpType::isThrowable(new \Exception('thrown')));
+        self::assertFalse(PhpType::isThrowable((object) array('stdObj')));
     }
 
     public function providerAssertType()
@@ -161,37 +173,37 @@ class PhpTypeTest extends DebugTestFramework
 
             // function
             'func' => array('header', null, true),
-            'funcArrayOnly' => array('header', Php::IS_CALLABLE_ARRAY_ONLY, false),
-            'funcNamespaceArrayOnly' => array('\bdk\Debug\Utility\header', Php::IS_CALLABLE_ARRAY_ONLY, false),
+            'funcArrayOnly' => array('header', PhpType::IS_CALLABLE_ARRAY_ONLY, false),
+            'funcNamespaceArrayOnly' => array('\bdk\Debug\Utility\header', PhpType::IS_CALLABLE_ARRAY_ONLY, false),
             'funcNamespace' => array('\bdk\Debug\header', null, true),
-            'funcNamespaceNoSunchSyntaxOnly' => array('bogus\wompwomp', Php::IS_CALLABLE_SYNTAX_ONLY, true),
+            'funcNamespaceNoSunchSyntaxOnly' => array('bogus\wompwomp', PhpType::IS_CALLABLE_SYNTAX_ONLY, true),
             'funcNoSuch' => array('wompwomp', null, false),
-            'funcNoSunchSyntaxOnly' => array('wompwomp', Php::IS_CALLABLE_SYNTAX_ONLY, false),
+            'funcNoSunchSyntaxOnly' => array('wompwomp', PhpType::IS_CALLABLE_SYNTAX_ONLY, false),
 
             // string
             'static' => array('\bdk\Debug\Utility\Php::isCallable', null, true),
             'staticNoSuch' => array('\notAClass::method', null, false),
-            'staticObjOnly' => array('\bdk\Debug\Php::isCallable', Php::IS_CALLABLE_OBJ_ONLY, false),
-            'staticSyntaxOnly' => array('bogus::wompwomp', Php::IS_CALLABLE_SYNTAX_ONLY, true),
+            'staticObjOnly' => array('\bdk\Debug\Php::isCallable', PhpType::IS_CALLABLE_OBJ_ONLY, false),
+            'staticSyntaxOnly' => array('bogus::wompwomp', PhpType::IS_CALLABLE_SYNTAX_ONLY, true),
 
             // array - invalid
             'arrayEmpty' => array(array(), null, false),
 
             // array - classname
             'class' => array(array('\bdk\Debug\Utility\Php','isCallable'), null, true),
-            'classObjOnly' => array(array('\bdk\Debug\Utility\Php','isCallable'), Php::IS_CALLABLE_OBJ_ONLY, false),
-            'classInvalid' => array(array('some string', 'string'), Php::IS_CALLABLE_SYNTAX_ONLY, false),
-            'classSyntaxOnly' => array(array('could\\be\\class', 'string'), Php::IS_CALLABLE_SYNTAX_ONLY, true),
+            'classObjOnly' => array(array('\bdk\Debug\Utility\Php','isCallable'), PhpType::IS_CALLABLE_OBJ_ONLY, false),
+            'classInvalid' => array(array('some string', 'string'), PhpType::IS_CALLABLE_SYNTAX_ONLY, false),
+            'classSyntaxOnly' => array(array('could\\be\\class', 'string'), PhpType::IS_CALLABLE_SYNTAX_ONLY, true),
             'classNoSuch' => array(array('could\\be\\class', 'string'), null, false),
             'classNoSuchMethod' => array(array('\bdk\Debug\Utility\Php', 'noSuchMethod'), null, false),
             'classNoSunchMethodHasCallStatic' => array(array('\bdk\Test\Container\Fixture\Invokable', 'noSuchMethod'), null, true),
-            'classNoSuchMethodNoCall' => array(array('\bdk\Test\Container\Fixture\Invokable', 'noSuchMethod'), Php::IS_CALLABLE_NO_CALL, false),
+            'classNoSuchMethodNoCall' => array(array('\bdk\Test\Container\Fixture\Invokable', 'noSuchMethod'), PhpType::IS_CALLABLE_NO_CALL, false),
 
             // array - object
             'object' => array(array(new Php(), 'isCallable'), null, true),
-            'objectSyntaxOnly' => array(array($invokable, 'noSuchMethod'), Php::IS_CALLABLE_SYNTAX_ONLY, true),
+            'objectSyntaxOnly' => array(array($invokable, 'noSuchMethod'), PhpType::IS_CALLABLE_SYNTAX_ONLY, true),
             'objectNoSuchMethod' => array(array($invokable, 'noSuchMethod'), null, true),
-            'objectNoSuchMethodNoCall' => array(array($invokable, 'noSuchMethod'), Php::IS_CALLABLE_NO_CALL, false),
+            'objectNoSuchMethodNoCall' => array(array($invokable, 'noSuchMethod'), PhpType::IS_CALLABLE_NO_CALL, false),
             'objectInvalidMethodToken' => array(array($invokable, 'some string'), null, false),
         );
         if (PHP_VERSION_ID >= 80100) {

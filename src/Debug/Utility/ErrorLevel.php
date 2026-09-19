@@ -6,6 +6,8 @@
  * @license   http://opensource.org/licenses/MIT MIT
  * @copyright 2014-2025 Brad Kent
  * @since     2.3
+ *
+ * cspell:ignore eAll
  */
 
 namespace bdk\Debug\Utility;
@@ -138,7 +140,7 @@ class ErrorLevel
     }
 
     /**
-     * Get the value of E_STRICT constant for givent php version
+     * Get the value of E_STRICT constant for given php version
      *
      * @param string $phpVer (PHP_VERSION) PHP version
      *

@@ -137,16 +137,16 @@ class Table implements SubscriberInterface
     public function getValInfo($value, $isRow = false)
     {
         $type = $this->debug->abstracter->type->getType($value)[0];
-        $nonIterable = [
+        $asScalar = [
             'UnitEnum',
             'Closure',
             'DateTime',
             'DateTimeImmutable',
         ];
-        $isIterable = true;
-        foreach ($nonIterable as $nonIterableType) {
-            if ($value instanceof $nonIterableType) {
-                $isIterable = false;
+        $objectAsScalar = false;
+        foreach ($asScalar as $asScalarType) {
+            if ($value instanceof $asScalarType) {
+                $objectAsScalar = true;
                 break;
             }
         }
@@ -156,7 +156,8 @@ class Table implements SubscriberInterface
                     ? $value['className']
                     : \get_class($value))
                 : null,
-            'iterable' => $isIterable,
+            'objectAsScalar' => $objectAsScalar,
+            'toString' => !($value instanceof Abstraction),
             'type' => $type,
         );
     }

@@ -8,6 +8,7 @@ use bdk\Debug\Collector\OAuth;
 use bdk\Test\Debug\DebugTestFramework;
 
 /**
+ * @covers \bdk\Debug\Collector\AbstractProxyListener
  * @covers \bdk\Debug\Collector\OAuth
  * @covers \bdk\Debug\Collector\OAuthProxyListener
  * @covers \bdk\Debug\Plugin\Redaction
@@ -34,7 +35,6 @@ class OAuthTest extends DebugTestFramework
             return;
         }
         if (\extension_loaded('oauth')) {
-            echo 'OAuth version: ' . \phpversion("oauth") . "\n";
             self::$oauthDebug = new OAuth(self::$consumerKey, self::$consumerSecret, OAUTH_SIG_METHOD_HMACSHA1, OAUTH_AUTH_TYPE_AUTHORIZATION);
         }
     }

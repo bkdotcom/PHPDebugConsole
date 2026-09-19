@@ -75,6 +75,9 @@
     "cs": [
       "vendor/bin/phpcs -p -s --colors --ignore=./src/Debug/coverage ./src"
     ],
+    "cspell": [
+      "cspell . --words-only --no-progress --config cspell.json | sort | uniq -c | sort -nr"
+    ],
     "post-update-cmd": [
       "bdk\\Debug\\Dev\\ComposerScripts::postUpdate"
     ],
@@ -97,6 +100,7 @@
   "scripts-descriptions": {
     "coverage": "analyze code coverage",
     "cs": "check coding standards",
+    "cspell": "check spelling (install via npm:  npm install -g cspell)",
     "test": "run unit tests",
     "update-char-data": "rebuild confusable char latest unicode data",
     "update-phpdoc": "update PHPDoc file-header tags",

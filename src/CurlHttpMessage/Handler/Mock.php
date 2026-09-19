@@ -46,7 +46,7 @@ class Mock implements Countable
      */
     public function __construct(array $queue = array(), $onFulfilled = null, $onRejected = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($onFulfilled, 'callable|null', 'onFullfilled');
+        \bdk\Debug\Utility\PhpType::assertType($onFulfilled, 'callable|null', 'onFulfilled');
         \bdk\Debug\Utility\PhpType::assertType($onRejected, 'callable|null', 'onRejected');
 
         $this->onFulfilled = $onFulfilled;

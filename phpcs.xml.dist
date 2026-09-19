@@ -118,7 +118,7 @@
 
     <!-- FunctionComment -->
     <!--
-      FunctionComment refuses to acknowledge @inheritdoc
+      FunctionComment refuses to acknowledge @inheritDoc
       And insists on boolean / integer vs bool / int
     -->
     <exclude name="Squiz.Commenting.FunctionComment" />
@@ -137,7 +137,7 @@
 
     <!-- LongConditionClosingComment -->
     <!--
-      refuses to acknowledge @inheritdoc
+      refuses to acknowledge @inheritDoc
     -->
     <exclude name="Squiz.Commenting.LongConditionClosingComment.Missing" />
 

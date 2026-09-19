@@ -12,7 +12,7 @@ namespace bdk\Debug\Plugin;
 
 use bdk\Debug;
 use bdk\HttpMessage\Utility\ContentType;
-use Psr\Http\Message\StreamInterface;
+use Psr\Http\Message\MessageInterface;
 
 /**
  * Helper methods for LogRequest & LogResponse
@@ -94,25 +94,27 @@ class AbstractLogReqRes
     /**
      * Inspect content to determine mime-type
      *
-     * @param StreamInterface|string $content       Request/response body
-     * @param string                 $mediaTypeUser Media-Type provided with request or being sent with response
+     * @param MessageInterface $message Request or Response
      *
      * @return string|null The detected content-type.  may contain the supplied character encoding / boundary
      */
-    protected function detectContentType($content, $mediaTypeUser)
+    protected function detectContentType(MessageInterface $message)
     {
-        $mediaTypeDetected = $this->debug->stringUtil->contentType($content);
+        $mediaTypeDetected = $this->debug->stringUtil->contentType($message->getBody());
         $xmlTypes = [ContentType::XML, ContentType::XML_APP];
-        $userIsXml = \in_array($mediaTypeUser, $xmlTypes, true)
-            || \preg_match('/application\\/\S+\+xml/', $mediaTypeUser);
+        $messageContentType = $message->getHeaderLine('Content-Type');
+        $contentTypeParts = \preg_split('/\s*[;,]\s*/', $messageContentType);
+        $messageMediaType = $contentTypeParts[0];
+        $messageMediaTypeIsXml = \in_array($messageMediaType, $xmlTypes, true)
+            || \preg_match('/application\\/\S+\+xml/', $messageMediaType) === 1;
         if (
             \array_filter([
-                \in_array($mediaTypeDetected, $xmlTypes, true) && $userIsXml,
-                $mediaTypeDetected === ContentType::TXT && \in_array($mediaTypeUser, [ContentType::FORM, ContentType::FORM_MULTIPART], true),
+                \in_array($mediaTypeDetected, $xmlTypes, true) && $messageMediaTypeIsXml,
+                $mediaTypeDetected === ContentType::TXT && \in_array($messageMediaType, [ContentType::FORM, ContentType::FORM_MULTIPART], true),
                 $mediaTypeDetected === 'application/x-empty',
             ])
         ) {
-            $mediaTypeDetected = $mediaTypeUser;
+            $mediaTypeDetected = $messageMediaType;
         }
         return $mediaTypeDetected;
     }

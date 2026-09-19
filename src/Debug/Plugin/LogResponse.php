@@ -11,6 +11,8 @@
 namespace bdk\Debug\Plugin;
 
 use bdk\Debug;
+use bdk\Debug\Collector\HttpMessageLogger;
+use bdk\HttpMessage\Response;
 use bdk\HttpMessage\Utility\Stream as StreamUtility;
 use bdk\PubSub\Event;
 use bdk\PubSub\SubscriberInterface;
@@ -25,6 +27,12 @@ use bdk\PubSub\SubscriberInterface;
  */
 class LogResponse extends AbstractLogReqRes implements SubscriberInterface
 {
+    /** @var Response|null */
+    private $response;
+
+    /** @var HttpMessageLogger|null */
+    private $httpMessageLogger;
+
     /**
      * Constructor
      *
@@ -98,7 +106,11 @@ class LogResponse extends AbstractLogReqRes implements SubscriberInterface
         if ($this->debug->rootInstance->getCfg('logResponse', Debug::CONFIG_DEBUG) === false) {
             return;
         }
+
         $this->debug = $this->debug->rootInstance->getChannel($this->cfg['channelKey'], $this->cfg['channelOptions']);
+        $this->response = $this->debug->response ?: $this->debug->getResponseFromEmitted();
+        $this->httpMessageLogger = new HttpMessageLogger($this->debug, array());
+
         $this->debug->log(
             $this->debug->i18n->trans('response'),
             $this->debug->meta(array(
@@ -113,43 +125,19 @@ class LogResponse extends AbstractLogReqRes implements SubscriberInterface
     }
 
     /**
-     * Get response content, & type
-     *
-     * @return array{content:string,contentLength:int,contentType:string}
-     */
-    private function getResponseInfo()
-    {
-        /*
-            get the contents of the output buffer we started
-            Note that we don't clear, echo, flush, or end the buffer here
-        */
-        $content = \ob_get_contents();
-        $contentLength = \strlen($content);
-        if ($this->debug->response) {
-            $content = $this->debug->response->getBody();
-            $contentLength = $content->getSize() ?: \strlen(StreamUtility::getContents($content));
-        }
-        return array(
-            'content' => $content,
-            'contentLength' => $contentLength,
-            'contentType' => $this->debug->getResponseHeader('Content-Type'),
-        );
-    }
-
-    /**
      * log response body/content
      *
      * @return void
      */
     private function logResponseContent()
     {
-        $responseInfo = $this->getResponseInfo();
-        $contentType = $this->detectContentType($responseInfo['content'], $responseInfo['contentType']);
+        $contentType = $this->detectContentType($this->response);
+        $contentLength = $this->response->getBody()->getSize() ?: \strlen(StreamUtility::getContents($this->response->getBody()));
 
-        $this->assertNoBomInContent($responseInfo['content']);
-        $this->assertCorrectContentType($contentType, $responseInfo['contentType']);
+        $this->assertNoBomInContent($this->response->getBody());
+        $this->assertCorrectContentType($contentType, $this->response->getHeaderLine('Content-Type'));
 
-        $logContent = $this->testLogResponseContent($contentType, $responseInfo['contentLength']);
+        $logContent = $this->testLogResponseContent($contentType, $contentLength);
 
         if (\headers_sent($file, $line)) {
             $metaVals = array(
@@ -169,7 +157,7 @@ class LogResponse extends AbstractLogReqRes implements SubscriberInterface
             'font-family: monospace;',
             $contentType,
             '',
-            $this->debug->prettify($responseInfo['content'], $contentType),
+            $this->debug->prettify($this->response->getBody(), $contentType),
             $this->debug->meta('redact')
         );
     }
@@ -181,10 +169,7 @@ class LogResponse extends AbstractLogReqRes implements SubscriberInterface
      */
     private function logResponseHeaders()
     {
-        $headers = \array_map(static function ($vals) {
-            return \implode("\n", $vals);
-        }, $this->debug->getResponseHeaders());
-        $this->debug->table($this->debug->i18n->trans('response.headers'), $headers);
+        $this->httpMessageLogger->logHeaders($this->response, true);
     }
 
     /**

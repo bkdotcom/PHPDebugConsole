@@ -44,39 +44,48 @@ class ClassDefModifier
      */
     private function modifyMysqli(array $classDef)
     {
-        $connectionParams = \array_fill(0, 6, $this->defaultNull);
-        $flags = [
-            // flags
-            array( 'defaultValue' => 0, 'isDefaultValueAvailable' => true, 'name' => 'flags' ),
-        ];
-        $flagsAndName = [
-            // flags
-            array( 'defaultValue' => 0, 'isDefaultValueAvailable' => true, 'name' => 'flags' ),
-            // name
-            \array_merge($this->defaultNull, array('name' => 'name')),
-        ];
-        $nullableArray = PHP_VERSION_ID >= 70100 ? '?array' : 'array';
+        $vals = $this->mysqliValues();
         if (isset($classDef['methods']['begin_transaction'])) {
-            $classDef['methods']['begin_transaction']['parameters'] = \array_replace_recursive($classDef['methods']['begin_transaction']['parameters'], $flagsAndName);
+            // php >= 5.5
+            $classDef['methods']['begin_transaction']['parameters'] = \array_replace_recursive($classDef['methods']['begin_transaction']['parameters'], $vals['flagsAndName']);
         }
-        $classDef['methods']['commit']['parameters'] = \array_replace_recursive($classDef['methods']['commit']['parameters'], $flagsAndName);
-        $classDef['methods']['connect']['parameters'] = \array_replace_recursive($classDef['methods']['connect']['parameters'], $connectionParams);
+        $classDef['methods']['commit']['parameters'] = \array_replace_recursive($classDef['methods']['commit']['parameters'], $vals['flagsAndName']);
+        $classDef['methods']['connect']['parameters'] = \array_replace_recursive($classDef['methods']['connect']['parameters'], $vals['connectionParams']);
         if (isset($classDef['methods']['mysqli'])) {
-            $classDef['methods']['mysqli']['parameters'] = \array_replace_recursive($classDef['methods']['mysqli']['parameters'], $connectionParams);
+            $classDef['methods']['mysqli']['parameters'] = \array_replace_recursive($classDef['methods']['mysqli']['parameters'], $vals['connectionParams']);
         }
         $classDef['methods']['poll']['parameters'] = \array_replace_recursive($classDef['methods']['poll']['parameters'], [
-            0 => array( 'type' => $nullableArray ),
-            1 => array( 'type' => $nullableArray ),
-            2 => array( 'type' => $nullableArray ),
+            0 => array( 'type' => $vals['nullableArray'] ),
+            1 => array( 'type' => $vals['nullableArray'] ),
+            2 => array( 'type' => $vals['nullableArray'] ),
             4 => array( 'defaultValue' => 0, 'isDefaultValueAvailable' => true ),
         ]);
         $classDef['methods']['query']['parameters'] = \array_replace_recursive($classDef['methods']['query']['parameters'], array(
             1 => array( 'defaultValue' => 'MYSQLI_STORE_RESULT', 'isDefaultValueAvailable' => true, 'isDefaultValueConstant' => true, 'name' => 'result_mode' ),
         ));
-        $classDef['methods']['real_connect']['parameters'] = \array_replace_recursive($classDef['methods']['real_connect']['parameters'], \array_merge($connectionParams, $flags));
-        $classDef['methods']['rollback']['parameters'] = \array_replace_recursive($classDef['methods']['rollback']['parameters'], $flagsAndName);
-        $classDef['methods']['store_result']['parameters'] = \array_replace_recursive($classDef['methods']['store_result']['parameters'], $flags);
+        $classDef['methods']['real_connect']['parameters'] = \array_replace_recursive($classDef['methods']['real_connect']['parameters'], \array_merge($vals['connectionParams'], [$vals['flagsParam']]));
+        $classDef['methods']['rollback']['parameters'] = \array_replace_recursive($classDef['methods']['rollback']['parameters'], $vals['flagsAndName']);
+        $classDef['methods']['store_result']['parameters'] = \array_replace_recursive($classDef['methods']['store_result']['parameters'], [$vals['flagsParam']]);
         return $classDef;
+    }
+
+    /**
+     * Reusable "helper" values for mysqli
+     *
+     * @return array
+     */
+    private function mysqliValues()
+    {
+        $flagsParam = array('defaultValue' => 0, 'isDefaultValueAvailable' => true, 'name' => 'flags');
+        return array(
+            'connectionParams' => \array_fill(0, 6, $this->defaultNull),
+            'flagsAndName' => [
+                $flagsParam,
+                \array_merge($this->defaultNull, array('name' => 'name')),
+            ],
+            'flagsParam' => $flagsParam,
+            'nullableArray' => PHP_VERSION_ID >= 70100 ? '?array' : 'array',
+        );
     }
 
     /**

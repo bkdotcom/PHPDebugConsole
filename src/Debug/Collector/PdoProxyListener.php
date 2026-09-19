@@ -5,7 +5,6 @@ namespace bdk\Debug\Collector;
 use bdk\Debug;
 use bdk\Debug\Collector\DatabaseTrait;
 use bdk\Debug\Collector\StatementInfo;
-use bdk\Proxy\ListenerInterface;
 use bdk\PubSub\Event;
 use PDO as PDOBase;
 use PDOException;
@@ -13,41 +12,19 @@ use PDOException;
 /**
  * Listener for Pdo proxy
  */
-class PdoProxyListener implements ListenerInterface
+class PdoProxyListener extends AbstractProxyListener
 {
     use DatabaseTrait;
-
-    /** @var PDOBase */
-    private $subject;
-
-    /** @var array */
-    private $initValues = array();
-
-    /** @var Exception|null */
-    private $exception = null;
 
     /**
      * Constructor
      *
-     * @param Debug|null $debug (optional) $debug instance
+     * @param Debug|null $debug (optional) Debug instance
      */
     public function __construct($debug = null)
     {
         $this->traitInit($debug, 'PDO');
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function afterCall($methodName, array $arguments, $result, array $initValues, $exception = null)
-    {
-        $listenerMethod = 'afterCall' . \str_replace(' ', '', \ucwords(\str_replace('_', ' ', $methodName)));
-        if (\method_exists($this, $listenerMethod)) {
-            $this->initValues = $initValues;
-            $this->exception = $exception;
-            $this->$listenerMethod($arguments, $result);
-        }
-        return $result;
+        parent::__construct($this->debug);
     }
 
     /**
@@ -55,9 +32,8 @@ class PdoProxyListener implements ListenerInterface
      */
     public function init($subject, $proxy)
     {
-        $this->subject = $subject;
+        parent::init($subject, $proxy);
         $this->subject->setAttribute(PDOBase::ATTR_STATEMENT_CLASS, ['bdk\Debug\Collector\Pdo\Statement', [$proxy, $this]]);
-        $this->debug->eventManager->subscribe(Debug::EVENT_OUTPUT, [$this, 'onDebugOutput'], 1);
     }
 
     /**
@@ -97,7 +73,7 @@ class PdoProxyListener implements ListenerInterface
      *
      * @return void
      */
-    private function afterCallBeginTransaction()
+    protected function afterCallBeginTransaction()
     {
         $this->debug->info('beginTransaction', $this->meta());
     }
@@ -107,7 +83,7 @@ class PdoProxyListener implements ListenerInterface
      *
      * @return void
      */
-    private function afterCallCommit()
+    protected function afterCallCommit()
     {
         $this->debug->info('commit', $this->meta());
     }
@@ -115,27 +91,21 @@ class PdoProxyListener implements ListenerInterface
     /**
      * Log calls to PDO::exec
      *
-     * @param array $args   The arguments passed to the method
-     * @param mixed $result The result of the call
-     *
      * @return void
      */
-    private function afterCallExec(array $args, $result)
+    protected function afterCallExec()
     {
-        $this->logStatementInfo($args, $result);
+        $this->logStatementInfo($this->arguments, $this->result);
     }
 
     /**
      * Log calls to PDO::query
      *
-     * @param array $args   The arguments passed to the method
-     * @param mixed $result The result of the call
-     *
      * @return void
      */
-    private function afterCallQuery(array $args, $result)
+    protected function afterCallQuery()
     {
-        $this->logStatementInfo($args, $result);
+        $this->logStatementInfo($this->arguments, $this->result);
     }
 
     /**
@@ -143,7 +113,7 @@ class PdoProxyListener implements ListenerInterface
      *
      * @return void
      */
-    private function afterCallRollback()
+    protected function afterCallRollback()
     {
         $this->debug->info('rollBack', $this->meta());
     }

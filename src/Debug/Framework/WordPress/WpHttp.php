@@ -2,7 +2,9 @@
 
 namespace bdk\Debug\Framework\WordPress;
 
-use bdk\Debug\Collector\AbstractAsyncMiddleware;
+use bdk\Debug;
+use bdk\Debug\AbstractComponent;
+use bdk\Debug\Collector\HttpMessageLogger;
 use bdk\HttpMessage\Request;
 use bdk\HttpMessage\Response;
 use bdk\HttpMessage\Stream;
@@ -12,19 +14,33 @@ use bdk\PubSub\SubscriberInterface;
 /**
  * Capture WordPress HTTP requests
  */
-class WpHttp extends AbstractAsyncMiddleware implements SubscriberInterface
+class WpHttp extends AbstractComponent implements SubscriberInterface
 {
+    /** @var Debug */
+    protected $debug;
+
+    /** @var HttpMessageLogger */
+    protected $httpMessageLogger;
+
     /**
      * Constructor
      */
     public function __construct()
     {
-        parent::__construct(array(
+        $this->setCfg(array(
+            'channelKey' => 'http',
+            'channelOptions' => array(
+                'channelIcon' => ':send-receive:',
+                'channelName' => 'channel.http|trans',
+            ),
             'enabled' => true,
             'idPrefix' => 'wphttp_',
             'inclRequestBody' => true,
             'inclResponseBody' => true,
         ));
+        $debug = Debug::getChannel($this->cfg['channelKey'], $this->cfg['channelOptions']);
+        $this->httpMessageLogger = new HttpMessageLogger($debug, $this->cfg);
+        $this->debug = $debug;
     }
 
     /**
@@ -48,7 +64,7 @@ class WpHttp extends AbstractAsyncMiddleware implements SubscriberInterface
         $args['time_start'] = \microtime(true);
 
         $request = $this->buildRequest($args, $url);
-        $this->logRequest($request, array(
+        $this->httpMessageLogger->logRequest($request, array(
             'isAsynchronous' => $args['blocking'] === false,
             'requestId' => \md5($args['time_start']),
         ));
@@ -87,10 +103,8 @@ class WpHttp extends AbstractAsyncMiddleware implements SubscriberInterface
         }
 
         $response = $this->buildResponse($responseInfo, $args['httpversion']);
-        $this->onFulfilled($response, array(
-            'isAsynchronous' => $args['blocking'] === false,
-            'requestId' => \md5($args['time_start']),
-        ));
+        $this->httpMessageLogger->logResponse($response);
+        $this->debug->groupEnd();
     }
 
     /**
@@ -142,9 +156,9 @@ class WpHttp extends AbstractAsyncMiddleware implements SubscriberInterface
     }
 
     /**
-     * Does this resposne represent an error?
+     * Does this response represent an error?
      *
-     * @param mixed $response WordPress' respose info
+     * @param mixed $response WordPress' response info
      *
      * @return bool
      */

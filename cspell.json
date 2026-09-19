@@ -2,9 +2,16 @@
   "version": "0.2",
   "language": "en-US",
   "ignorePaths": [
+    "./bak/**",
+    "./composer.json",
     "./cspell.json",
+    "./docker/**",
+    "./examples/**",
     "./src/Debug/js/**",
+    "./src/Debug/lang/**",
+    "./wordpress-build/**",
     "*.min.*",
+    "**/*.scss",
     "**/charData.php",
     "**/prism.js",
     "**/tests/**"
@@ -15,15 +22,20 @@
     "bitmask",
     "callables",
     "classname",
+    "datetimepicker",
+    "filehandle",
     "hostnames",
     "innerhtml",
     "invokable",
     "mergeable",
+    "phperror",
+    "phpunit",
     "regexs",
     "skippable",
     "squiz",
     "uncollapse",
     "ungroup",
+    "unserialize",
     "unserialized",
     "unsets",
     "webroot"
@@ -31,15 +43,43 @@
   "ignoreWords": [
     "chromelogger",
     "curlopt",
+    "ERRMODE",
+    "FILLMODE",
     "firephp",
     "jdorn",
     "mrkdwn",
     "mysqli",
+    "packagist",
     "phpcs",
     "phpmd",
+    "punct",
     "rowspan",
     "slevomat",
     "symfony",
-    "wamp"
+    "testdox",
+    "wamp",
+    "yiisoft"
+  ],
+  "ignoreRegExpList": [
+    "/CURLE_\\S+/",
+    "/CURLOPT_\\S+/",
+    "/OAUTH_\\S+/"
+  ],
+  "overrides": [
+    {
+      "filename": "**/js_src/**",
+      "ignoreWords": [
+        "stringable"
+      ]
+    },
+    {
+      "filename": "**/teams/**",
+      "ignoreWords": [
+        "inlines",
+        "IMBACK",
+        "MESSAGEBACK",
+        "OPENURL"
+      ]
+    }
   ]
 }

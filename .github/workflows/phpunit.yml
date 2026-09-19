@@ -37,6 +37,8 @@ jobs:
       run: |
         php -v
         php -r 'echo "curl version: " . curl_version()["version"] . "\n";'
+        php -r 'echo "mysqli version: " . phpversion("curl") . "\n";'
+        php -r 'echo "oauth version: " . phpversion("curl") . "\n";'
     - name: Validate composer.json and composer.lock
       run: composer validate --strict
     - name: Cache composer packages

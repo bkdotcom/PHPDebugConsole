@@ -140,12 +140,12 @@ function remove_action($name, $callable)
     $GLOBALS['wp_actions_filters']['actions'][$name] = \array_values($GLOBALS['wp_actions_filters']['actions'][$name]);
 }
 
-function add_filter($name, $callable)
+function add_filter($name, $callable, $priority = 10, $accepted_args = 1)
 {
     $GLOBALS['wp_actions_filters']['filters'][$name][] = $callable;
 }
 
-function remove_filter($name, $callable)
+function remove_filter($name, $callable, $priority = 10)
 {
     foreach ($GLOBALS['wp_actions_filters']['filters'][$name] as $key => $filter) {
         if ($filter === $callable) {

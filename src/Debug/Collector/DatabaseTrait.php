@@ -16,18 +16,18 @@ use bdk\Debug\Collector\StatementInfoLogger;
 use Pdo as PdoBase;
 
 /**
- * Used by DoctrineLogger, MySqli, and Pdo
+ * Used by DoctrineLogger, MySqliProxyListener, and PdoProxyListener
  */
 trait DatabaseTrait
 {
+    /** @var Debug */
+    protected $debug;
+
     /** @var string */
     protected $icon = ':database:';
 
     /** @var StatementInfoLogger */
     protected $statementInfoLogger;
-
-    /** @var Debug */
-    private $debug;
 
     /** @var array connection params */
     private $params;

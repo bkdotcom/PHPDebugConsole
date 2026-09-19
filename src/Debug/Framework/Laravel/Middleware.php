@@ -273,7 +273,7 @@ class Middleware
      *
      * @param array $info Route info
      *
-     * @return route onfo
+     * @return array route info
      */
     private function logRouteSetFile(array $info)
     {

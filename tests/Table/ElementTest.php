@@ -15,6 +15,7 @@ use TypeError;
 /**
  * PHPUnit tests for bdk\Table\Element
  *
+ * @covers \bdk\Table\AbstractElement
  * @covers \bdk\Table\Element
  */
 class ElementTest extends TestCase

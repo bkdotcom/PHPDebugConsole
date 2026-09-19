@@ -263,7 +263,7 @@ class TraceTest extends DebugTestFramework
                 array('key' => 'line'),
                 array('key' => 'function'),
             ),
-            'haveObjectRow' => false,
+            // 'haveObjectRow' => false,
             'inclArgs' => false,
             'inclContext' => false,
             'sortable' => false,

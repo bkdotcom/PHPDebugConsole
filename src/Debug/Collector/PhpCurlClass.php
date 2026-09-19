@@ -29,7 +29,8 @@ class PhpCurlClass extends \Curl_CurlProxy
      * Multiple signatures:
      *   __construct($base_url, $options) // Curl's constructor signature
      *   __construct($curl, $debug) // Pass an existing Curl instance
-     *   __construct($options, $debug) // options for listener & debug instance
+     *   __construct($debug, $options) // debug instance & options for listener
+     *   __construct($options) // options for listener
      *
      * @param string|array|Curl $baseUrl Base URL for Curl instance (or curl instance, or listener options)
      * @param array|Debug|null  $options Options for Curl instance (or debug instance)
@@ -38,17 +39,20 @@ class PhpCurlClass extends \Curl_CurlProxy
      */
     public function __construct($baseUrl = null, $options = array())
     {
-        $args = \array_replace([array(), null], \func_get_args());
+        $args = \array_replace([null, array()], \func_get_args());
 
         if ($baseUrl === null || \is_string($baseUrl)) {
             $subject = new Curl($baseUrl, $options);
             $listener = new PhpCurlClassProxyListener();
         } elseif ($args[0] instanceof Curl) {
             $subject = $args[0];
-            $listener = new PhpCurlClassProxyListener(array(), $args[1]);
-        } elseif (\is_array($args[0])) {
+            $listener = new PhpCurlClassProxyListener($args[1] ?: null, array());
+        } elseif ($args[0] instanceof Debug) {
             $subject = new Curl();
             $listener = new PhpCurlClassProxyListener($args[0], $args[1]);
+        } elseif (\is_array($args[0])) {
+            $subject = new Curl();
+            $listener = new PhpCurlClassProxyListener($args[1] ?: null, $args[0]);
         }
 
         $this->setSubject($subject);

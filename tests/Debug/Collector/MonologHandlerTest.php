@@ -159,7 +159,7 @@ class MonologHandlerTest extends DebugTestFramework
                     ['key' => 'name'],
                     ['key' => 'age'],
                 ],
-                'haveObjectRow' => false,
+                // 'haveObjectRow' => false,
                 'sortable' => true,
             ],
             'rows' => [

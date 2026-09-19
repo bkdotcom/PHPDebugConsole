@@ -2,6 +2,7 @@
 
 namespace bdk\Test\Table;
 
+use bdk\Debug\Utility\PhpType;
 use bdk\PhpUnitPolyfill\AssertionTrait;
 use bdk\Table\Factory;
 use PHPUnit\Framework\TestCase;
@@ -11,6 +12,7 @@ use stdClass;
  * PHPUnit tests for bdk\Table\Factory
  *
  * @covers \bdk\Table\Factory
+ * @covers \bdk\Table\FactoryHelper
  */
 class FactoryTest extends TestCase
 {
@@ -111,12 +113,144 @@ class FactoryTest extends TestCase
     public function testCreateWithScalarValues()
     {
         $factory = new Factory();
-        $data = [10, true, false, null, 'string'];
+        $data = [
+            10,
+            true,
+            false,
+            null,
+            'string',
+            new Fixture\Stringable('String Representation'),
+            new Fixture\Stringable('Change Me'),
+        ];
 
-        $table = $factory->create($data);
-
+        $table = $factory->create($data, array(
+            'getValInfo' => static function ($value, $isRow) {
+                $isObject = false;
+                $type = PhpType::getDebugType($value, $isRow ? 0 : PhpType::ENUM_AS_OBJECT, $isObject);
+                $toString = true;
+                if ($value instanceof \bdk\Test\Table\Fixture\Stringable && (string) $value === 'Change Me') {
+                    $toString = 'valInfo value';
+                }
+                return array(
+                    'className' => $isObject ? $type : null,
+                    'objectAsScalar' => false,
+                    'toString' => $toString,
+                    'type' => $isObject
+                        ? 'object'
+                        : $type,
+                );
+            },
+        ));
         self::assertInstanceOf(self::CLASS_TABLE, $table);
-        self::assertCount(5, $table->getRows());
+
+        $rows = $table->getRows();
+        self::assertCount(7, $rows);
+        // \bdk\Debug::varDump('table', $table);
+        // \ini_set('xdebug.var_display_max_depth', 6);
+        // var_dump($table);
+        self::assertSame(array(
+            array(
+                'attribs' => array(
+                    'class' => ['t_key'],
+                    'scope' => 'row',
+                ),
+                'key' => Factory::KEY_INDEX,
+                'tagName' => 'th',
+            ),
+            array(
+                'key' => Factory::KEY_CLASS_NAME,
+            ),
+            array(
+                'key' => Factory::KEY_SCALAR,
+            ),
+        ), $table->getMeta('columns'));
+        self::assertSame(array(
+            5,
+            \get_class($data[5]),
+            'String Representation',
+        ), $rows[5]->jsonSerialize());
+        self::assertSame(array(
+            6,
+            \get_class($data[6]),
+            'valInfo value',
+        ), $rows[6]->jsonSerialize());
+    }
+
+    /**
+     * Test create with scalar values
+     */
+    public function testCreateObjectWithScalar()
+    {
+        $factory = new Factory();
+        $data = [
+            10,
+            true,
+            false,
+            null,
+            'string',
+            new Fixture\Stringable('Use toString'), // will use __toString
+            new Fixture\Stringable('Don\'t use toString'), // won't use __toString
+        ];
+
+        $table = $factory->create($data, array(
+            'getValInfo' => static function ($value, $isRow) {
+                $isObject = false;
+                $type = PhpType::getDebugType($value, $isRow ? 0 : PhpType::ENUM_AS_OBJECT, $isObject);
+                $toString = true;
+                if ($value instanceof \bdk\Test\Table\Fixture\Stringable && (string) $value === 'Don\'t use toString') {
+                    $toString = false;
+                }
+                return array(
+                    'className' => $isObject ? $type : null,
+                    'objectAsScalar' => false,
+                    'toString' => $toString,
+                    'type' => $isObject
+                        ? 'object'
+                        : $type,
+                );
+            },
+        ));
+        self::assertInstanceOf(self::CLASS_TABLE, $table);
+        $rows = $table->getRows();
+        self::assertCount(7, $rows);
+
+        self::assertSame(array(
+            array(
+                'attribs' => array(
+                    'class' => ['t_key'],
+                    'scope' => 'row',
+                ),
+                'key' => Factory::KEY_INDEX,
+                'tagName' => 'th',
+            ),
+            array(
+                'key' => Factory::KEY_CLASS_NAME,
+            ),
+            array(
+                'key' => 'foo',
+            ),
+            array(
+                'key' => 'bar',
+            ),
+            array(
+                'key' => Factory::KEY_SCALAR,
+            ),
+        ), $table->getMeta('columns'));
+
+        self::assertSame(array(
+            5,
+            'bdk\Test\Table\Fixture\Stringable',
+            Factory::VAL_UNDEFINED,
+            Factory::VAL_UNDEFINED,
+            'Use toString',
+        ), $rows[5]->jsonSerialize());
+        self::assertSame(array(
+            6,
+            'bdk\Test\Table\Fixture\Stringable',
+            'foo',
+            'bar',
+            Factory::VAL_UNDEFINED,
+        ), $rows[6]->jsonSerialize());
     }
 
     /**
@@ -788,4 +922,3 @@ class FactoryTest extends TestCase
         self::assertNotContains(Factory::KEY_INDEX, $columnKeys);
     }
 }
-

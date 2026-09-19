@@ -17,6 +17,7 @@ use bdk\Test\Debug\DebugTestFramework;
  * @covers \bdk\Debug\Abstraction\Object\Constants
  * @covers \bdk\Debug\Abstraction\Object\Properties
  * @covers \bdk\Debug\Abstraction\Object\Methods
+ * @covers \bdk\Debug\Abstraction\Object\Subscriber
  * @covers \bdk\Debug\Dump\Base
  * @covers \bdk\Debug\Dump\Html
  * @covers \bdk\Debug\Dump\Html\Helper
@@ -74,7 +75,7 @@ class TableTest extends DebugTestFramework
         $rowsA = array(
             // note different order of keys / not all rows have all cols
             4 => array('name' => 'Bob', 'age' => '12', 'sex' => 'M', 'Naughty' => false),
-            2 => array('Naughty' => true, 'name' => 'Sally', 'extracol' => 'yes', 'sex' => 'F', 'age' => '10'),
+            2 => array('Naughty' => true, 'name' => new \bdk\Test\Debug\Fixture\TestObj('Sally'), 'extracol' => 'yes', 'sex' => 'F', 'age' => '10'),
         );
         $tableAProperties = array(
             'caption' => 'arg1',
@@ -114,7 +115,6 @@ class TableTest extends DebugTestFramework
                         'key' => 'extracol',
                     ),
                 ),
-                'haveObjectRow' => false,
                 'sortable' => true,
             ),
             'rows' => [
@@ -221,6 +221,7 @@ EOD;
             'closure' => static function ($foo) {
                 echo $foo;
             },
+            // 'testObj' => new \bdk\Test\Debug\Fixture\TestObj('to string value'), // __toString
         );
         $abstracter = Debug::getInstance()->abstracter;
         foreach ($vals as $k => $raw) {
@@ -455,7 +456,7 @@ EOD;
                                             'key' => 'extracol',
                                         ),
                                     ),
-                                    'haveObjectRow' => false,
+                                    // 'haveObjectRow' => false,
                                     'sortable' => true,
                                 ),
                                 'rows' => array(
@@ -552,7 +553,7 @@ EOD;
                                             'key' => \bdk\Table\Factory::KEY_SCALAR,
                                         ),
                                     ),
-                                    'haveObjectRow' => false,
+                                    // 'haveObjectRow' => false,
                                     'sortable' => true,
                                 ),
                                 'rows' => [
@@ -656,6 +657,7 @@ EOD;
                         $vals['resource']['raw'],
                         $vals['callable']['raw'],
                         $vals['closure']['raw'],
+                        // $vals['testObj']['raw'],
                     ),
                 ],
                 array(
@@ -684,7 +686,7 @@ EOD;
                                             'key' => \bdk\Table\Factory::KEY_SCALAR,
                                         ),
                                     ),
-                                    'haveObjectRow' => true,
+                                    // 'haveObjectRow' => true,
                                     'sortable' => true,
                                 ),
                                 'rows' => [
@@ -713,6 +715,13 @@ EOD;
                                         'Closure',
                                         $vals['closure']['crated'],
                                     ],
+                                    /*
+                                    [
+                                        5,
+                                        'bdk\Test\Debug\Fixture\TestObj',
+                                        'to string value',
+                                    ],
+                                    */
                                 ],
                                 'type' => 'table',
                                 'value' => null,

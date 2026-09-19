@@ -22,6 +22,7 @@ use bdk\Debug\Utility\Html;
  */
 class HtmlSanitize
 {
+    /** @var list<string> */
     public static $tagsWhitelist = [
         'a',
         'abbr',
@@ -92,7 +93,7 @@ class HtmlSanitize
      *
      * @var array<string,list<string>>
      *
-     * phpcs:disable SlevomatCodingStandard.Arrays.AlphabeticallySortedByKeys.IncorrectKeyOrder
+     * @phpcs:disable SlevomatCodingStandard.Arrays.AlphabeticallySortedByKeys.IncorrectKeyOrder
      */
     public static $attributes = array(
         'a' => ['href'],
@@ -237,7 +238,7 @@ class HtmlSanitize
      * @param string $tagName      tag name (ie "div" or "input")
      * @param string $attribString attribute string
      *
-     * @return array<string,mixed>
+     * @return string sanitized attribute string
      */
     private static function sanitizeAttributes($tagName, $attribString)
     {

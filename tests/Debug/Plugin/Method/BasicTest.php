@@ -490,7 +490,7 @@ class BasicTest extends DebugTestFramework
             array(
                 'entry' => function (LogEntry $logEntry) {
                     self::assertSame(array(
-                        'method' => 'error',
+                        'method' => 'warn',
                         'args' => array(
                             'Warning:',
                             'this is a warning',
@@ -523,7 +523,7 @@ class BasicTest extends DebugTestFramework
                     ), $this->helper->logEntryToArray($logEntry));
                 },
                 // note:  no data-file or data-line attributes
-                'html' => '<li class="error-warning m_error" data-channel="general.phperror"><span class="no-quotes t_string">Warning: </span><span class="t_string">this is a warning</span>, <span class="no-quotes t_string" data-type-more="filepath"><span class="t_string"><span class="file-path-rel">' . \dirname(__FILE__) . '/' . '</span><span class="file-basename">' . \basename(__FILE__) . '</span></span> (line <span class="t_int">42</span>)</span></li>',
+                'html' => '<li class="error-warning m_warn" data-channel="general.phperror"><span class="no-quotes t_string">Warning: </span><span class="t_string">this is a warning</span>, <span class="no-quotes t_string" data-type-more="filepath"><span class="t_string"><span class="file-path-rel">' . \dirname(__FILE__) . '/' . '</span><span class="file-basename">' . \basename(__FILE__) . '</span></span> (line <span class="t_int">42</span>)</span></li>',
             )
         );
 

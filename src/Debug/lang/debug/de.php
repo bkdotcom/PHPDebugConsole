@@ -1,4 +1,4 @@
-<?php
+<?php // @phpcs:ignore SlevomatCodingStandard.Files.FileLength.FileTooLong
 
 return array(
     'abs.max-depth' => 'MAXIMALE TIEFE',
@@ -254,6 +254,7 @@ return array(
     'word.environment' => 'Umgebung',
     'word.error' => 'Fehler',
     'word.excluded' => 'ausgeschlossen',
+    'word.functions' => 'funktionen',
     'word.limit' => 'limit',
     'word.locale' => 'Gebietsschema',
     'word.no' => 'nein',

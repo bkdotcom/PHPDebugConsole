@@ -143,9 +143,9 @@ class StringUtil
     /**
      * Interpolates context values into the message placeholders.
      *
-     * @param string|Stringable $message      message (string, or obj with __toString)
-     * @param array|object      $context      optional key/value array or object
-     * @param array             $placeholders gets set to the placeholders found in message
+     * @param string|\Stringable $message      message (string, or obj with __toString)
+     * @param array|object       $context      optional key/value array or object
+     * @param array              $placeholders gets set to the placeholders found in message
      *
      * @return string
      * @throws InvalidArgumentException if $message or $context invalid
@@ -153,13 +153,13 @@ class StringUtil
     public static function interpolate($message, $context = array(), &$placeholders = array())
     {
         static::interpolateAssertArgs($message, $context);
-        self::$interpContext = $context;
-        self::$interpIsArrayAccess = \is_array($context) || $context instanceof \ArrayAccess;
+        self::$interpolationContext = $context;
+        self::$interpolationIsArrayAccess = \is_array($context) || $context instanceof \ArrayAccess;
         $matches = [];
         \preg_match_all('/\{([a-zA-Z0-9._\\/-]+)\}/', (string) $message, $matches);
         $placeholders = \array_unique($matches[1]);
         $replaceVals = self::interpolateValues($placeholders);
-        self::$interpContext = array();
+        self::$interpolationContext = array();
         return \strtr((string) $message, $replaceVals);
     }
 

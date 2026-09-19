@@ -65,17 +65,8 @@ class ProxyHooks implements SubscriberInterface
             return $trace;
         }
         $class = $function['class'];
-        $count = \count($trace);
-        for ($i = 2; $i < $count; $i++) {
-            $function = isset($trace[$i]['function'])
-                ? $trace[$i]['function']
-                : null;
-            $function = $this->debug->backtrace->parseFunction($function);
-            if ($function['class'] !== $class && \strpos((string) $function['class'], 'bdk\\Debug') === false) {
-                break;
-            }
-        }
-        return \array_slice($trace, $i - 1);
+        $index = $this->findBacktraceStartFrame($trace, $class);
+        return \array_slice($trace, $index - 1);
     }
 
     /**
@@ -109,5 +100,28 @@ class ProxyHooks implements SubscriberInterface
         }
         $error['file'] = $frame['file'];
         $error['line'] = $frame['line'];
+    }
+
+    /**
+     * Find first "non-internal" frame in trace
+     *
+     * @param array  $trace Trace frames
+     * @param string $class Function that was called
+     *
+     * @return int trace index
+     */
+    private function findBacktraceStartFrame(array $trace, string $class)
+    {
+        $count = \count($trace);
+        for ($i = 2; $i < $count; $i++) {
+            $frame = \array_merge(array(
+                'function' => null,
+            ), $trace[$i]);
+            $parsed = $this->debug->backtrace->parseFunction($frame['function']);
+            if ($parsed['class'] !== $class && \strpos((string) $parsed['class'], 'bdk\\Debug') === false) {
+                break;
+            }
+        }
+        return $i;
     }
 }

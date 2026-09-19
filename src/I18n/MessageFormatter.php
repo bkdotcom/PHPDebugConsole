@@ -270,7 +270,7 @@ class MessageFormatter
     }
 
     /**
-     * Parse the givent token type
+     * Parse the given token type
      *
      * @param array $token parsed token
      * @param mixed $value the substitution value passed in the args array

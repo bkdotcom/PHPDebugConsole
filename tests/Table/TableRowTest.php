@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * PHPUnit tests for bdk\Table\TableRow
  *
- * @covers \bdk\Table\Element
+ * @covers \bdk\Table\AbstractElement
  * @covers \bdk\Table\TableRow
  */
 class TableRowTest extends TestCase

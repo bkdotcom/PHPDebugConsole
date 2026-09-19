@@ -6,6 +6,10 @@ class Stringable
 {
     private $message;
 
+    public $foo = 'foo';
+
+    public $bar = 'bar';
+
     public function __construct($message)
     {
         $this->message = $message;

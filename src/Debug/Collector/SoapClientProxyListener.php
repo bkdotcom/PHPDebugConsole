@@ -2,77 +2,46 @@
 
 namespace bdk\Debug\Collector;
 
-use bdk\Debug;
 use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Abstraction\Type;
-use bdk\Proxy\ListenerInterface;
 use DOMDocument;
 use ReflectionClass;
-use SoapClient as SoapClientBase;
 
 /**
  * Listener for SoapClient proxy
+ *
+ * cSpell:enableCompoundWords
  */
-class SoapClientProxyListener implements ListenerInterface
+class SoapClientProxyListener extends AbstractProxyListener
 {
-    /** @var Debug */
-    private $debug;
+    /** @var array<string,mixed> */
+    protected $options = array(
+        'channelKey' => 'Soap',
+        'channelOptions' => array(
+            'channelIcon' => ':send-receive:',
+            'channelName' => 'Soap',
+        ),
+    );
 
     /** @var DOMDocument */
     private $dom;
 
-    /** @var \Exception|null */
-    private $exception = null;
-
-    /** @var array */
-    private $initValues = array();
-
-    /** @var string */
-    protected $icon = ':send-receive:';
-
-    /** @var SoapClientBase */
-    private $subject;
-
-    /**
-     * Constructor
-     *
-     * @param Debug|null $debug (optional) $debug instance
-     */
-    public function __construct($debug = null)
-    {
-        if (!$debug) {
-            $debug = Debug::getChannel('Soap', array('icon' => $this->icon));
-        } elseif ($debug === $debug->rootInstance) {
-            $debug = $debug->getChannel('Soap', array('icon' => $this->icon));
-        }
-        $this->debug = $debug;
-
-        $this->dom = new DOMDocument();
-        $this->dom->preserveWhiteSpace = false;
-        $this->dom->formatOutput = true;
-        $debug->rootInstance->addPlugin($debug->pluginHighlight, 'highlight');
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function afterCall($methodName, array $arguments, $result, array $initValues, $exception = null)
-    {
-        $handlerMethod = 'afterCall' . \str_replace(' ', '', \ucwords(\str_replace('_', ' ', $methodName)));
-        if (\method_exists($this, $handlerMethod)) {
-            $this->initValues = $initValues;
-            $this->exception = $exception;
-            $this->$handlerMethod($arguments, $result);
-        }
-        return $result;
-    }
+    /** @var array debug meta array with icon */
+    private $metaIcon = array();
 
     /**
      * {@inheritDoc}
      */
     public function init($subject, $proxy)
     {
-        $this->subject = $subject;
+        parent::init($subject, $proxy);
+
+        $this->dom = new DOMDocument();
+        $this->dom->preserveWhiteSpace = false;
+        $this->dom->formatOutput = true;
+        $this->debug->rootInstance->addPlugin($this->debug->pluginHighlight, 'highlight');
+        $this->metaIcon = $this->debug->meta('icon', $this->options['channelOptions']['channelIcon']);
+
         $refClass = new ReflectionClass($this->subject);
         if ($refClass->hasProperty('trace')) {
             $this->debug->reflection->propSet($this->subject, 'trace', true);
@@ -82,29 +51,27 @@ class SoapClientProxyListener implements ListenerInterface
     /**
      * Log constructor
      *
-     * @param array $args   Constructor arguments
-     * @param array $result Constructor result (unused)
-     *
      * @return void
      */
-    public function afterCallConstruct(array $args, $result)
+    public function afterCallConstruct()
     {
-        $wsdl = $args[0];
-        $options = $args[1];
+        $wsdl = $this->arguments[0];
+        $options = $this->arguments[1];
 
-        $this->debug->groupCollapsed('SoapClient::__construct', $wsdl ?: 'non-WSDL mode', $this->debug->meta('icon', $this->icon));
+        $this->debug->groupCollapsed(
+            'SoapClient::__construct',
+            $wsdl ?: 'non-WSDL mode',
+            $this->metaIcon
+        );
         if ($wsdl && !empty($options['list_functions'])) {
-            $this->debug->log(
-                'functions',
-                $this->debug->abstracter->crateWithVals(
-                    $this->debugGetFunctions(),
-                    array(
-                        'options' => array(
-                            'showListKeys' => false,
-                        ),
-                    )
+            $this->debug->log($this->debug->i18n->trans('word.functions'), $this->debug->abstracter->crateWithVals(
+                $this->debugGetFunctions(),
+                array(
+                    'options' => array(
+                        'showListKeys' => false,
+                    ),
                 )
-            );
+            ));
         }
         if ($wsdl && !empty($options['list_types'])) {
             $this->debug->log($this->debug->i18n->trans('word.types'), $this->debugGetTypes());
@@ -118,34 +85,26 @@ class SoapClientProxyListener implements ListenerInterface
     /**
      * Log call to __call()
      *
-     * @param array $args   Method arguments
-     * @param mixed $result Method result
-     *
      * @return mixed
      */
-    protected function afterCallCall(array $args, $result)
+    protected function afterCallCall()
     {
-        $this->logReqRes($args[0]);
-        return $result;
+        $this->logReqRes($this->arguments[0]);
     }
 
     /**
      * Log call to __doRequest()
      *
-     * @param array $args   Method arguments
-     * @param mixed $result Method result
-     *
      * @return mixed
      */
-    protected function afterCallDoRequest(array $args, $result)
+    protected function afterCallDoRequest()
     {
-        $this->setLastRequest($args[0]);
-        $this->setLastResponse($result);
+        $this->setLastRequest($this->arguments[0]);
+        $this->setLastResponse($this->result);
         if ($this->isViaCall() === false) {
             // __doRequest called directly
-            $this->logReqRes($args[2], true);
+            $this->logReqRes($this->arguments[2], true);
         }
-        return $result;
     }
 
     /**
@@ -295,7 +254,7 @@ class SoapClientProxyListener implements ListenerInterface
         $fault = null;
         $xmlRequest = $this->debugGetXmlRequest($action);
         $xmlResponse = $this->debugGetXmlResponse($fault);
-        $this->debug->groupCollapsed('soap', $action, $this->debug->meta('icon', $this->icon));
+        $this->debug->groupCollapsed('soap', $action, $this->metaIcon);
         $this->debug->time(\microtime(true) - $this->initValues['timeStart']);
 
         if ($xmlRequest) {

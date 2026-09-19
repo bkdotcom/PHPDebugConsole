@@ -88,8 +88,8 @@ class FileLoader
             $this->lastError = 'No parser defined for ' . $ext . ' files';
             return array();
         }
-        \set_error_handler(static function ($errno, $errstr, $errfile, $errline) {
-            throw new ErrorException($errstr, 0, $errno, $errfile, $errline);
+        \set_error_handler(static function ($errno, $errstr, $file, $line) {
+            throw new ErrorException($errstr, 0, $errno, $file, $line);
         });
         $data = array();
         try {

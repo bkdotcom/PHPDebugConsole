@@ -10,6 +10,7 @@ use bdk\Test\Debug\Mock\SimpleCache as SimpleCacheMock;
 /**
  * PHPUnit tests for Debug class
  *
+ * @covers \bdk\Debug\Collector\AbstractProxyListener
  * @covers \bdk\Debug\Collector\SimpleCache
  * @covers \bdk\Debug\Collector\SimpleCacheProxyListener
  * @covers \bdk\Debug\Collector\SimpleCache\CallInfo

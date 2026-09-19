@@ -134,7 +134,7 @@ class Definition
             return $valueStore;
         }
 
-        $cacheKey = $this->getCacheKey($values['className']);
+        $cacheKey = $this->helper->getCacheKey($values['className']);
         $valueStore = $this->getAbstractionFromCache($cacheKey);
         if ($valueStore) {
             // store in data to keep track of which definitions are used in current request
@@ -342,19 +342,6 @@ class Definition
             $valueStore->setInherited($inherited);
         }
         return $valueStore;
-    }
-
-    /**
-     * Get data-path and cache key
-     *
-     * @param string $className Class name to build key from
-     *
-     * @return string
-     */
-    private function getCacheKey($className)
-    {
-        $cacheKey = \str_replace("\x00", 'x00', $className);
-        return 'classDefinition_' . \preg_replace('/[{}()\\/\\\\@:]/', '_', $cacheKey);
     }
 
     /**

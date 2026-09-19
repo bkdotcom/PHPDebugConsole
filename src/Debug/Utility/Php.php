@@ -18,10 +18,19 @@ use bdk\Debug\Utility\Reflection;
  */
 class Php
 {
+    #[\Deprecated('Use PhpType::IS_CALLABLE_ARRAY_ONLY')]
     const IS_CALLABLE_ARRAY_ONLY = 1;
+
+    #[\Deprecated('Use PhpType::IS_CALLABLE_OBJ_ONLY')]
     const IS_CALLABLE_OBJ_ONLY = 2;
+
+    #[\Deprecated('Use PhpType::IS_CALLABLE_SYNTAX_ONLY')]
     const IS_CALLABLE_SYNTAX_ONLY = 4;
+
+    #[\Deprecated('Use PhpType::IS_CALLABLE_NO_CALL')]
     const IS_CALLABLE_NO_CALL = 8; // don't test for __call / __callStatic methods
+
+    #[\Deprecated('Use PhpType::ENUM_AS_OBJECT')]
     const ENUM_AS_OBJECT = 16; // getDebugType treat enum as plain object (vs returning class::name)
 
     /** @var string[] list of allowed-to-be-unserialized classes passed to unserializeSafe */

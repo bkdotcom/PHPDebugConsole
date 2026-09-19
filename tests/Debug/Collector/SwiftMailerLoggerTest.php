@@ -315,9 +315,9 @@ Content-Transfer-Encoding: quoted-printable
     public function testExceptionThrown()
     {
         $this->expectException('Swift_TransportException');
-        $this->expectExceptionMessage('exception messsage');
+        $this->expectExceptionMessage('exception message');
         $logger = $this->getLogger();
-        $event = new Swift_Events_TransportExceptionEvent($this->getTransport(), new Swift_TransportException('exception messsage'));
+        $event = new Swift_Events_TransportExceptionEvent($this->getTransport(), new Swift_TransportException('exception message'));
         $logger->exceptionThrown($event);
     }
 

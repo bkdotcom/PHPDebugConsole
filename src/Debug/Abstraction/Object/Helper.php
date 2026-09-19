@@ -96,6 +96,19 @@ class Helper
     }
 
     /**
+     * Get data-path and cache key
+     *
+     * @param string $className Class name to build key from
+     *
+     * @return string
+     */
+    public function getCacheKey($className)
+    {
+        $cacheKey = \str_replace("\x00", 'x00', $className);
+        return 'classDefinition_' . \preg_replace('/[{}()\\/\\\\@:]/', '_', $cacheKey);
+    }
+
+    /**
      * Get the "friendly" class-name
      *
      * @param ReflectionClass $reflector ReflectionClass instance

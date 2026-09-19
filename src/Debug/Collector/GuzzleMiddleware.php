@@ -42,6 +42,17 @@ class GuzzleMiddleware extends AbstractAsyncMiddleware
     }
 
     /**
+     * @param callable $nextHandler next handler in stack
+     *
+     * @return callable
+     */
+    public function __invoke(callable $nextHandler)
+    {
+        $this->nextHandler = $nextHandler;
+        return [$this, 'onRequest'];
+    }
+
+    /**
      * Log Request Begin
      *
      * @param RequestInterface $request Request
@@ -69,7 +80,7 @@ class GuzzleMiddleware extends AbstractAsyncMiddleware
                 $options['allow_redirects']['on_redirect'] = [$this, 'onRedirect'];
             }
         }
-        $this->logRequest($request, $requestInfo);
+        $this->httpMessageLogger->logRequest($request, $requestInfo);
         return $this->doRequest($request, $options, $requestInfo);
     }
 
@@ -99,7 +110,7 @@ class GuzzleMiddleware extends AbstractAsyncMiddleware
                 true
             );
         }
-        $this->logResponse($response, $requestInfo, $reason);
+        $this->httpMessageLogger->logResponse($response, $requestInfo, $reason);
         $this->debug->groupEnd($meta);
         return \class_exists('GuzzleHttp\\Promise\\Create')
             ? Promise\Create::rejectionFor($reason)
@@ -117,8 +128,6 @@ class GuzzleMiddleware extends AbstractAsyncMiddleware
      */
     protected function doRequest(RequestInterface $request, array $options, array $requestInfo)
     {
-        // start timer
-        $this->debug->time($this->cfg['channelKey'] . ':' . $requestInfo['requestId']);
         $handler = $this->nextHandler;
         return $handler($request, $options)->then(
             function (ResponseInterface $response) use ($requestInfo) {

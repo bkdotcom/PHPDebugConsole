@@ -95,7 +95,6 @@ class ShortcodesTest extends DebugTestFramework
                                 'key' => 'links',
                             ),
                         ],
-                        'haveObjectRow' => false,
                         'sortable' => true,
                     ),
                     'rows' => [

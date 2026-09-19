@@ -2,12 +2,8 @@
 
 namespace bdk\Debug\Collector;
 
-use bdk\Debug;
 use bdk\Debug\Plugin\Redaction;
 use bdk\HttpMessage\Utility\Uri as UriUtils;
-use bdk\Proxy\ListenerInterface;
-use Exception;
-use OAuth as OAuthBase;
 
 /**
  * Listener for OAuth proxy
@@ -16,108 +12,62 @@ use OAuth as OAuthBase;
  *     $oauth = $debug->proxyManager->buildFromSubject($oauth);
  *     $oauth->setHandler(new OAuthProxyListener($debug));
  */
-class OAuthProxyListener implements ListenerInterface
+class OAuthProxyListener extends AbstractProxyListener
 {
     const OAUTH_CLASSNAME = 'OAuth';
 
-    /** @var string */
-    protected $icon = ':authorize:';
-
-    /** @var Debug */
-    private $debug;
-
-    /** @var Exception|null */
-    private $exception = null;
-
-    /** @var array */
-    private $initValues = array();
-
-    /** @var OAuthBase */
-    private $subject;
-
-    /**
-     * Constructor
-     *
-     * @param Debug|null $debug (optional) $debug instance
-     */
-    public function __construct($debug = null)
-    {
-        $channelKey = self::OAUTH_CLASSNAME;
-        $channelOptions = array(
-            'channelIcon' => $this->icon,
+    /** @var array<string,mixed> */
+    protected $options = array(
+        'channelKey' => 'OAuth',
+        'channelOptions' => array(
+            'channelIcon' => ':authorize:',
             'channelName' => 'OAuth',
-        );
-        if ($debug === null) {
-            $debug = Debug::getChannel($channelKey, $channelOptions);
-        } elseif ($debug === $debug->rootInstance) {
-            $debug = $debug->getChannel($channelKey, $channelOptions);
-        }
-        $this->debug = $debug;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function afterCall($methodName, array $arguments, $result, array $initValues, $exception = null)
-    {
-        $listenerMethod = 'afterCall' . \str_replace(' ', '', \ucwords(\str_replace('_', ' ', $methodName)));
-        if (\method_exists($this, $listenerMethod)) {
-            $this->initValues = $initValues;
-            $this->exception = $exception;
-            $this->$listenerMethod($arguments, $result);
-        }
-        return $result;
-    }
+        ),
+    );
 
     /**
      * {@inheritDoc}
      */
     public function init($subject, $proxy)
     {
-        $this->subject = $subject;
+        parent::init($subject, $proxy);
         $this->subject->enableDebug();
     }
 
     /**
      * Log calls to OAuth::fetch
      *
-     * @param array $arguments Arguments passed to OAuth::fetch
-     *
      * @return void
      */
-    protected function afterCallFetch(array $arguments)
+    protected function afterCallFetch()
     {
-        $this->debug->groupCollapsed(self::OAUTH_CLASSNAME . '::fetch', $this->getHttpMethod(), $arguments[0]);
-        $this->logRequest($arguments[0]);
+        $this->debug->groupCollapsed(self::OAUTH_CLASSNAME . '::fetch', $this->getHttpMethod(), $this->arguments[0]);
+        $this->logRequest($this->arguments[0]);
         $this->debug->groupEnd();
     }
 
     /**
      * Log calls to OAuth::getAccessToken
      *
-     * @param array $arguments Arguments passed to OAuth::getAccessToken
-     *
      * @return void
      */
-    protected function afterCallGetAccessToken(array $arguments)
+    protected function afterCallGetAccessToken()
     {
-        $this->debug->groupCollapsed(self::OAUTH_CLASSNAME . '::getAccessToken', $this->getHttpMethod(), $arguments[0]);
-        $this->logRequest($arguments[0]);
+        $this->debug->groupCollapsed(self::OAUTH_CLASSNAME . '::getAccessToken', $this->getHttpMethod(), $this->arguments[0]);
+        $this->logRequest($this->arguments[0]);
         $this->debug->groupEnd();
     }
 
     /**
      * Log calls to OAuth::getRequestToken
      *
-     * @param array $arguments Arguments passed to OAuth::getRequestToken
-     *
      * @return void
      */
-    protected function afterCallGetRequestToken(array $arguments)
+    protected function afterCallGetRequestToken()
     {
-        $this->debug->groupCollapsed(self::OAUTH_CLASSNAME . '::getRequestToken', $this->getHttpMethod(), $arguments[0]);
-        $this->debug->log($this->debug->i18n->trans('oauth.callback_url'), $arguments[1]);
-        $this->logRequest($arguments[0]);
+        $this->debug->groupCollapsed(self::OAUTH_CLASSNAME . '::getRequestToken', $this->getHttpMethod(), $this->arguments[0]);
+        $this->debug->log($this->debug->i18n->trans('oauth.callback_url'), $this->arguments[1]);
+        $this->logRequest($this->arguments[0]);
         $this->debug->groupEnd();
     }
 

@@ -281,7 +281,7 @@ class LoggerTest extends DebugTestFramework
                             array('key' => 'name'),
                             array('key' => 'age'),
                         ],
-                        'haveObjectRow' => false,
+                        // 'haveObjectRow' => false,
                         'sortable' => true,
                     ),
                     'rows' => [
@@ -355,7 +355,7 @@ class LoggerTest extends DebugTestFramework
                             array('key' => 'name'),
                             array('key' => 'age'),
                         ],
-                        'haveObjectRow' => false,
+                        // 'haveObjectRow' => false,
                         'sortable' => true,
                     ),
                     'rows' => [

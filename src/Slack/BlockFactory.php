@@ -93,7 +93,7 @@ class BlockFactory extends BlockElementsFactory
             'accessory' => null,
             'block_id' => null,     // max: 255 chars
             'fields' => array(),    // max: 10,  each text's max: 2000 chars
-            'text' => null,         // optional text obj... defaults to mrkdown
+            'text' => null,         // optional text obj... defaults to mrkdwn
                                     //   max: 3000 chars
             'type' => 'section',
         ),
@@ -266,7 +266,7 @@ class BlockFactory extends BlockElementsFactory
         $default = \array_merge(self::$defaults['section'], array(
             'accessory' => $accessory,
             'fields' => $fields,    // max: 10,  each text's max: 2000 chars
-            'text' => $text,        // optional text obj... defaults to mrkdown
+            'text' => $text,        // optional text obj... defaults to mrkdwn
                                     //   max: 3000 chars
         ));
         return self::initBlock($default, $values, static function (array $block) {

@@ -153,6 +153,7 @@ class Redaction extends AbstractComponent implements SubscriberInterface
         if ($this->cfg['enabled'] === false) {
             return $headers;
         }
+        $startLine = '';
         $isString = \is_string($headers);
         if ($isString) {
             list($startLine, $headers) = $this->parseHeaders($headers);
@@ -265,7 +266,7 @@ class Redaction extends AbstractComponent implements SubscriberInterface
     private function parseHeaders($headers)
     {
         $headerLines = \explode("\r\n", \trim($headers));
-        $startLine = null;
+        $startLine = '';
         $headers = array();
         \array_walk($headerLines, static function ($line, $i) use (&$headers, &$startLine) {
             if ($i === 0 && \strpos($line, ':') === false) {

@@ -18,6 +18,7 @@ use GuzzleHttp\Psr7\Response;
  *
  * @covers \bdk\Debug\Collector\AbstractAsyncMiddleware
  * @covers \bdk\Debug\Collector\GuzzleMiddleware
+ * @covers \bdk\Debug\Collector\HttpMessageLogger
  */
 class GuzzleMiddlewareTest extends DebugTestFramework
 {

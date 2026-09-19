@@ -3,11 +3,12 @@
 namespace bdk\Test\Debug\Plugin\Method;
 
 use bdk\Debug;
-use bdk\PhpUnitPolyfill\ExpectExceptionTrait;
 use bdk\HttpMessage\Response;
 use bdk\HttpMessage\ServerRequestExtended as ServerRequest;
 use bdk\HttpMessage\Stream;
+use bdk\PhpUnitPolyfill\ExpectExceptionTrait;
 use bdk\Test\Debug\DebugTestFramework;
+use Exception;
 
 /**
  * Test SerializeLog
@@ -177,9 +178,21 @@ class ReqResTest extends DebugTestFramework
             'Content-Type' => array('text/html'),
             'Content-Length' => array('1234'),
         ), $this->debug->getResponseHeaders());
-        self::assertSame('HTTP/1.0 200 OK' . "\n"
-            . 'Content-Type: text/html' . "\n"
-            . 'Content-Length: 1234', $this->debug->getResponseHeaders(true));
+        \set_error_handler(static function ($errType, $errMsg, $file, $line) {
+            throw new Exception($errMsg);
+        });
+        $exceptionMessage = null;
+        try {
+            $headersAsString = $this->debug->getResponseHeaders(true);
+            \bdk\debug::log('headersAsString', $headersAsString);
+            self::assertSame('HTTP/1.0 200 OK' . "\n"
+                . 'Content-Type: text/html' . "\n"
+                . 'Content-Length: 1234', $headersAsString);
+        } catch (Exception $e) {
+            $exceptionMessage = $e->getMessage();
+        }
+        \restore_error_handler();
+        self::assertSame('getResponseHeaders() $asString is deprecated', $exceptionMessage);
     }
 
     public function testGetServerParam()

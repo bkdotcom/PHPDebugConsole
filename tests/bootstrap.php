@@ -101,6 +101,7 @@ $debug = \bdk\Debug::getInstance(array(
         $debug = $event->getSubject();
         $wamp = $debug->getRoute('wamp');
         $debug->addPlugin($wamp);
+        $debug->cache->clear();
     },
     'route' => 'html',
     'serviceProvider' => array(

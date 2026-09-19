@@ -5,17 +5,12 @@ namespace bdk\Table;
 use bdk\Debug\Utility\ArrayUtil;
 use bdk\Debug\Utility\Html;
 use InvalidArgumentException;
-use JsonSerializable;
-use Serializable;
 
 /**
  * Base class for table elements (Table, TableRow, TableCell)
  */
-class Element implements JsonSerializable, Serializable
+class Element extends AbstractElement
 {
-    /** @var array<string,mixed> */
-    protected $attribs = array();
-
     /** @var bool */
     protected $buildingHtml = false;
 
@@ -24,25 +19,11 @@ class Element implements JsonSerializable, Serializable
         'indent' => false,
     );
 
-    /** @var list<Element> */
-    protected $children = array();
-
-    /** @var array<string,mixed> */
-    protected $defaults = array(
-        'tagName' => 'div',
-    );
-
-    /** @var string|null */
-    protected $html = null;
-
     /** @var array<string,mixed> */
     protected $meta = array();
 
     /** @var Element|null */
     protected $parent = null;
-
-    /** @var string */
-    protected $tagName = 'div';
 
     /**
      * Constructor
@@ -66,45 +47,6 @@ class Element implements JsonSerializable, Serializable
     }
 
     /**
-     * Serialize magic method
-     * (since php 7.4)
-     *
-     * @return array<TKey,TValue>
-     */
-    public function __serialize()
-    {
-        $data = array(
-            'attribs' => $this->attribs,
-            'children' => \array_map(static function ($child) {
-                $data = $child->__serialize();
-                if (\count($data) === 1) {
-                    return \reset($data);
-                }
-                return $data;
-            }, $this->children),
-            'html' => $this->html,
-            'meta' => $this->getMeta(),
-            'tagName' => $this->tagName,
-        );
-        $data = \array_filter($data, static function ($val) {
-            return $val !== null && $val !== [];
-        });
-        return ArrayUtil::diffDeep($data, $this->defaults);
-    }
-
-    /**
-     * Unserialize
-     *
-     * @param array $data serialized data
-     *
-     * @return void
-     */
-    public function __unserialize(array $data)
-    {
-        $this->setProperties($data);
-    }
-
-    /**
      * Get html attributes
      *
      * @return array
@@ -122,7 +64,7 @@ class Element implements JsonSerializable, Serializable
     /**
      * Get child elements
      *
-     * @return array<AbstractElement>
+     * @return array<Element>
      */
     public function getChildren()
     {
@@ -165,25 +107,7 @@ class Element implements JsonSerializable, Serializable
     }
 
     /**
-     * Return element as html
-     *
-     * @return string
-     */
-    public function getOuterHtml()
-    {
-        // get innerHTML first... may update attribs
-        $innerHtml = $this->getHtml();
-        return Html::buildTag($this->getTagName(), $this->getAttribs(), $innerHtml);
-    }
-
-    /**
-     * Get meta value(s)
-     *
-     * @param string $key     key to get
-     *                        if not passed, return all meta values
-     * @param mixed  $default (null) value to get
-     *
-     * @return mixed
+     * {@inheritDoc}
      */
     public function getMeta($key = null, $default = null)
     {
@@ -194,6 +118,18 @@ class Element implements JsonSerializable, Serializable
         return \array_key_exists($key, $this->meta)
             ? $this->meta[$key]
             : $default;
+    }
+
+    /**
+     * Return element as html
+     *
+     * @return string
+     */
+    public function getOuterHtml()
+    {
+        // get innerHTML first... may update attribs
+        $innerHtml = $this->getHtml();
+        return Html::buildTag($this->getTagName(), $this->getAttribs(), $innerHtml);
     }
 
     /**
@@ -426,50 +362,6 @@ class Element implements JsonSerializable, Serializable
     }
 
     /**
-     * Implements `JsonSerializable`
-     *
-     * @return array<TKey,TValue>
-     */
-    #[\ReturnTypeWillChange]
-    public function jsonSerialize()
-    {
-        $data = $this->__serialize();
-        if (\array_keys($data) === ['children']) {
-            return $data['children'];
-        }
-        if (\array_keys($data) === ['html']) {
-            return $data['html'];
-        }
-        return $data;
-    }
-
-    /**
-     * Implements `Serializable`
-     *
-     * @return string
-     */
-    public function serialize()
-    {
-        return \serialize($this->__serialize());
-    }
-
-    /**
-     * Implements `Serializable`
-     *
-     * @param string $data serialized data
-     *
-     * @return void
-     */
-    public function unserialize($data)
-    {
-        /** @var mixed */
-        $unserialized = \unserialize($data);
-        if (\is_array($unserialized)) {
-            $this->__unserialize($unserialized);
-        }
-    }
-
-    /**
      * Add/remove class values
      *
      * @param array $existing start values
@@ -529,22 +421,5 @@ class Element implements JsonSerializable, Serializable
                 : $classesArray,
             $classesCurrent,
         ];
-    }
-
-    /**
-     * Set multiple properties via setter methods
-     *
-     * @param array<string,mixed> $props Properties
-     *
-     * @return void
-     */
-    protected function setProperties(array $props)
-    {
-        foreach ($props as $name => $val) {
-            $method = 'set' . \ucfirst($name);
-            if (\method_exists($this, $method)) {
-                $this->$method($val);
-            }
-        }
     }
 }

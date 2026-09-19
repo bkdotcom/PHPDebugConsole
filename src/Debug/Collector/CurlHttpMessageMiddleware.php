@@ -38,6 +38,17 @@ class CurlHttpMessageMiddleware extends AbstractAsyncMiddleware
     }
 
     /**
+     * @param callable $nextHandler next handler in stack
+     *
+     * @return callable
+     */
+    public function __invoke(callable $nextHandler)
+    {
+        $this->nextHandler = $nextHandler;
+        return [$this, 'onRequest'];
+    }
+
+    /**
      * Log Request Begin
      *
      * @param CurlReqRes $curlReqRes CurlReqRes instance
@@ -57,7 +68,7 @@ class CurlHttpMessageMiddleware extends AbstractAsyncMiddleware
         if ($requestInfo['isAsynchronous'] === false) {
             $curlReqRes->setOption('onRedirect', [$this, 'onRedirect']);
         }
-        $this->logRequest($request, $requestInfo);
+        $this->httpMessageLogger->logRequest($request, $requestInfo);
         return $this->doRequest($curlReqRes, $requestInfo);
     }
 
@@ -67,7 +78,7 @@ class CurlHttpMessageMiddleware extends AbstractAsyncMiddleware
      * @param RequestException $reason      Reject reason
      * @param array            $requestInfo Request information
      *
-     * @return bdk\Promise
+     * @return Promise
      */
     public function onRejected(RequestException $reason, array $requestInfo)
     {
@@ -85,7 +96,7 @@ class CurlHttpMessageMiddleware extends AbstractAsyncMiddleware
                 true
             );
         }
-        $this->logResponse($response, $requestInfo, $reason);
+        $this->httpMessageLogger->logResponse($response, $requestInfo, $reason);
         $this->debug->groupEnd($meta);
         return Promise::rejectionFor($reason);
     }
@@ -100,8 +111,6 @@ class CurlHttpMessageMiddleware extends AbstractAsyncMiddleware
      */
     protected function doRequest(CurlReqRes $curlReqRes, array $requestInfo)
     {
-        // start timer
-        $this->debug->time($this->cfg['channelKey'] . ':' . $requestInfo['requestId']);
         $handler = $this->nextHandler;
         return $handler($curlReqRes)->then(
             function (ResponseInterface $response) use ($requestInfo) {

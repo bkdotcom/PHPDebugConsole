@@ -178,7 +178,7 @@ class DebugTestFramework extends DOMTestCase
             ));
         }
 
-        self::$errorHandlerPrev = \set_error_handler(static function ($errno, $errstr, $errfile, $errline) {
+        self::$errorHandlerPrev = \set_error_handler(static function ($errno, $errstr, $file, $line) {
             if (!(\error_reporting() & $errno)) {
                 // suppressed
                 return true;
@@ -188,24 +188,24 @@ class DebugTestFramework extends DOMTestCase
             if (
                 $errno === E_DEPRECATED
                 && \strpos($errstr, 'the explicit nullable type must be used') !== false
-                && \strpos($errfile, $dirVendor) === 0
+                && \strpos($file, $dirVendor) === 0
             ) {
                 // ignore vendor "implicit nullable type" deprecation notices
                 /*
                 \print_r(array(
                     'message' => $errstr,
-                    'file' => $errfile,
-                    'line' => $errline,
+                    'file' => $file,
+                    'line' => $line,
                 ));
                 */
                 return true;
             }
             if (self::$allowError && self::$errorHandlerPrev) {
-                Debug::getInstance()->errorHandler->handleError($errno, $errstr, $errfile, $errline);
-                // \call_user_func(self::$errorHandlerPrev, $errno, $errstr, $errfile, $errline);
+                Debug::getInstance()->errorHandler->handleError($errno, $errstr, $file, $line);
+                // \call_user_func(self::$errorHandlerPrev, $errno, $errstr, $file, $line);
                 return true;
             }
-            throw new \ErrorException($errstr, 0, $errno, $errfile, $errline);
+            throw new \ErrorException($errstr, 0, $errno, $file, $line);
         });
     }
 

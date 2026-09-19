@@ -76,7 +76,6 @@ class Subscriber implements SubscriberInterface
             'DateTime' => [$this, 'onStartDateTime'],
             'DateTimeImmutable' => [$this, 'onStartDateTime'],
             'mysqli' => [$this, 'onStartMysqli'],
-            'bdk\Debug\Abstraction\Object\Definition' => [$this, 'onStartAbstractObjectDefinition'],
             'bdk\Debug\Data' => [$this, 'onStartData'],
             'bdk\Debug\Utility\PhpDoc' => [$this, 'onStartPhpDoc'],
         );
@@ -109,7 +108,7 @@ class Subscriber implements SubscriberInterface
         if (isset($abs['methods']['__toString'])) {
             $abs['methods']['__toString']['returnValue'] = $this->abstractObject->methods->toString($abs);
         }
-        $this->promoteParamDescs($abs);
+        $this->promoteParamDescriptions($abs);
     }
 
     /**
@@ -183,18 +182,6 @@ class Subscriber implements SubscriberInterface
             $abs['properties'][$name]['value'] = $refObject->getProperty($name)->getValue($obj);
         }
         \restore_error_handler();
-    }
-
-    /**
-     * Don't inspect Definition cache
-     *
-     * @param ObjectAbstraction $abs Object abstraction instance
-     *
-     * @return void
-     */
-    private function onStartAbstractObjectDefinition(ObjectAbstraction $abs)
-    {
-        $abs['propertyOverrideValues']['cache'] = Abstracter::NOT_INSPECTED;
     }
 
     /**
@@ -323,7 +310,7 @@ class Subscriber implements SubscriberInterface
      *
      * @return void
      */
-    private function promoteParamDescs(ObjectAbstraction $abs)
+    private function promoteParamDescriptions(ObjectAbstraction $abs)
     {
         if (isset($abs['methods']['__construct']) === false) {
             return;

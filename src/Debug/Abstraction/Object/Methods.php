@@ -214,7 +214,7 @@ class Methods extends AbstractInheritable
     private function addViaPhpDoc(Abstraction $abs)
     {
         $declaredLast = $abs['className'];
-        $phpDoc = $this->helper->getPhpDoc($abs['reflector'], $abs['fullyQualifyPhpDocType']);
+        $phpDoc = $this->phpDoc->getPhpDoc($abs['reflector'], $abs['fullyQualifyPhpDocType']);
         if (
             empty($phpDoc['method'])
             && \array_intersect_key($abs['methods'], \array_flip(['__call', '__callStatic']))
@@ -275,7 +275,7 @@ class Methods extends AbstractInheritable
         $phpDoc = array();
         $reflector = $abs['reflector'];
         while ($reflector = $reflector->getParentClass()) {
-            $phpDoc = $this->helper->getPhpDoc($reflector, $abs['fullyQualifyPhpDocType']);
+            $phpDoc = $this->phpDoc->getPhpDoc($reflector, $abs['fullyQualifyPhpDocType']);
             if (isset($phpDoc['method'])) {
                 $declaredLast = $reflector->getName();
                 break;
@@ -358,7 +358,7 @@ class Methods extends AbstractInheritable
      */
     private function addViaRefBuildInit(Abstraction $abs, ReflectionMethod $refMethod)
     {
-        $phpDoc = $this->helper->getPhpDoc($refMethod, $abs['fullyQualifyPhpDocType']);
+        $phpDoc = $this->phpDoc->getPhpDoc($refMethod, $abs['fullyQualifyPhpDocType']);
         $returnTag = isset($phpDoc['return']) ? $phpDoc['return'] : array(
             'desc' => '',
             'type' => null,

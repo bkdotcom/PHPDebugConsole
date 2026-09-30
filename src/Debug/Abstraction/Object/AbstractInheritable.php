@@ -12,6 +12,7 @@ namespace bdk\Debug\Abstraction\Object;
 
 use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\AbstractObject;
+use bdk\Debug\Abstraction\Object\HelperPhpDoc as PhpDoc;
 use ReflectionClass;
 use Reflector;
 
@@ -26,6 +27,9 @@ abstract class AbstractInheritable
     /** @var Helper */
     protected $helper;
 
+    /** @var PhpDoc */
+    protected $phpDoc;
+
     /** @var array<string,mixed> */
     protected static $values = array();
 
@@ -38,6 +42,7 @@ abstract class AbstractInheritable
     {
         $this->abstracter = $abstractObject->abstracter;
         $this->helper = $abstractObject->helper;
+        $this->phpDoc = $abstractObject->phpDoc;
     }
 
     /**

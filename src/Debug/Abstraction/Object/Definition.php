@@ -15,6 +15,7 @@ use bdk\Debug\Abstraction\AbstractObject;
 use bdk\Debug\Abstraction\Object\Abstraction as ObjectAbstraction;
 use bdk\Debug\Abstraction\Object\Constants;
 use bdk\Debug\Abstraction\Object\Helper;
+use bdk\Debug\Abstraction\Object\HelperPhpDoc as PhpDoc;
 use bdk\Debug\Abstraction\Object\Methods;
 use bdk\Debug\Abstraction\Object\Properties;
 use bdk\PubSub\ValueStore;
@@ -45,6 +46,9 @@ class Definition
 
     /** @var ValueStore|null base/default class values */
     protected $default;
+
+    /** @var PhpDoc */
+    protected $phpDoc;
 
     /** @var array<string,mixed> Array of key/values */
     protected static $values = array(
@@ -92,14 +96,15 @@ class Definition
     public function __construct(AbstractObject $abstractObject)
     {
         $this->debug = $abstractObject->debug;
-        $this->object = $abstractObject;
         $this->helper = $abstractObject->helper;
+        $this->object = $abstractObject;
+        $this->phpDoc = $abstractObject->phpDoc;
+
         $this->constants = $abstractObject->constants;
         $this->methods = $abstractObject->methods;
         $this->properties = $abstractObject->properties;
 
-        $defaultValues = $abstractObject->buildValues();
-        self::$values['cfgFlags'] = $defaultValues['cfgFlags'];
+        self::$values['cfgFlags'] = $abstractObject->buildValues()['cfgFlags'];
     }
 
     /**
@@ -170,10 +175,8 @@ class Definition
         if ($this->default) {
             return $this->default;
         }
-        $values = $this->object->buildValues(static::buildValues());
-        $this->default = new ValueStore($values);
-        $dataPath = ['classDefinitions', self::$values['className']];
-        $this->debug->data->set($dataPath, $this->default);
+        $this->default = new ValueStore($this->object->buildValues(static::buildValues()));
+        $this->debug->data->set(['classDefinitions', self::$values['className']], $this->default);
         return $this->default;
     }
 
@@ -280,17 +283,14 @@ class Definition
      */
     protected function addPhpDoc(ValueStore $abs)
     {
-        $reflector = $abs['reflector'];
         $fullyQualifyType = $abs['fullyQualifyPhpDocType'];
-        $phpDoc = $this->helper->getPhpDoc($reflector, $fullyQualifyType);
-        while (
-            ($reflector = $reflector->getParentClass())
-            && $phpDoc === array('desc' => '', 'summary' => '')
-        ) {
-            $phpDoc = $this->helper->getPhpDoc($reflector, $fullyQualifyType);
-        }
+        $reflector = $abs['reflector'];
+        do {
+            $phpDoc = $this->phpDoc->getPhpDoc($reflector, $fullyQualifyType);
+            $reflector = $reflector->getParentClass();
+        } while ($reflector && $phpDoc === array('desc' => '', 'summary' => ''));
         unset($phpDoc['method']);
-        // magic properties removed via PropertiesPhpDoc::addViaPhpDocIter
+        // magic properties removed via HelperPhpDoc::addViaPhpDocIter
         $abs['phpDoc'] = $phpDoc;
     }
 
@@ -313,6 +313,7 @@ class Definition
         $this->constants->addCases($abs);
         $this->methods->add($abs);
         $this->properties->add($abs);
+        $this->phpDoc->addMixin($abs);
 
         if ($abs['className'] === 'Closure') {
             // __invoke is "unique" per instance
@@ -385,7 +386,7 @@ class Definition
         $values = \array_merge(array(
             'className' => \is_object($obj)
                 ? \get_class($obj)
-                : (string) $obj,
+                : \ltrim((string) $obj, '\\'),
             'isExcluded' => false,
             'isMaxDepth' => false,
             'reflector' => null,
@@ -420,6 +421,7 @@ class Definition
                 'isReadOnly' => PHP_VERSION_ID >= 80200 && $reflector->isReadOnly(),
                 'isTrait' => $reflector->isTrait(),
             ),
+            self::$valuesTemp,
             \array_intersect_key($values, self::$valuesTemp)
         ));
     }

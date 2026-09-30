@@ -145,9 +145,9 @@ class Subscriber implements SubscriberInterface
         $reflector = $abs['reflector'];
         $name = $abs->getSubject()->name;
         $caseReflector = $reflector->getCase($name);
-        $phpDocCase = $this->abstractObject->helper->getPhpDocVar($caseReflector);
+        $phpDocCase = $this->abstractObject->phpDoc->getPhpDocVar($caseReflector);
         if ($phpDocCase) {
-            $phpDoc = $this->abstractObject->helper->getPhpDoc($reflector);
+            $phpDoc = $this->abstractObject->phpDoc->getPhpDoc($reflector);
             $phpDoc = \array_merge($phpDoc, array(
                 'desc' => \trim($phpDoc['summary'] . "\n" . $phpDoc['desc']),
                 'summary' => $phpDocCase['summary'],

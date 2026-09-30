@@ -61,7 +61,8 @@ class Properties extends AbstractSection
             'isDeprecated' => $info['isDeprecated'],
             'isDynamic' => $info['declaredLast'] === null
                 && $info['valueFrom'] === 'value'
-                && $info['objClassName'] !== 'stdClass',
+                && $info['objClassName'] !== 'stdClass'
+                && \in_array('magic', $visClasses, true) === false, // property "inherited" from @mixin is set to magic
             'isEager' => !empty($info['isEager']),
             'isFinal' => $info['isFinal'],
             'isPromoted' => $info['isPromoted'],

@@ -288,21 +288,20 @@ class PhpDoc
                 \array_fill_keys(\array_intersect($parser['parts'], ['desc', 'summary']), '')
             );
         foreach ((array) $parser['callable'] as $callable) {
-            $parsed = \call_user_func(
-                $callable,
-                $parsed,
-                array(
-                    'className' => $this->className,
-                    'elementName' => $elementName,
-                    'fullyQualifyType' => $this->fullyQualifyType,
-                    'phpDoc' => $this,
-                    'reflector' => $this->reflector,
-                    'tagName' => $tagName,
-                    'tagStr' => $tagStr,
-                )
+            $info = array(
+                'className' => $this->className,
+                'elementName' => $elementName,
+                'fullyQualifyType' => $this->fullyQualifyType,
+                'phpDoc' => $this,
+                'reflector' => $this->reflector,
+                'tagName' => $tagName,
+                'tagStr' => $tagStr,
             );
+            $parsed = \call_user_func($callable, $parsed, $info);
         }
-        $parsed['desc'] = $this->helper->trimDesc($parsed['desc']);
+        if (!empty($parsed['desc'])) {
+            $parsed['desc'] = $this->helper->trimDesc($parsed['desc']);
+        }
         \ksort($parsed);
         return $parsed;
     }

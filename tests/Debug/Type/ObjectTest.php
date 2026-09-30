@@ -24,6 +24,7 @@ use ReflectionObject;
  * @covers \bdk\Debug\Abstraction\Object\Constants
  * @covers \bdk\Debug\Abstraction\Object\Definition
  * @covers \bdk\Debug\Abstraction\Object\Helper
+ * @covers \bdk\Debug\Abstraction\Object\HelperPhpDoc
  * @covers \bdk\Debug\Abstraction\Object\MethodParams
  * @covers \bdk\Debug\Abstraction\Object\Methods
  * @covers \bdk\Debug\Abstraction\Object\Properties
@@ -805,6 +806,67 @@ EOD;
                         // echo 'expect = ' . $expect . "\n\n";
                         // echo 'actual = ' . $html . "\n";
                         self::assertStringContainsString($expect, $html);
+                    },
+                ),
+            ),
+
+            'phpDocMixin' => array(
+                'log',
+                array(
+                    new \bdk\Test\Debug\Fixture\Utility\PhpDocMixinTag(),
+                ),
+                array(
+                    'entry' => static function (LogEntry $logEntry) {
+                        $objAbs = $logEntry['args'][0];
+                        // \bdk\Debug::varDump('abs', $objAbs->getValues());
+                        // \bdk\Debug::varDump($objAbs['phpDoc']);
+                        self::assertSame(
+                            array(
+                                'desc' => '',
+                                'mixin' => [
+                                    array(
+                                        'class' => '\\bdk\\Test\\Debug\\Fixture\\Utility\\Mixin',
+                                        'desc' => '',
+                                    ),
+                                ],
+                                'summary' => 'I\'m a class comment with the mixin tag',
+                            ),
+                            $objAbs['phpDoc']
+                        );
+                        self::assertSame(['die','eat','live','repeat'], \array_keys($objAbs['methods']));
+                        self::assertSame('magic', $objAbs['methods']['eat']['visibility']);
+                        self::assertSame('I\'m a public method', $objAbs['methods']['eat']['phpDoc']['summary']);
+                        self::assertSame('Defined in Mixin', $objAbs['methods']['eat']['phpDoc']['desc']);
+                        self::assertSame('I\'m a public method', $objAbs['methods']['live']['phpDoc']['summary']);
+                        // properties
+                        self::assertSame(['bibbidi','bobbidi','boo','foo','things'], \array_keys($objAbs['properties']));
+                        self::assertSame(['magic'], $objAbs['properties']['foo']['visibility']);
+                        self::assertSame('Defined in Mixin', $objAbs['properties']['foo']['phpDoc']['summary']);
+                        self::assertSame('Defined in PhpDocMixinTag', $objAbs['properties']['bibbidi']['phpDoc']['summary']);
+                    },
+                    'html' => static function ($html) {
+                        $expect = '<li class="m_log"><div class="groupByInheritance t_object" data-accessible="public"><span class="t_identifier" data-type-more="className" title="I&#039;m a class comment with the mixin tag"><span class="classname"><span class="namespace">bdk\Test\Debug\Fixture\Utility\</span>PhpDocMixinTag</span></span>
+                            <dl class="object-inner">
+                            <dt class="properties">properties</dt>
+                            <dd class="property public"><span class="t_modifier_public">public</span> <span class="t_type">string</span> <span class="no-quotes t_identifier t_string" title="Defined in PhpDocMixinTag">bibbidi</span> <span class="t_operator">=</span> <span class="t_string">foo</span></dd>
+                            <dd class="magic property"><span class="t_modifier_magic">magic</span> <span class="t_type">string</span> <span class="no-quotes t_identifier t_string" title="Defined in Mixin">foo</span> <span class="t_operator">=</span> <span class="t_string">foo</span></dd>
+                            <dd class="magic property"><span class="t_modifier_magic">magic</span> <span class="t_type">array</span> <span class="no-quotes t_identifier t_string" title="a bunch of things">things</span></dd>
+                            <dd class="property protected"><span class="t_modifier_protected">protected</span> <span class="no-quotes t_identifier t_string">bobbidi</span> <span class="t_operator">=</span> <span class="t_string">bar</span></dd>
+                            <dd class="private property"><span class="t_modifier_private">private</span> <span class="no-quotes t_identifier t_string">boo</span> <span class="t_operator">=</span> <span class="t_string">baz</span></dd>
+                            <dt class="methods">methods</dt>
+                            <dd class="method public"><span class="t_modifier_public">public</span> <span class="t_identifier" title="I&#039;m a public method">live</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
+                            <dd class="magic method"><span class="t_modifier_magic">magic</span> <span class="t_identifier" title="I&#039;m a public method
+
+                            Defined in Mixin">eat</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
+                            <dd class="method protected"><span class="t_modifier_protected">protected</span> <span class="t_identifier" title="I&#039;m a public method">die</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
+                            <dd class="method private"><span class="t_modifier_private">private</span> <span class="t_identifier" title="I&#039;m a private method">repeat</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
+                            <dt>phpDoc</dt>
+                            <dd class="phpdoc phpdoc-mixin"><span class="phpdoc-tag">mixin</span><span class="t_operator">:</span> \bdk\Test\Debug\Fixture\Utility\Mixin</dd>
+                            </dl>
+                            </div></li>';
+                        // echo 'expect = ' . $expect . "\n\n";
+                        // echo 'actual = ' . $html . "\n";
+                        self::assertStringContainsString(self::normalizeString($expect), self::normalizeString($html));
                     },
                 ),
             ),

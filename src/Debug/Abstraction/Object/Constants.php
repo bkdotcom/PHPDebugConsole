@@ -167,7 +167,7 @@ class Constants extends AbstractInheritable
      */
     private function getCaseRefInfo(ReflectionEnumUnitCase $refCase)
     {
-        $phpDoc = $this->helper->getPhpDocVar($refCase);
+        $phpDoc = $this->phpDoc->getPhpDocVar($refCase);
         unset($phpDoc['type']);
         return array(
             'attributes' => $this->attributeCollect
@@ -196,7 +196,7 @@ class Constants extends AbstractInheritable
         if ($value instanceof UnitEnum) {
             $value = $this->abstracter->crate($value, $this->abs['debugMethod']);
         }
-        $phpDoc = $this->helper->getPhpDocVar($refConstant, $this->abs['fullyQualifyPhpDocType']);
+        $phpDoc = $this->phpDoc->getPhpDocVar($refConstant, $this->abs['fullyQualifyPhpDocType']);
         $typeInfo = $this->helper->getType($refConstant, $phpDoc['type']);
         unset($phpDoc['type']);
         return static::buildValues(array(

@@ -10,9 +10,10 @@
 
 namespace bdk\Debug\Abstraction\Object;
 
-use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Abstraction\AbstractObject;
+use bdk\Debug\Abstraction\Object\Abstraction as ObjectAbstraction;
 use bdk\Debug\Abstraction\Object\Helper;
+use bdk\Debug\Abstraction\Object\HelperPhpDoc as PhpDoc;
 
 /**
  * Get object magic-property info
@@ -29,30 +30,34 @@ class PropertiesPhpDoc
         'property-write' => 'magic-write',
     );
 
+    /** @var PhpDoc */
+    private $phpDoc;
+
     /**
      * Constructor
      *
-     * @param Helper $helper Helper instance
+     * @param AbstractObject $abstractObject Object abstracter
      */
-    public function __construct(Helper $helper)
+    public function __construct(AbstractObject $abstractObject)
     {
-        $this->helper = $helper;
+        $this->helper = $abstractObject->helper;
+		$this->phpDoc = $abstractObject->phpDoc;
     }
 
     /**
      * "Magic" properties may be defined in a class' doc-block
      * If so... move this information to the properties array
      *
-     * @param Abstraction $abs Object Abstraction instance
+     * @param ObjectAbstraction $abs Object Abstraction instance
      *
      * @return void
      *
      * @see http://docs.phpdoc.org/references/phpdoc/tags/property.html
      */
-    public function addViaPhpDoc(Abstraction $abs)
+    public function addMagicProperties(ObjectAbstraction $abs)
     {
         $declaredLast = $abs['className'];
-        $phpDoc = $this->helper->getPhpDoc($abs['reflector'], $abs['fullyQualifyPhpDocType']);
+        $phpDoc = $this->phpDoc->getPhpDoc($abs['reflector'], $abs['fullyQualifyPhpDocType']);
         $haveMagic = !empty(\array_intersect_key($phpDoc, $this->magicPhpDocTags));
         if (!$haveMagic && $abs['reflector']->hasMethod('__get')) {
             // phpDoc doesn't contain any @property tags
@@ -68,16 +73,16 @@ class PropertiesPhpDoc
     /**
      * Inspect inherited classes until we find properties defined in PhpDoc
      *
-     * @param Abstraction $abs Object Abstraction instance
+     * @param ObjectAbstraction $abs Object Abstraction instance
      *
      * @return string|null class where found
      */
-    private function addViaPhpDocInherit(Abstraction $abs)
+    private function addViaPhpDocInherit(ObjectAbstraction $abs)
     {
         $declaredLast = $abs['className'];
         $reflector = $abs['reflector'];
         while ($reflector = $reflector->getParentClass()) {
-            $parsed = $this->helper->getPhpDoc($reflector, $abs['fullyQualifyPhpDocType']);
+            $parsed = $this->phpDoc->getPhpDoc($reflector, $abs['fullyQualifyPhpDocType']);
             $tagIntersect = \array_intersect_key($parsed, $this->magicPhpDocTags);
             if ($tagIntersect === array()) {
                 continue;
@@ -95,12 +100,12 @@ class PropertiesPhpDoc
     /**
      * Iterate over PhpDoc's magic properties & add to abstraction
      *
-     * @param Abstraction $abs          Object Abstraction instance
-     * @param string|null $declaredLast Where the magic properties were found
+     * @param ObjectAbstraction $abs          Object Abstraction instance
+     * @param string|null       $declaredLast Where the magic properties were found
      *
      * @return void
      */
-    private function addViaPhpDocIter(Abstraction $abs, $declaredLast)
+    private function addViaPhpDocIter(ObjectAbstraction $abs, $declaredLast)
     {
         $properties = $abs['properties'];
         $tags = \array_intersect_key($this->magicPhpDocTags, $abs['phpDoc']);
@@ -117,14 +122,14 @@ class PropertiesPhpDoc
     /**
      * Build property info from parsed PhpDoc magic property values
      *
-     * @param Abstraction $abs          Object Abstraction instance
-     * @param array       $phpDocProp   parsed property docblock tag
-     * @param string      $declaredLast className
-     * @param string      $vis          prop visibility
+     * @param ObjectAbstraction $abs          Object Abstraction instance
+     * @param array             $phpDocProp   parsed property docblock tag
+     * @param string            $declaredLast className
+     * @param string            $vis          prop visibility
      *
      * @return array
      */
-    private function buildViaPhpDoc(Abstraction $abs, $phpDocProp, $declaredLast, $vis)
+    private function buildViaPhpDoc(ObjectAbstraction $abs, $phpDocProp, $declaredLast, $vis)
     {
         $name = $phpDocProp['name'];
         $existing = isset($abs['properties'][$name])

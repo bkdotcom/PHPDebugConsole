@@ -63,7 +63,7 @@ class Properties extends AbstractInheritable
     );
 
     /** @var PropertiesPhpDoc */
-    private $phpDoc;
+    private $phpDocProps;
 
     /**
      * Constructor
@@ -73,7 +73,7 @@ class Properties extends AbstractInheritable
     public function __construct(AbstractObject $abstractObject)
     {
         parent::__construct($abstractObject);
-        $this->phpDoc = new PropertiesPhpDoc($abstractObject->helper);
+        $this->phpDocProps = new PropertiesPhpDoc($abstractObject);
     }
 
     /**
@@ -86,7 +86,7 @@ class Properties extends AbstractInheritable
     public function add(Abstraction $abs)
     {
         $this->addViaRef($abs);
-        $this->phpDoc->addViaPhpDoc($abs); // magic properties documented via phpDoc
+        $this->phpDocProps->addMagicProperties($abs); // magic properties documented via phpDoc
 
         $properties = $abs['properties'];
 
@@ -193,7 +193,7 @@ class Properties extends AbstractInheritable
      */
     protected function buildViaRef(Abstraction $abs, ReflectionProperty $refProperty, $isDynamic = false)
     {
-        $phpDoc = $this->helper->getPhpDocVar($refProperty, $abs['fullyQualifyPhpDocType']);
+        $phpDoc = $this->phpDoc->getPhpDocVar($refProperty, $abs['fullyQualifyPhpDocType']);
         return static::buildValues(array(
             'attributes' => $abs['cfgFlags'] & AbstractObject::PROP_ATTRIBUTE_COLLECT
                 ? $this->helper->getAttributes($refProperty)

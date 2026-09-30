@@ -14,7 +14,6 @@ use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Abstraction\AbstractObject;
 use bdk\Debug\Utility\ArrayUtil;
 use bdk\Debug\Utility\Php as PhpUtil;
-use bdk\Debug\Utility\PhpDoc;
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionClassConstant;
@@ -29,19 +28,6 @@ use Reflector;
  */
 class Helper
 {
-    /** @var PhpDoc */
-    private $phpDoc;
-
-    /**
-     * Constructor
-     *
-     * @param PhpDoc $phpDoc PhpDoc instance
-     */
-    public function __construct(PhpDoc $phpDoc)
-    {
-        $this->phpDoc = $phpDoc;
-    }
-
     /**
      * Remove desc & summary if not collecting phpDoc
      *
@@ -120,62 +106,6 @@ class Helper
         return PHP_VERSION_ID >= 70000 && $reflector->isAnonymous()
             ? PhpUtil::friendlyClassName($reflector)
             : $reflector->getName();
-    }
-
-    /**
-     * Get parsed PhpDoc
-     *
-     * @param Reflector $reflector        Reflector instance
-     * @param bool      $fullyQualifyType Whether to further parse / resolve types
-     *
-     * @return array
-     */
-    public function getPhpDoc(Reflector $reflector, $fullyQualifyType = false)
-    {
-        return $this->phpDoc->getParsed($reflector, $fullyQualifyType);
-    }
-
-    /**
-     * Get type and description from phpDoc comment for Constant, Case, or Property
-     *
-     * @param Reflector $reflector        ReflectionClassConstant, ReflectionEnumUnitCase, or ReflectionProperty
-     * @param bool      $fullyQualifyType Whether to further parse / resolve types
-     *
-     * @return array
-     */
-    public function getPhpDocVar(Reflector $reflector, $fullyQualifyType = false)
-    {
-        /** @psalm-suppress NoInterfaceProperties */
-        $name = $reflector->name;
-        $phpDoc = \array_merge(array(
-            'desc' => '',
-            'summary' => '',
-            'type' => null,
-            'var' => array(),
-        ), $this->getPhpDoc($reflector, $fullyQualifyType));
-        $foundVar = array(
-            'desc' => '',
-            'type' => null,
-        );
-        /*
-            php's getDocComment doesn't play nice with compound statements
-            https://github.com/php-fig/fig-standards/blob/master/proposed/phpdoc-tags.md#518-var
-
-            @todo check other constants/properties for matching @var tag
-        */
-        foreach ($phpDoc['var'] as $var) {
-            if ($var['name'] === $name) {
-                $foundVar = $var;
-            }
-        }
-        unset($phpDoc['var']);
-        $phpDoc['type'] = $foundVar['type'];
-        if (!$phpDoc['summary']) {
-            $phpDoc['summary'] = $foundVar['desc'];
-        } elseif ($foundVar['desc']) {
-            $phpDoc['summary'] = \trim($phpDoc['summary'] . "\n\n" . $foundVar['desc']);
-        }
-        return $phpDoc;
     }
 
     /**

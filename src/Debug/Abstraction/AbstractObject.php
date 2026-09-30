@@ -17,6 +17,7 @@ use bdk\Debug\Abstraction\Object\Abstraction as ObjectAbstraction;
 use bdk\Debug\Abstraction\Object\Constants;
 use bdk\Debug\Abstraction\Object\Definition;
 use bdk\Debug\Abstraction\Object\Helper;
+use bdk\Debug\Abstraction\Object\HelperPhpDoc as PhpDoc;
 use bdk\Debug\Abstraction\Object\Methods;
 use bdk\Debug\Abstraction\Object\Properties;
 use bdk\Debug\Abstraction\Object\PropertiesInstance;
@@ -35,6 +36,7 @@ use RuntimeException;
  * @property-read Definition $definition
  * @property-read Helper $helper
  * @property-read Methods $methods
+ * @property-read PhpDoc $phpDoc
  * @property-read Properties $properties
  * @property-read PropertiesInstance $properties
  */
@@ -133,6 +135,8 @@ class AbstractObject extends AbstractComponent
     protected $helper;
     /** @var Methods */
     protected $methods;
+    /** @var PhpDoc */
+    protected $phpDoc;
     /** @var Properties */
     protected $properties;
     /** @var PropertiesInstance */
@@ -146,6 +150,7 @@ class AbstractObject extends AbstractComponent
         'definition',
         'helper',
         'methods',
+        'phpDoc',
         'properties',
         'propertiesInstance',
     ];
@@ -197,7 +202,8 @@ class AbstractObject extends AbstractComponent
     {
         $this->abstracter = $abstracter;
         $this->debug = $abstracter->debug;
-        $this->helper = new Helper($this->debug->phpDoc);
+        $this->helper = new Helper();
+        $this->phpDoc = new PhpDoc($this);
         $this->constants = new Constants($this);
         $this->methods = new Methods($this);
         $this->properties = new Properties($this);

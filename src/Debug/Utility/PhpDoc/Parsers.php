@@ -178,6 +178,7 @@ class Parsers
             $this->parserMethod(),
             $this->parserAuthor(),
             $this->parserLink(),
+            $this->parserMixin(),
             $this->parserSee(),
             $this->parserVersion(),
             $this->parserDefault(),
@@ -253,6 +254,22 @@ class Parsers
                 . '(?P<paramsAndDesc>\(.*\).*)'
                 . '$/is',
             'tags' => ['method'],
+        );
+    }
+
+    /**
+     * Parser "definition" for @mixin tag
+     *
+     * @return ParserInfo
+     */
+    private function parserMixin()
+    {
+        return array(
+            'parts' => ['class', 'desc'],
+            'regex' => '/^(?P<class>[^\s]+)'
+                . '(?:\s+(?P<desc>.*))?' // desc isn't part of the standard
+                . '$/s',
+            'tags' => ['mixin'],
         );
     }
 

@@ -33,7 +33,7 @@ class PhpDocMixinTag
      *
      * @return bool
      */
-    protected function die()
+    protected function perish()
     {
         return true;
     }

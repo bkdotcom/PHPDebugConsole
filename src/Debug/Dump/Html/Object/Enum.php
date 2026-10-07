@@ -17,7 +17,7 @@ use bdk\Debug\Abstraction\Object\Abstraction as ObjectAbstraction;
 use bdk\Debug\Abstraction\Type;
 use bdk\Debug\Dump\Html\Helper;
 use bdk\Debug\Dump\Html\Value as ValDumper;
-use bdk\Debug\Utility\Html as HtmlUtil;
+use bdk\Utility\Html as HtmlUtil;
 
 /**
  * Helper for enum objects

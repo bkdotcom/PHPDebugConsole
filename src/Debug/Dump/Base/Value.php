@@ -16,8 +16,8 @@ use bdk\Debug\Abstraction\Object\Abstraction as ObjectAbstraction;
 use bdk\Debug\Abstraction\Type;
 use bdk\Debug\Dump\AbstractValue;
 use bdk\Debug\Dump\Base\BaseObject;
-use bdk\Debug\Utility\Utf8;
 use bdk\Table\Table as BdkTable;
+use bdk\Utility\Utf8;
 
 /**
  * Dump values
@@ -49,7 +49,7 @@ class Value extends AbstractValue
      */
     protected function dumpArray(array $array, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
+        \bdk\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
 
         if ($this->optionGet('isMaxDepth')) {
             return 'array *' . $this->debug->i18n->trans('abs.max-depth') . '*';
@@ -94,7 +94,7 @@ class Value extends AbstractValue
      */
     protected function dumpFloat($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
+        \bdk\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
 
         $date = $this->checkTimestamp($val, $abs);
         return $date
@@ -115,7 +115,7 @@ class Value extends AbstractValue
      */
     protected function dumpInt($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
+        \bdk\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
 
         $val = $this->dumpFloat($val, $abs);
         return \is_string($val)
@@ -180,7 +180,7 @@ class Value extends AbstractValue
      */
     protected function dumpString($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
+        \bdk\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
 
         if (\is_numeric($val)) {
             $date = $this->checkTimestamp($val, $abs);

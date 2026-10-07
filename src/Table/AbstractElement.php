@@ -2,7 +2,7 @@
 
 namespace bdk\Table;
 
-use bdk\Debug\Utility\ArrayUtil;
+use bdk\Utility\ArrayUtil;
 use JsonSerializable;
 use Serializable;
 

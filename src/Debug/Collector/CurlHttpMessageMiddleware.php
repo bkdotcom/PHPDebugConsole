@@ -25,7 +25,7 @@ class CurlHttpMessageMiddleware extends AbstractAsyncMiddleware
      */
     public function __construct(array $cfg = array(), $debug = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
 
         $this->cfg = \array_replace_recursive($this->cfg, array(
             'channelKey' => 'CurlHttpMessage',

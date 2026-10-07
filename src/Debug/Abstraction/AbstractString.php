@@ -15,10 +15,10 @@ use bdk\Debug\AbstractComponent;
 use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Abstraction\Type;
-use bdk\Debug\Utility\Utf8;
-use bdk\Debug\Utility\Utf8Buffer;
 use bdk\HttpMessage\Utility\ContentType;
 use bdk\HttpMessage\Utility\ParseStr;
+use bdk\Utility\Utf8;
+use bdk\Utility\Utf8Buffer;
 
 /**
  * Abstract string values

@@ -35,7 +35,7 @@ class Table
     /** @var Helper helper class */
     protected $helper;
 
-    /** @var \bdk\Debug\Utility\Html */
+    /** @var \bdk\Utility\Html */
     protected $html;
 
     /** @var ValDumper */

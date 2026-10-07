@@ -364,8 +364,8 @@ EOD;
 
     public function testCreateChannel()
     {
-        $channelsBack = \bdk\Debug\Utility\Reflection::propGet($this->debug->getPlugin('channel'), 'channels');
-        \bdk\Debug\Utility\Reflection::propSet($this->debug->getPlugin('channel'), 'channels', array());
+        $channelsBack = \bdk\Utility\Reflection::propGet($this->debug->getPlugin('channel'), 'channels');
+        \bdk\Utility\Reflection::propSet($this->debug->getPlugin('channel'), 'channels', array());
         $tabby = $this->debug->getChannel('tabby', array(
             'channelIcon' => 'fa fa-tabby',
             'nested' => false,
@@ -399,7 +399,7 @@ EOD;
             'general.foo.bar',
         ), \array_keys($this->debug->getChannels(true, true)));
 
-        \bdk\Debug\Utility\Reflection::propSet($this->debug->getPlugin('channel'), 'channels', $channelsBack);
+        \bdk\Utility\Reflection::propSet($this->debug->getPlugin('channel'), 'channels', $channelsBack);
     }
 
     public function testGetChannel()
@@ -415,8 +415,8 @@ EOD;
             ),
         ));
 
-        $channelsBack = \bdk\Debug\Utility\Reflection::propGet($this->debug->getPlugin('channel'), 'channels');
-        \bdk\Debug\Utility\Reflection::propSet($this->debug->getPlugin('channel'), 'channels', array());
+        $channelsBack = \bdk\Utility\Reflection::propGet($this->debug->getPlugin('channel'), 'channels');
+        \bdk\Utility\Reflection::propSet($this->debug->getPlugin('channel'), 'channels', array());
 
         $baz = $this->debug->getChannel('baz');
         $baz->getChannel('general.foo.bar', array(
@@ -435,7 +435,7 @@ EOD;
         $fork = $this->debug->getChannel('utensil.fork');
         self::assertSame('fa fa-fork', $fork->getCfg('channelIcon'));
 
-        \bdk\Debug\Utility\Reflection::propSet($this->debug->getPlugin('channel'), 'channels', $channelsBack);
+        \bdk\Utility\Reflection::propSet($this->debug->getPlugin('channel'), 'channels', $channelsBack);
     }
 
     protected function genLog($clearer = null, $bitmask = null, &$info = array())

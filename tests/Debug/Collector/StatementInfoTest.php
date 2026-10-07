@@ -4,14 +4,14 @@ namespace bdk\Test\Debug\Collector;
 
 use bdk\Debug\Collector\StatementInfo;
 use bdk\Debug\Collector\StatementInfoLogger;
-use bdk\Debug\Utility\Reflection;
 use bdk\Test\Debug\DebugTestFramework;
+use bdk\Utility\Reflection;
 use Exception;
 
 /**
  * @covers \bdk\Debug\Collector\StatementInfo
  * @covers \bdk\Debug\Collector\StatementInfoLogger
- * @covers \bdk\Debug\Utility\Sql
+ * @covers \bdk\Utility\Sql
  */
 class StatementInfoTest extends DebugTestFramework
 {

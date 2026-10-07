@@ -100,7 +100,7 @@ class CallInfo extends AbstractComponent
         });
         $initialValues = \array_merge($defaultValues, $initialValues);
         foreach ($initialValues as $property => $value) {
-            \bdk\Debug\Utility\PhpType::assertType($value, $typeAssertions[$property], $property);
+            \bdk\Utility\PhpType::assertType($value, $typeAssertions[$property], $property);
             $this->$property = $value;
         }
     }
@@ -130,8 +130,8 @@ class CallInfo extends AbstractComponent
      */
     public function end($success, $exception = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($success, 'bool|null');
-        \bdk\Debug\Utility\PhpType::assertType($exception, 'Exception|null');
+        \bdk\Utility\PhpType::assertType($success, 'bool|null');
+        \bdk\Utility\PhpType::assertType($exception, 'Exception|null');
 
         $this->timeEnd = \microtime(true);
         $this->duration = $this->timeEnd - $this->timeStart;

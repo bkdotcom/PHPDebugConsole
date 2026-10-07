@@ -4,7 +4,7 @@ namespace bdk\Debug\Framework\WordPress;
 
 use bdk\Debug;
 use bdk\Debug\Framework\WordPress\Settings;
-use bdk\Debug\Utility\ArrayUtil;
+use bdk\Utility\ArrayUtil;
 
 /**
  * WordPress plugin entry point

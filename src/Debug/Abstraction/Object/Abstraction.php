@@ -15,8 +15,8 @@ use bdk\Debug\Abstraction\Abstraction as BaseAbstraction;
 use bdk\Debug\Abstraction\AbstractObject;
 use bdk\Debug\Abstraction\Object\Definition;
 use bdk\Debug\Abstraction\Type;
-use bdk\Debug\Utility\ArrayUtil;
 use bdk\PubSub\ValueStore;
+use bdk\Utility\ArrayUtil;
 
 /**
  * Object Abstraction

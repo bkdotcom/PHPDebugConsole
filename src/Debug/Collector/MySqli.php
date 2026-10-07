@@ -44,7 +44,7 @@ class MySqli extends \mysqliProxy
      */
     public function __construct($host = null, $username = null, $passwd = null, $dbname = null, $port = null, $socket = null, $debug = null) // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
 
         $listener = new MySqliProxyListener($debug);
 

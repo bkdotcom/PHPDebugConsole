@@ -2,7 +2,7 @@
 
 namespace bdk\Test\Debug\Mock;
 
-use bdk\Debug\Utility\Php as PhpBase;
+use bdk\Utility\Php as PhpBase;
 
 class Php extends PhpBase
 {

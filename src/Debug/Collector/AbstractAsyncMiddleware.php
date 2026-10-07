@@ -62,7 +62,7 @@ abstract class AbstractAsyncMiddleware extends AbstractComponent
      */
     public function __construct(array $cfg = array(), $debug = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
         $this->setCfg($cfg);
         if (!$debug) {
             $debug = Debug::getChannel($this->cfg['channelKey'], $this->cfg['channelOptions']);

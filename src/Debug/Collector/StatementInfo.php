@@ -106,7 +106,7 @@ class StatementInfo extends AbstractComponent
         });
         $initialValues = \array_merge($defaultValues, $initialValues);
         foreach ($initialValues as $property => $value) {
-            \bdk\Debug\Utility\PhpType::assertType($value, $typeAssertions[$property], $property);
+            \bdk\Utility\PhpType::assertType($value, $typeAssertions[$property], $property);
             $this->$property = $value;
         }
         $this->sql = \trim($this->sql);
@@ -141,7 +141,7 @@ class StatementInfo extends AbstractComponent
      */
     public function end($exception = null, $rowCount = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($exception, 'Exception|null', 'exception');
+        \bdk\Utility\PhpType::assertType($exception, 'Exception|null', 'exception');
 
         $this->exception = $exception;
         $this->rowCount = $rowCount;

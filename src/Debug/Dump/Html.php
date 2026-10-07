@@ -33,7 +33,7 @@ class Html extends Base
     /** @var Group */
     protected $group;
 
-    /** @var \bdk\Debug\Utility\Html */
+    /** @var \bdk\Utility\Html */
     protected $html;
 
     /** @var array LogEntry meta attribs */

@@ -22,11 +22,15 @@ class HttpClientTest extends DebugTestFramework
 {
     private $url = 'http://example.com/';
 
+    public function setUp(): void
+    {
+        if (\class_exists('Psr\Http\Client\ClientInterface') === false) {
+            $this->markTestSkipped('HttpClientInterface not available');
+        }
+    }
+
     public function testSendRequest()
     {
-        // if (PHP_VERSION_ID < 50500) {
-            // $this->markTestSkipped('guzzle middleware is php 5.5+');
-        // }
         $request = new Request('GET', $this->url, array('Content-Type' => 'application/json'), \json_encode(array('foo' => 'bar'), JSON_PRETTY_PRINT));
         $response = new Response(200, ['X-Foo' => 'Bar'], 'Hello World');
         $client = $this->getClient([

@@ -38,8 +38,8 @@ class Slim2
      */
     public function __construct($debug = null, $prevWriter = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
-        \bdk\Debug\Utility\PhpType::assertType($prevWriter, 'object|null', 'prevWriter');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($prevWriter, 'object|null', 'prevWriter');
 
         if (!$debug) {
             $debug = Debug::getChannel('Slim');

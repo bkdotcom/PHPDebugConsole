@@ -15,10 +15,10 @@ use bdk\CurlHttpMessage\Handler\Curl;
 use bdk\CurlHttpMessage\Handler\CurlMulti;
 use bdk\CurlHttpMessage\HandlerStack;
 use bdk\CurlHttpMessage\Middleware;
-use bdk\Debug\Utility\StringUtil;
 use bdk\HttpMessage\Request;
 use bdk\HttpMessage\Response;
 use bdk\HttpMessage\Stream;
+use bdk\Utility\StringUtil;
 use JsonSerializable;
 use Psr\Http\Message\MessageInterface;
 use Psr\Http\Message\RequestInterface;
@@ -136,7 +136,7 @@ class Factory
      */
     public static function buildStack($handler = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($handler, 'callable|null');
+        \bdk\Utility\PhpType::assertType($handler, 'callable|null');
         if ($handler === null) {
             $syncHandler = new Curl();
             $asyncHandler = new CurlMulti();

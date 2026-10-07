@@ -2,9 +2,9 @@
 
 namespace bdk\Table;
 
-use bdk\Debug\Utility\ArrayUtil;
 use bdk\Table\Element;
 use bdk\Table\TableCell;
+use bdk\Utility\ArrayUtil;
 
 /**
  * Represents a table row

@@ -64,7 +64,6 @@
     <testsuite name="Debug">
       <directory>tests/Debug</directory>
       <exclude>tests/Debug/AutoloaderTest.php</exclude>
-      <exclude>tests/Debug/Utility</exclude>
     </testsuite>
     <testsuite name="ErrorHandler">
       <directory>tests/ErrorHandler</directory>
@@ -93,7 +92,7 @@
       <directory>tests/Teams</directory>
     </testsuite>
     <testsuite name="Utility">
-      <directory>tests/Debug/Utility</directory>
+      <directory>tests/Utility</directory>
     </testsuite>
   </testsuites>
 </phpunit>

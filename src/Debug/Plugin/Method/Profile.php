@@ -15,11 +15,11 @@ use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Abstraction\Type;
 use bdk\Debug\LogEntry;
 use bdk\Debug\Plugin\CustomMethodTrait;
-use bdk\Debug\Utility\FileStreamWrapper;
-use bdk\Debug\Utility\Profile as ProfileInstance;
 use bdk\PubSub\Event;
 use bdk\PubSub\SubscriberInterface;
 use bdk\Table\Table as BdkTable;
+use bdk\Utility\FileStreamWrapper;
+use bdk\Utility\Profile as ProfileInstance;
 
 /**
  * Handle Debug's profile methods
@@ -60,7 +60,7 @@ class Profile implements SubscriberInterface
         return array(
             Debug::EVENT_CONFIG => 'onConfig',
             Debug::EVENT_CUSTOM_METHOD => 'onCustomMethod',
-            Debug::EVENT_STREAM_WRAP => 'onStreamWrap',
+            FileStreamWrapper::EVENT_STREAM_WRAP => 'onStreamWrap',
         );
     }
 
@@ -91,7 +91,7 @@ class Profile implements SubscriberInterface
     /**
      * If profiling, inject `declare(ticks=1)`
      *
-     * @param Event $event Debug::EVENT_STREAM_WRAP event object
+     * @param Event $event \bdk\Utility\FileStreamWrapper::EVENT_STREAM_WRAP event object
      *
      * @return void
      */
@@ -198,7 +198,7 @@ class Profile implements SubscriberInterface
             $debug->log($logEntry);
             return $debug;
         }
-        $instance = new ProfileInstance();
+        $instance = new ProfileInstance('bdk\\Debug');
         $instance->start();
         $this->instances[$name] = $instance;
         $logEntry['args'] = ['Profile \'' . $name . '\' started'];

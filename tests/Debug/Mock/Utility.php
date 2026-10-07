@@ -2,7 +2,7 @@
 
 namespace bdk\Test\Debug\Mock;
 
-use bdk\Debug\Utility as UtilityBase;
+use bdk\Utility as UtilityBase;
 
 class Utility extends UtilityBase
 {

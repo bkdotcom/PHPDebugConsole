@@ -12,7 +12,7 @@ namespace bdk\Debug\Abstraction\Object;
 
 use bdk\Debug\Abstraction\AbstractObject;
 use bdk\Debug\Abstraction\Object\Abstraction as ObjectAbstraction;
-use bdk\Debug\Utility\PhpDoc;
+use bdk\Utility\PhpDoc;
 use Reflector;
 
 /**
@@ -59,7 +59,7 @@ class HelperPhpDoc
             $info['declaredLast'] = null;
             $info['declaredOrig'] = null;
             $info['declaredPrev'] = null;
-            $info['visibility'] = ['magic'];
+            $info['visibility'] = 'magic';
             return $info;
         };
         $mixins = \array_reverse($abs['phpDoc']['mixin']);
@@ -77,6 +77,10 @@ class HelperPhpDoc
                 return \in_array('public', $info['visibility'], true);
             });
             $properties = \array_map($updateInfo, $properties);
+            $properties = \array_map(static function ($info) {
+                $info['visibility'] = ['magic'];
+                return $info;
+            }, $properties);
             $abs['properties'] = \array_merge($properties, $abs['properties']);
         }
     }

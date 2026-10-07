@@ -5,8 +5,8 @@ namespace bdk\Test\Debug\Collector;
 use bdk\Debug;
 use bdk\Debug\Collector\MySqli;
 use bdk\Debug\LogEntry;
-use bdk\Debug\Utility\Reflection;
 use bdk\Test\Debug\DebugTestFramework;
+use bdk\Utility\Reflection;
 
 /**
  * Test Mysqli debug collector
@@ -20,7 +20,7 @@ use bdk\Test\Debug\DebugTestFramework;
  * @covers \bdk\Debug\Collector\StatementInfo
  * @covers \bdk\Debug\Collector\StatementInfoLogger
  * @covers \bdk\Debug\Plugin\ProxyHooks
- * @covers \bdk\Debug\Utility\Sql
+ * @covers \bdk\Utility\Sql
  */
 class MysqliTest extends DebugTestFramework
 {
@@ -89,7 +89,7 @@ EOD;
         self::$client->query($createDb);
         self::$client->query($createTable);
 
-        \bdk\Debug\Utility\Reflection::propSet('bdk\\Debug\\Collector\\StatementInfoLogger', 'constants', array());
+        \bdk\Utility\Reflection::propSet('bdk\\Debug\\Collector\\StatementInfoLogger', 'constants', array());
     }
 
     public static function tearDownAfterClass(): void

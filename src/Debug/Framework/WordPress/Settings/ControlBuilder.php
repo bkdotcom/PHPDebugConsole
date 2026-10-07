@@ -2,7 +2,7 @@
 
 namespace bdk\Debug\Framework\WordPress\Settings;
 
-use bdk\Debug\Utility\Html;
+use bdk\Utility\Html;
 
 /**
  * Build a form control (label, input, "describedBy" etc)
@@ -163,7 +163,7 @@ class ControlBuilder
             ), 'select');
         }
         \array_walk($control['options'], static function ($option) use (&$options) {
-            $options[] = \bdk\Debug\Utility\Html::buildTag('option', array(
+            $options[] = Html::buildTag('option', array(
                 'selected' => $option['checked'],
                 'value' => $option['value'],
             ), $option['label']);

@@ -12,6 +12,7 @@ namespace bdk\Debug\Route\Html;
 
 use bdk\Debug;
 use bdk\Debug\AssetProviderInterface;
+use bdk\Utility\StringUtil;
 use InvalidArgumentException;
 
 /**
@@ -118,7 +119,7 @@ class AssetManager
             $content = $asset;
             // isFile "safely" checks if the value is an existing regular file
             if ($this->debug->utility->isFile($asset)) {
-                $content = \preg_replace('/^(' . Debug::BOM . ')+/', '', \file_get_contents($asset));
+                $content = \preg_replace('/^(' . StringUtil::BOM . ')+/', '', \file_get_contents($asset));
             }
             if ($content === false) {
                 $content = '/* PHPDebugConsole: unable to read file ' . $asset . ' */';

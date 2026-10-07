@@ -22,10 +22,10 @@ class Autoloader
         'bdk\\Backtrace' => '../Backtrace/Backtrace.php',
         'bdk\\Container' => '../Container/Container.php',
         'bdk\\Debug' => './Debug.php',
-        'bdk\\Debug\\Utility' => './Utility/Utility.php',
         'bdk\\ErrorHandler' => '../ErrorHandler/ErrorHandler.php',
         'bdk\\I18n' => '../I18n/I18n.php',
         'bdk\\Promise' => '../Promise/Promise.php',
+        'bdk\\Utility' => '../Utility/Utility.php',
         'SqlFormatter' => '{vendor}/jdorn/sql-formatter/lib/SqlFormatter.php',
     );
 

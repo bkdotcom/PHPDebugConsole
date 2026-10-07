@@ -2,8 +2,8 @@
 
 namespace bdk\Table;
 
-use bdk\Debug\Utility\PhpType;
 use bdk\Table\Factory;
+use bdk\Utility\PhpType;
 use Exception;
 use Throwable;
 
@@ -71,7 +71,7 @@ class FactoryHelper
      *
      * @return array
      */
-    public function getObjectValues(object $obj, array $valInfo = array())
+    public function getObjectValues($obj, array $valInfo = array())
     {
         $valInfo = \array_merge($this->valInfoDefaults, $valInfo);
         $vals = array();
@@ -121,7 +121,7 @@ class FactoryHelper
      *
      * @return array
      */
-    private function getObjectValuesKeys(object $obj, array $valInfo, array $keys)
+    private function getObjectValuesKeys($obj, array $valInfo, array $keys)
     {
         $valsAll = $this->getObjectValues($obj, $valInfo);
         // @phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
@@ -168,7 +168,7 @@ class FactoryHelper
      *
      * @return array
      */
-    private function getRowValuesObject(object $row, $key, array $valInfo)
+    private function getRowValuesObject($row, $key, array $valInfo)
     {
         $values = $this->options['columns']
             ? $this->getObjectValuesKeys($row, $valInfo, $this->options['columns'])

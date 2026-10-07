@@ -67,7 +67,7 @@ class LogRoute extends CLogRoute
      */
     public function __construct($debug = null, array $opts = array())
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
 
         if (!$debug) {
             $debug = Debug::getChannel('Yii');

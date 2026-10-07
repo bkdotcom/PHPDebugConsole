@@ -26,11 +26,11 @@ class FirephpTest extends DebugTestFramework
         }
 
         $routeFirephp = $this->debug->getRoute('firephp');
-        \bdk\Debug\Utility\Reflection::propSet($routeFirephp, 'messageIndex', 0);
+        \bdk\Utility\Reflection::propSet($routeFirephp, 'messageIndex', 0);
 
-        $timers = \bdk\Debug\Utility\Reflection::propGet($this->debug->stopWatch, 'timers');
+        $timers = \bdk\Utility\Reflection::propGet($this->debug->stopWatch, 'timers');
         $timers['labels']['requestTime'] = array(0, \microtime(true));
-        \bdk\Debug\Utility\Reflection::propSet($this->debug->stopWatch, 'timers', $timers);
+        \bdk\Utility\Reflection::propSet($this->debug->stopWatch, 'timers', $timers);
     }
 
     /*

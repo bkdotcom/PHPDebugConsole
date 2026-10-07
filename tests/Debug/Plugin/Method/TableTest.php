@@ -6,8 +6,8 @@ use bdk\Debug;
 use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\LogEntry;
-use bdk\Debug\Utility\ArrayUtil;
 use bdk\Test\Debug\DebugTestFramework;
+use bdk\Utility\ArrayUtil;
 
 /**
  * PHPUnit tests for Debug class

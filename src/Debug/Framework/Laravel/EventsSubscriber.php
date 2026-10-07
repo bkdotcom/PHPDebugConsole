@@ -39,7 +39,7 @@ class EventsSubscriber
      */
     public function __construct($debug = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
 
         $channelKey = 'events';
         $channelOptions = array(

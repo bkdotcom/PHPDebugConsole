@@ -16,7 +16,7 @@ use bdk\Debug\Abstraction\Type;
 use bdk\Debug\Dump\Html\HtmlStringBinary;
 use bdk\Debug\Dump\Html\HtmlStringEncoded;
 use bdk\Debug\Dump\Html\Value as ValDumper;
-use bdk\Debug\Utility\Utf8;
+use bdk\Utility\Utf8;
 use Closure;
 use RuntimeException;
 
@@ -87,7 +87,7 @@ class HtmlString
      */
     public function dump($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, 'bdk\Debug\Abstraction\Abstraction|null', 'abs');
+        \bdk\Utility\PhpType::assertType($abs, 'bdk\Debug\Abstraction\Abstraction|null', 'abs');
 
         if (\is_numeric($val)) {
             $this->valDumper->checkTimestamp($val, $abs);

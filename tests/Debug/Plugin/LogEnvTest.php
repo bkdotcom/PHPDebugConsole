@@ -157,7 +157,7 @@ class LogEnvTest extends DebugTestFramework
 
         $GLOBALS['sessionMock']['status'] = PHP_SESSION_NONE;
         $logEnv = new LogEnv();
-        \bdk\Debug\Utility\Reflection::propSet($logEnv, 'iniValues', array(
+        \bdk\Utility\Reflection::propSet($logEnv, 'iniValues', array(
             'sessionUseCookies' => true,
             'sessionUseOnlyCookies' => false,
         ));

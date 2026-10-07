@@ -77,7 +77,7 @@ class Subscriber implements SubscriberInterface
             'DateTimeImmutable' => [$this, 'onStartDateTime'],
             'mysqli' => [$this, 'onStartMysqli'],
             'bdk\Debug\Data' => [$this, 'onStartData'],
-            'bdk\Debug\Utility\PhpDoc' => [$this, 'onStartPhpDoc'],
+            'bdk\Utility\PhpDoc' => [$this, 'onStartPhpDoc'],
         );
         foreach ($handlers as $class => $handler) {
             if (\is_a($obj, $class)) {

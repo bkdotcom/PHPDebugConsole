@@ -48,7 +48,7 @@ class PdoCollector
      */
     public function collect($dbConnection = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($dbConnection, 'CDbConnection|null');
+        \bdk\Utility\PhpType::assertType($dbConnection, 'CDbConnection|null');
 
         if ($this->component->shouldCollect('pdo') === false) {
             return;

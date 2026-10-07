@@ -49,7 +49,7 @@ class HttpMessageLogger extends AbstractComponent
      */
     public function __construct($debug = null, array $cfg = array())
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
         $this->setCfg($cfg);
         if (!$debug) {
             $debug = Debug::getChannel($this->cfg['channelKey'], $this->cfg['channelOptions']);
@@ -150,8 +150,8 @@ class HttpMessageLogger extends AbstractComponent
      */
     public function logResponse($response = null, array $requestInfo = array(), $rejectReason = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($response, 'Psr\Http\Message\ResponseInterface|null', 'response');
-        \bdk\Debug\Utility\PhpType::assertType($rejectReason, 'Exception|null', 'rejectReason');
+        \bdk\Utility\PhpType::assertType($response, 'Psr\Http\Message\ResponseInterface|null', 'response');
+        \bdk\Utility\PhpType::assertType($rejectReason, 'Exception|null', 'rejectReason');
         $requestInfo = \array_merge($this->requestInfoDefault, $requestInfo);
 
         $duration = $this->debug->timeEnd($this->cfg['channelKey'] . ':' . $requestInfo['requestId'], false);
@@ -251,7 +251,7 @@ class HttpMessageLogger extends AbstractComponent
      */
     private function getHeaderStartLine($message)
     {
-        \bdk\Debug\Utility\PhpType::assertType($message, 'Psr\Http\Message\RequestInterface|Psr\Http\Message\ResponseInterface', 'message');
+        \bdk\Utility\PhpType::assertType($message, 'Psr\Http\Message\RequestInterface|Psr\Http\Message\ResponseInterface', 'message');
         return $message instanceof RequestInterface
             ? \trim($message->getMethod()
                 . ' ' . $this->debug->redact($message->getRequestTarget()))

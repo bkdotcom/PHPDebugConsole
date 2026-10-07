@@ -9,9 +9,9 @@
 
 namespace bdk\Teams;
 
-use bdk\Debug\Utility\PhpType;
 use bdk\Teams\CardUtilityTrait;
 use bdk\Teams\ItemInterface;
+use bdk\Utility\PhpType;
 use InvalidArgumentException;
 use LogicException;
 use OutOfBoundsException;

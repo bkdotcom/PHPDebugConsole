@@ -2,7 +2,7 @@
 
 namespace bdk\Debug\Framework\WordPress\Settings;
 
-use bdk\Debug\Utility\ArrayUtil;
+use bdk\Utility\ArrayUtil;
 
 /**
  * "Sanitize" form data for the given form controls

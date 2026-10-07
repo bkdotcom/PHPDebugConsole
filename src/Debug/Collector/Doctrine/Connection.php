@@ -14,6 +14,7 @@ use bdk\Debug;
 use bdk\Debug\Collector\DatabaseTrait;
 use bdk\Debug\Collector\StatementInfo;
 use bdk\PubSub\Event;
+use bdk\Utility\Sql;
 use Doctrine\DBAL\Driver\Connection as ConnectionInterface;
 use Doctrine\DBAL\Driver\Middleware\AbstractConnectionMiddleware;
 use Doctrine\DBAL\Driver\Result as ResultInterface;
@@ -26,6 +27,9 @@ use ReflectionClass;
 class Connection extends AbstractConnectionMiddleware
 {
     use DatabaseTrait;
+
+    /** @var Debug */
+    protected $debug;
 
     /**
      * Constructor
@@ -43,7 +47,9 @@ class Connection extends AbstractConnectionMiddleware
     {
         parent::__construct($connection);
         $this->params = $params;
-        $this->traitInit($debug);
+        $this->debug = $this->initDebug($debug);
+        $this->initTrait();
+
         $this->debug->eventManager->subscribe(Debug::EVENT_OUTPUT, [$this, 'onDebugOutput'], 1);
     }
 
@@ -60,7 +66,7 @@ class Connection extends AbstractConnectionMiddleware
         $debug->groupSummary(0);
         $groupParams = \array_filter([
             'Doctrine',
-            \bdk\Debug\Utility\Sql::buildDsn($this->params),
+            Sql::buildDsn($this->params),
             $this->meta(array(
                 'argsAsParams' => false,
                 'level' => 'info',

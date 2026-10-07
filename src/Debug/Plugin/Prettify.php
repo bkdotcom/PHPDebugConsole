@@ -15,6 +15,7 @@ use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Plugin\CustomMethodTrait;
 use bdk\PubSub\Event;
 use bdk\PubSub\SubscriberInterface;
+use bdk\Utility\StringUtil;
 
 /**
  * Add additional public methods to debug instance
@@ -95,8 +96,8 @@ class Prettify implements SubscriberInterface
      */
     public function prettify($string, $contentType)
     {
-        $string = \preg_replace('/^(' . Debug::BOM . ')+/', '', $string, -1, $count);
-        $bom = \str_repeat(Debug::BOM, $count);
+        $string = \preg_replace('/^(' . StringUtil::BOM . ')+/', '', $string, -1, $count);
+        $bom = \str_repeat(StringUtil::BOM, $count);
         $event = $this->debug->rootInstance->eventManager->publish(
             Debug::EVENT_PRETTIFY,
             $this->debug,

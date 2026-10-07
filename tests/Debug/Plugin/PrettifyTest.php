@@ -4,7 +4,7 @@ namespace bdk\Test\Debug\Plugin;
 
 use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Abstraction\Type;
-use bdk\Debug\Utility\Reflection;
+use bdk\Utility\Reflection;
 use bdk\HttpMessage\Utility\ContentType;
 use bdk\PhpUnitPolyfill\ExpectExceptionTrait;
 use bdk\Test\Debug\DebugTestFramework;

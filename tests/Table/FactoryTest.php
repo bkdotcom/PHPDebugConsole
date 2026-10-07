@@ -2,9 +2,9 @@
 
 namespace bdk\Test\Table;
 
-use bdk\Debug\Utility\PhpType;
 use bdk\PhpUnitPolyfill\AssertionTrait;
 use bdk\Table\Factory;
+use bdk\Utility\PhpType;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 

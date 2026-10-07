@@ -7,13 +7,13 @@ use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\AbstractObject;
 use bdk\Debug\Abstraction\Type;
 use bdk\Debug\LogEntry;
-use bdk\Debug\Utility\Reflection;
 use bdk\PhpUnitPolyfill\ExpectExceptionTrait;
 use bdk\PubSub\Event;
 use bdk\PubSub\Manager as EventManager;
 use bdk\Test\Debug\DebugTestFramework;
 use bdk\Test\Debug\Fixture;
 use bdk\Test\Debug\Mock;
+use bdk\Utility\Reflection;
 
 function myFunctionThatCallsGroup()
 {

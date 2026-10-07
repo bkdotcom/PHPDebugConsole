@@ -35,7 +35,7 @@ class Value extends BaseValue
     /** @var HtmlString string dumper */
     public $string;
 
-    /** @var \bdk\Debug\Utility\Html */
+    /** @var \bdk\Utility\Html */
     protected $html;
 
     /** @var HtmlObject */
@@ -75,7 +75,7 @@ class Value extends BaseValue
      */
     public function checkTimestamp($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, 'bdk\Debug\Abstraction\Abstraction|null', 'abs');
+        \bdk\Utility\PhpType::assertType($abs, 'bdk\Debug\Abstraction\Abstraction|null', 'abs');
 
         $date = parent::checkTimestamp($val, $abs);
         if ($date) {
@@ -239,7 +239,7 @@ class Value extends BaseValue
      */
     protected function dumpFloat($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, 'bdk\Debug\Abstraction\Abstraction|null', 'abs');
+        \bdk\Utility\PhpType::assertType($abs, 'bdk\Debug\Abstraction\Abstraction|null', 'abs');
 
         if ($val === Type::TYPE_FLOAT_INF) {
             return 'INF';
@@ -310,7 +310,7 @@ class Value extends BaseValue
      */
     protected function dumpString($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, 'bdk\Debug\Abstraction\Abstraction|null', 'abs');
+        \bdk\Utility\PhpType::assertType($abs, 'bdk\Debug\Abstraction\Abstraction|null', 'abs');
 
         return $this->string->dump($val, $abs);
     }

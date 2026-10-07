@@ -53,7 +53,7 @@ class ErrorSummaryTest extends DebugTestFramework
         \ob_start();
         $backtrace = new \bdk\Test\Debug\Mock\Backtrace();
         $backtrace->setReturn(null);
-        \bdk\Debug\Utility\Reflection::propSet($this->debug->errorHandler, 'backtrace', $backtrace);
+        \bdk\Utility\Reflection::propSet($this->debug->errorHandler, 'backtrace', $backtrace);
         $this->debug->eventManager->publish(\bdk\PubSub\Manager::EVENT_PHP_SHUTDOWN, new \bdk\PubSub\Event(null, array(
             'error' => array(
                 'file' => __FILE__,
@@ -63,7 +63,7 @@ class ErrorSummaryTest extends DebugTestFramework
             ),
         )));
         $output = \ob_get_clean();
-        \bdk\Debug\Utility\Reflection::propSet($this->debug->errorHandler, 'backtrace', null);
+        \bdk\Utility\Reflection::propSet($this->debug->errorHandler, 'backtrace', null);
         $expectMatch = '%a<li class="error-fatal m_error" data-channel="general.phperror"><span class="no-quotes t_string">Fatal Error: </span><span class="t_string">fatality</span>, '
             . '<span class="no-quotes t_string" data-type-more="filepath"><span class="t_string"><span class="file-path-rel">' . \dirname(__FILE__) . '/' . '</span><span class="file-basename">' . \basename(__FILE__) . '</span></span> (line <span class="t_int">%d</span>)</span>'
             . '<pre class="highlight line-numbers" data-line="%d" data-line-offset="%d" data-start="%d"><code class="language-php">%a';
@@ -91,7 +91,7 @@ class ErrorSummaryTest extends DebugTestFramework
                 'line' => $line2,
             ),
         ]);
-        \bdk\Debug\Utility\Reflection::propSet($this->debug->errorHandler, 'backtrace', $backtrace);
+        \bdk\Utility\Reflection::propSet($this->debug->errorHandler, 'backtrace', $backtrace);
         $this->debug->eventManager->publish(\bdk\PubSub\Manager::EVENT_PHP_SHUTDOWN, new \bdk\PubSub\Event(null, array(
             'error' => array(
                 'file' => __FILE__,
@@ -101,7 +101,7 @@ class ErrorSummaryTest extends DebugTestFramework
             ),
         )));
         $output = \ob_get_clean();
-        \bdk\Debug\Utility\Reflection::propSet($this->debug->errorHandler, 'backtrace', null);
+        \bdk\Utility\Reflection::propSet($this->debug->errorHandler, 'backtrace', null);
         $expectMatch = '%a
             <div class="alert-error error-summary have-fatal m_alert" data-channel="general.phperror" role="alert"><div class="error-fatal"><h3>Fatal Error</h3>
             <ul class="list-unstyled no-indent">

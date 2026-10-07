@@ -29,7 +29,7 @@ class HttpClient extends \Psr_Http_Client_ClientInterfaceProxy
      */
     public function __construct(ClientInterface $client, $debug = null, $options = array())
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
 
         $listener = new HttpClientProxyListener($debug, $options);
 

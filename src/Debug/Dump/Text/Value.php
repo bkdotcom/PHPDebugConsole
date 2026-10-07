@@ -83,7 +83,7 @@ class Value extends BaseValue
      */
     protected function dumpArray(array $array, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
+        \bdk\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
 
         $isNested = $this->valDepth > 0;
         $this->valDepth++;
@@ -121,7 +121,7 @@ class Value extends BaseValue
      */
     protected function dumpFloat($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
+        \bdk\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
 
         if ($val === Type::TYPE_FLOAT_INF) {
             return 'INF';
@@ -167,7 +167,7 @@ class Value extends BaseValue
      */
     protected function dumpString($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
+        \bdk\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
 
         $date = \is_numeric($val)
             ? $this->checkTimestamp($val, $abs)

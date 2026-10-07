@@ -12,8 +12,8 @@ namespace bdk\Debug\Abstraction;
 
 use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\Type;
-use bdk\Debug\Utility\Utf8;
 use bdk\PubSub\Event;
+use bdk\Utility\Utf8;
 
 /**
  * Abstraction

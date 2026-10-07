@@ -133,7 +133,7 @@ EOD;
                 $excluded = array(
                     '/var/www/excludedDir' => 2,
                 );
-                $fileTreeUtil = new \bdk\Debug\Utility\FileTree();
+                $fileTreeUtil = new \bdk\Utility\FileTree();
                 $fileTree = $fileTreeUtil->filesToTree($files, $excluded, true);
                 return array(
                     'log',

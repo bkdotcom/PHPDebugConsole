@@ -833,7 +833,7 @@ EOD;
                             ),
                             $objAbs['phpDoc']
                         );
-                        self::assertSame(['die','eat','live','repeat'], \array_keys($objAbs['methods']));
+                        self::assertSame(['eat','live','perish','repeat'], \array_keys($objAbs['methods']));
                         self::assertSame('magic', $objAbs['methods']['eat']['visibility']);
                         self::assertSame('I\'m a public method', $objAbs['methods']['eat']['phpDoc']['summary']);
                         self::assertSame('Defined in Mixin', $objAbs['methods']['eat']['phpDoc']['desc']);
@@ -858,7 +858,7 @@ EOD;
                             <dd class="magic method"><span class="t_modifier_magic">magic</span> <span class="t_identifier" title="I&#039;m a public method
 
                             Defined in Mixin">eat</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
-                            <dd class="method protected"><span class="t_modifier_protected">protected</span> <span class="t_identifier" title="I&#039;m a public method">die</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
+                            <dd class="method protected"><span class="t_modifier_protected">protected</span> <span class="t_identifier" title="I&#039;m a public method">perish</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
                             <dd class="method private"><span class="t_modifier_private">private</span> <span class="t_identifier" title="I&#039;m a private method">repeat</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
                             <dt>phpDoc</dt>
                             <dd class="phpdoc phpdoc-mixin"><span class="phpdoc-tag">mixin</span><span class="t_operator">:</span> \bdk\Test\Debug\Fixture\Utility\Mixin</dd>

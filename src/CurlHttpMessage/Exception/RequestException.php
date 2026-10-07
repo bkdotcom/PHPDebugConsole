@@ -39,8 +39,8 @@ class RequestException extends RuntimeException
      */
     public function __construct($message, RequestInterface $request, $response = null, $prevException = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($response, self::TYPE_RESPONSE, 'response');
-        \bdk\Debug\Utility\PhpType::assertType($prevException, 'Exception|null', 'prevException');
+        \bdk\Utility\PhpType::assertType($response, self::TYPE_RESPONSE, 'response');
+        \bdk\Utility\PhpType::assertType($prevException, 'Exception|null', 'prevException');
 
         $this->request = $request;
         $this->response = $response;
@@ -60,8 +60,8 @@ class RequestException extends RuntimeException
      */
     public static function create(RequestInterface $request, $response = null, $prevException = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($response, self::TYPE_RESPONSE, 'response');
-        \bdk\Debug\Utility\PhpType::assertType($prevException, 'Exception|null', 'prevException');
+        \bdk\Utility\PhpType::assertType($response, self::TYPE_RESPONSE, 'response');
+        \bdk\Utility\PhpType::assertType($prevException, 'Exception|null', 'prevException');
 
         $level = $response
             ? (int) \floor($response->getStatusCode() / 100)
@@ -106,7 +106,7 @@ class RequestException extends RuntimeException
      */
     private static function buildMessage(RequestInterface $request, $response = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($response, self::TYPE_RESPONSE, 'response');
+        \bdk\Utility\PhpType::assertType($response, self::TYPE_RESPONSE, 'response');
 
         if (!$response) {
             $label = 'Error completing request';

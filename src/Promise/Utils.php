@@ -9,11 +9,11 @@
 
 namespace bdk\Promise;
 
-use bdk\Debug\Utility\PhpType;
 use bdk\Promise;
 use bdk\Promise\Exception\AggregateException;
 use bdk\Promise\Exception\RejectionException;
 use bdk\Promise\PromiseInterface;
+use bdk\Utility\PhpType;
 use Exception;
 use InvalidArgumentException;
 use Throwable;

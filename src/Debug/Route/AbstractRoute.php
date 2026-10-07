@@ -151,7 +151,7 @@ abstract class AbstractRoute extends AbstractComponent implements RouteInterface
      */
     public function processLogEntries($event = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($event, 'bdk\PubSub\Event|null');
+        \bdk\Utility\PhpType::assertType($event, 'bdk\PubSub\Event|null');
 
         $this->dumper->crateRaw = false;
         $this->data = $this->debug->data->get();

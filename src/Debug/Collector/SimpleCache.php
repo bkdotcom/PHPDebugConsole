@@ -36,7 +36,7 @@ class SimpleCache extends \Psr_SimpleCache_CacheInterfaceProxy
      */
     public function __construct(CacheInterface $cache, $debug = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
 
         $listener = new SimpleCacheProxyListener($debug);
 

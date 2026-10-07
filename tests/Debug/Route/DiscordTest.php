@@ -31,7 +31,7 @@ class DiscordTest extends DebugTestFramework
     public function tearDown(): void
     {
         $discordRoute = $this->debug->getRoute('discord');
-        \bdk\Debug\Utility\Reflection::propSet($discordRoute, 'client', null);
+        \bdk\Utility\Reflection::propSet($discordRoute, 'client', null);
         $this->debug->removePlugin($discordRoute);
         parent::tearDown();
     }

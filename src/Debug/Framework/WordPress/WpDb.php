@@ -6,9 +6,9 @@ use bdk\Debug;
 use bdk\Debug\AbstractComponent;
 use bdk\Debug\Collector\StatementInfo;
 use bdk\Debug\Collector\StatementInfoLogger;
-use bdk\Debug\Utility\Sql;
 use bdk\PubSub\Event;
 use bdk\PubSub\SubscriberInterface;
+use bdk\Utility\Sql;
 
 /**
  * Wordpress uses procedural mysqli functions so we're stuck with wordpress' logging filter

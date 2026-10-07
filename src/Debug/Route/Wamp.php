@@ -235,7 +235,7 @@ class Wamp implements RouteInterface
      */
     public function processLogEntries($event = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($event, 'bdk\PubSub\Event|null');
+        \bdk\Utility\PhpType::assertType($event, 'bdk\PubSub\Event|null');
 
         $data = $this->debug->data->get();
         foreach ($data['alerts'] as $logEntry) {

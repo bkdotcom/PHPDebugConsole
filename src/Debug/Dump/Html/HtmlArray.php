@@ -25,7 +25,7 @@ class HtmlArray
     /** @var ValDumper */
     public $valDumper;
 
-    /** @var \bdk\Debug\Utility\Html */
+    /** @var \bdk\Utility\Html */
     protected $html;
 
     /**
@@ -50,7 +50,7 @@ class HtmlArray
      */
     public function dump(array $array, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, 'bdk\Debug\Abstraction\Abstraction|null', 'abs');
+        \bdk\Utility\PhpType::assertType($abs, 'bdk\Debug\Abstraction\Abstraction|null', 'abs');
 
         $opts = $this->optionsGet();
         $html = $this->dumpSpecialCases($opts, empty($array));

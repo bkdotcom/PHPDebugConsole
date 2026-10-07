@@ -32,7 +32,7 @@ namespace bdk\Cache {
     }
 }
 
-namespace bdk\Debug {
+namespace bdk {
     /**
      * Overwrite php's header method
      *

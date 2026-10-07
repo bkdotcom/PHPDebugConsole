@@ -16,8 +16,8 @@ use bdk\Debug\Abstraction\Type;
 use bdk\Debug\Dump\Text\Value as TextValue;
 use bdk\Debug\Dump\TextAnsi as Dumper;
 use bdk\Debug\Dump\TextAnsi\TextAnsiObject;
-use bdk\Debug\Utility\Utf8;
 use bdk\Table\Table as BdkTable;
+use bdk\Utility\Utf8;
 
 /**
  * Base output plugin
@@ -117,7 +117,7 @@ class Value extends TextValue
      */
     protected function dumpArray(array $array, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
+        \bdk\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
 
         $this->valDepth++;
         $isNested = $this->valDepth > 0;
@@ -195,7 +195,7 @@ class Value extends TextValue
      */
     protected function dumpFloat($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
+        \bdk\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
 
         if ($val === Type::TYPE_FLOAT_INF) {
             $val = 'INF';
@@ -263,7 +263,7 @@ class Value extends TextValue
      */
     protected function dumpString($val, $abs = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
+        \bdk\Utility\PhpType::assertType($abs, self::TYPE_ABSTRACTION, 'abs');
 
         if (\is_numeric($val)) {
             $date = $this->checkTimestamp($val, $abs);

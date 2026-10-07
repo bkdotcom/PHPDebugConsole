@@ -10,8 +10,8 @@
 
 namespace bdk\Debug\Plugin;
 
-use bdk\Debug;
 use bdk\HttpMessage\Utility\ContentType;
+use bdk\Utility\StringUtil;
 use Psr\Http\Message\MessageInterface;
 
 /**
@@ -80,7 +80,7 @@ class AbstractLogReqRes
      */
     protected function assertNoBomInContent($content)
     {
-        $haveBom = \preg_match('/^' . Debug::BOM . '/', $content) === 1;
+        $haveBom = \preg_match('/^' . StringUtil::BOM . '/', $content) === 1;
         if ($haveBom === false) {
             return;
         }

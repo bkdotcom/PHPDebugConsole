@@ -380,7 +380,7 @@ class TraceTest extends DebugTestFramework
 
     public function testTraceWithContext()
     {
-        $objectsExclude = \bdk\Debug\Utility\Reflection::propGet($this->debug->abstracter, 'cfg')['objectsExclude'];
+        $objectsExclude = \bdk\Utility\Reflection::propGet($this->debug->abstracter, 'cfg')['objectsExclude'];
         $this->testMethod(
             'trace',
             array(

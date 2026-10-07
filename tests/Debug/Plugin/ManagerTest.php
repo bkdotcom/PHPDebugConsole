@@ -25,7 +25,7 @@ class ManagerTest extends TestCase
     {
         static::$debug = Debug::getInstance();
         static::$manager = new Manager();
-        \bdk\Debug\Utility\Reflection::propSet(static::$manager, 'debug', static::$debug);
+        \bdk\Utility\Reflection::propSet(static::$manager, 'debug', static::$debug);
         $bootstrap = static::$manager->getSubscriptions()[Debug::EVENT_BOOTSTRAP];
         $bootstrap(new Event(static::$debug));
     }
@@ -33,7 +33,7 @@ class ManagerTest extends TestCase
     public static function tearDownAfterClass(): void
     {
         \array_map(static function ($plugin) {
-            // \bdk\Debug::varDump('removing', \bdk\Debug\Utility\Php::getDebugType($plugin));
+            // \bdk\Debug::varDump('removing', \bdk\Utility\Php::getDebugType($plugin));
             static::$manager->removePlugin($plugin);
         }, static::$manager->getPlugins());
     }
@@ -78,7 +78,7 @@ class ManagerTest extends TestCase
         $plugin = new Manager();
         $return = self::$manager->addPlugin($plugin);
         self::assertEquals(static::$debug, $return);
-        self::assertEquals(static::$debug, \bdk\Debug\Utility\Reflection::propGet($plugin, 'debug'));
+        self::assertEquals(static::$debug, \bdk\Utility\Reflection::propGet($plugin, 'debug'));
     }
     */
 
@@ -146,7 +146,7 @@ class ManagerTest extends TestCase
 
     public function testAddRoute()
     {
-        $container = \bdk\Debug\Utility\Reflection::propGet(static::$debug, 'container');
+        $container = \bdk\Utility\Reflection::propGet(static::$debug, 'container');
         unset($container['routeServerLog']);
         $route = new \bdk\Debug\Route\ServerLog(static::$debug);
         self::assertFalse(self::$debug->data->get('isObBuffer'));

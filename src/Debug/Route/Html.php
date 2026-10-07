@@ -166,7 +166,7 @@ class Html extends AbstractRoute
      */
     public function processLogEntries($event = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($event, 'bdk\PubSub\Event|null');
+        \bdk\Utility\PhpType::assertType($event, 'bdk\PubSub\Event|null');
 
         if ($event['isTarget'] === false) {
             return;

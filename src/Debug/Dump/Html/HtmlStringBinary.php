@@ -14,7 +14,7 @@ use bdk\Debug;
 use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Dump\Html\HtmlString;
 use bdk\Debug\Dump\Html\Value as ValDumper;
-use bdk\Debug\Utility\Utf8;
+use bdk\Utility\Utf8;
 
 /**
  * Output binary string

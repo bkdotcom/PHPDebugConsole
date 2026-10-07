@@ -22,10 +22,10 @@
       "src/Backtrace/Backtrace.php",
       "src/Container/Container.php",
       "src/Debug/Debug.php",
-      "src/Debug/Utility/Utility.php",
       "src/ErrorHandler/ErrorHandler.php",
       "src/I18n/I18n.php",
-      "src/Promise/Promise.php"
+      "src/Promise/Promise.php",
+      "src/Utility/Utility.php"
     ],
     "psr-4": {
       "bdk\\": "src/"

@@ -28,7 +28,7 @@ class EmailTest extends DebugTestFramework
             . __FILE__ . ':' . "\n"
             . ' Line ' . $line . ': (Warning) your code sucks';
         $this->assertStringContainsString($stringExpect, self::$emailInfo['body']);
-        $data = \bdk\Debug\Utility\SerializeLog::unserialize(self::$emailInfo['body']);
+        $data = \bdk\Debug\Serialize\SerializeLog::unserialize(self::$emailInfo['body']);
         $this->assertSame(array(
             'alerts',
             'classDefinitions',

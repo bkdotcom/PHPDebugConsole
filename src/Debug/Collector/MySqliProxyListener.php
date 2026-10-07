@@ -7,6 +7,7 @@ use bdk\Debug\Collector\DatabaseTrait;
 use bdk\Debug\Collector\MySqli\MySqliStmt;
 use bdk\Debug\Collector\StatementInfo;
 use bdk\PubSub\Event;
+use bdk\Utility\Sql;
 use Exception;
 
 /**
@@ -29,8 +30,14 @@ class MySqliProxyListener extends AbstractProxyListener
      */
     public function __construct($debug = null)
     {
-        $this->traitInit($debug, 'MySqli');
-        parent::__construct($this->debug);
+        parent::__construct($debug, array(
+            'channelKey' => 'mysqli',
+            'channelOptions' => array(
+                'channelName' => 'MySqli',
+                'channelIcon' => ':database:',
+            ),
+        ));
+        $this->initTrait();
     }
 
     /**
@@ -277,7 +284,7 @@ class MySqliProxyListener extends AbstractProxyListener
     private function connectionString()
     {
         return $this->params
-            ? \bdk\Debug\Utility\Sql::buildDsn(\array_merge(array('scheme' => 'mysql'), $this->params))
+            ? Sql::buildDsn(\array_merge(array('scheme' => 'mysql'), $this->params))
             : null;
     }
 

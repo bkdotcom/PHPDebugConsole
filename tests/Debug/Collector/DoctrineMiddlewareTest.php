@@ -3,8 +3,8 @@
 namespace bdk\Test\Debug\Collector;
 
 use bdk\Debug\Collector\DoctrineMiddleware;
-use bdk\Debug\Utility\Reflection;
 use bdk\Test\Debug\DebugTestFramework;
+use bdk\Utility\Reflection;
 use Doctrine\DBAL\DriverManager;
 
 /**
@@ -13,7 +13,7 @@ use Doctrine\DBAL\DriverManager;
  * @covers \bdk\Debug\Collector\Doctrine\Connection
  * @covers \bdk\Debug\Collector\Doctrine\Driver
  * @covers \bdk\Debug\Collector\Doctrine\Statement
- * @covers \bdk\Debug\Utility\Sql
+ * @covers \bdk\Utility\Sql
  */
 class DoctrineMiddlewareTest extends DebugTestFramework
 {

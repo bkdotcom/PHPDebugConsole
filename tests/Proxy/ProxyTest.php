@@ -35,11 +35,11 @@ class ProxyTest extends TestCase
     public function testSetListener(): void
     {
         $proxy = $this->getWidgetProxy();
-        \bdk\Debug\Utility\Reflection::propSet($proxy, 'listenerInstance', null);
+        \bdk\Utility\Reflection::propSet($proxy, 'listenerInstance', null);
         $newListener = new Listener();
         $proxy->setListener($newListener);
         $this->assertSame($newListener, $proxy->getListener());
-        $this->assertSame($newListener, \bdk\Debug\Utility\Reflection::propGet($proxy, 'listenerInstance'));
+        $this->assertSame($newListener, \bdk\Utility\Reflection::propGet($proxy, 'listenerInstance'));
     }
 
     public function testSetListenerNull(): void

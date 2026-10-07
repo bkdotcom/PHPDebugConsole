@@ -12,8 +12,8 @@ namespace bdk\Debug\Abstraction\Object;
 
 use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Abstraction\AbstractObject;
-use bdk\Debug\Utility\ArrayUtil;
-use bdk\Debug\Utility\Php as PhpUtil;
+use bdk\Utility\ArrayUtil;
+use bdk\Utility\Php as PhpUtil;
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionClassConstant;
@@ -194,7 +194,7 @@ class Helper
      */
     private static function getTypeInfoRefType($refType, Reflector $reflector)
     {
-        \bdk\Debug\Utility\PhpType::assertType($refType, 'ReflectionType|null');
+        \bdk\Utility\PhpType::assertType($refType, 'ReflectionType|null');
 
         if ($refType === null) {
             // no explicit type declaration implicitly allows null.

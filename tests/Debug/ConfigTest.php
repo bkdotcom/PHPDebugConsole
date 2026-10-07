@@ -15,7 +15,7 @@ use bdk\HttpMessage\ServerRequestExtended as ServerRequest;
  * @covers \bdk\Debug\Plugin\InternalEvents
  * @covers \bdk\Debug\Plugin\Redaction
  * @covers \bdk\Debug\Route\Stream
- * @covers \bdk\Debug\Utility\FileStreamWrapper
+ * @covers \bdk\Utility\FileStreamWrapper
  */
 class ConfigTest extends DebugTestFramework
 {

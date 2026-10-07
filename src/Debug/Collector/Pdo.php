@@ -44,7 +44,7 @@ class Pdo extends \PDOProxy
      */
     public function __construct($dsn, $username = null, $password = null, array $options = [], $debug = null) // PdoBase $pdo, $debug = null
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
 
         $subject = $dsn instanceof PdoBase
             ? $dsn

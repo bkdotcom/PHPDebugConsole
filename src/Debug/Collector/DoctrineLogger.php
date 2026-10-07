@@ -30,6 +30,9 @@ class DoctrineLogger implements SQLLoggerInterface
     use DatabaseTrait;
     use LoggerCompatTrait;
 
+    /** @var Debug */
+    protected $debug;
+
     /** @var StatementInfo|null */
     protected $statementInfo;
 
@@ -47,11 +50,12 @@ class DoctrineLogger implements SQLLoggerInterface
      */
     public function __construct($connection = null, $debug = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($connection, 'Doctrine\DBAL\Connection|null', 'connection');
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
-        $this->traitInit($debug, 'Doctrine');
+        \bdk\Utility\PhpType::assertType($connection, 'Doctrine\DBAL\Connection|null', 'connection');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        $this->debug = $this->initDebug($debug, 'Doctrine');
         $this->connection = $connection;
         $this->debug->eventManager->subscribe(Debug::EVENT_OUTPUT, [$this, 'onDebugOutput'], 1);
+        $this->initTrait();
     }
 
     /**

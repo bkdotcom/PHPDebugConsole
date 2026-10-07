@@ -45,7 +45,7 @@ class AutoloaderTest extends DebugTestFramework
 
     public function testAutoloadClassMap()
     {
-        $classMap = \bdk\Debug\Utility\Reflection::propGet(static::$autoloader, 'classMap');
+        $classMap = \bdk\Utility\Reflection::propGet(static::$autoloader, 'classMap');
         $autoloadMethod = new \ReflectionMethod(static::$autoloader, 'autoload');
         $findClassMethod = new \ReflectionMethod(static::$autoloader, 'findClass');
         if (PHP_VERSION_ID < 80100) {

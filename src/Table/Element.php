@@ -2,8 +2,8 @@
 
 namespace bdk\Table;
 
-use bdk\Debug\Utility\ArrayUtil;
-use bdk\Debug\Utility\Html;
+use bdk\Utility\ArrayUtil;
+use bdk\Utility\Html;
 use InvalidArgumentException;
 
 /**

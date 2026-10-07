@@ -3,7 +3,7 @@
 namespace bdk\Test\Debug\Fixture;
 
 /**
- * Used to test bdk\Debug\Utility\Php::unserializeSafe()
+ * Used to test bdk\Utility\Php::unserializeSafe()
  *
  * Serializable interface is deprecated as of PHP 8.1.0,
  */

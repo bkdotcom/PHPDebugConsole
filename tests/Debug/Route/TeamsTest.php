@@ -31,7 +31,7 @@ class TeamsTest extends DebugTestFramework
     public function tearDown(): void
     {
         $teamsRoute = $this->debug->getRoute('teams');
-        \bdk\Debug\Utility\Reflection::propSet($teamsRoute, 'teamsClient', null);
+        \bdk\Utility\Reflection::propSet($teamsRoute, 'teamsClient', null);
         $this->debug->removePlugin($teamsRoute);
         parent::tearDown();
     }

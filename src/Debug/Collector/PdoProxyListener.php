@@ -23,8 +23,14 @@ class PdoProxyListener extends AbstractProxyListener
      */
     public function __construct($debug = null)
     {
-        $this->traitInit($debug, 'PDO');
-        parent::__construct($this->debug);
+        parent::__construct($debug, array(
+            'channelKey' => 'pdo',
+            'channelOptions' => array(
+                'channelName' => 'PDO',
+                'channelIcon' => ':database:',
+            ),
+        ));
+        $this->initTrait();
     }
 
     /**

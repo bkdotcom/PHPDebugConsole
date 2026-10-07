@@ -6,10 +6,10 @@ use bdk\Debug;
 use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\Type;
 use bdk\Debug\Collector\Pdo;
-use bdk\Debug\Utility\Reflection;
 use bdk\HttpMessage\Utility\ContentType;
 use bdk\PhpUnitPolyfill\ExpectExceptionTrait;
 use bdk\Test\Debug\DebugTestFramework;
+use bdk\Utility\Reflection;
 
 /**
  * PHPUnit tests for Debug class
@@ -20,7 +20,7 @@ use bdk\Test\Debug\DebugTestFramework;
  * @covers \bdk\Debug\Collector\Pdo\Statement
  * @covers \bdk\Debug\Collector\StatementInfo
  * @covers \bdk\Debug\Collector\StatementInfoLogger
- * @covers \bdk\Debug\Utility\Sql
+ * @covers \bdk\Utility\Sql
  */
 class PdoTest extends DebugTestFramework
 {

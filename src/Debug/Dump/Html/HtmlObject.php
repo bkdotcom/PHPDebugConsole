@@ -24,7 +24,7 @@ use bdk\Debug\Dump\Html\Object\Methods;
 use bdk\Debug\Dump\Html\Object\PhpDoc;
 use bdk\Debug\Dump\Html\Object\Properties;
 use bdk\Debug\Dump\Html\Value as ValDumper;
-use bdk\Debug\Utility\Html as HtmlUtil;
+use bdk\Utility\Html as HtmlUtil;
 
 /**
  * Output object as HTML

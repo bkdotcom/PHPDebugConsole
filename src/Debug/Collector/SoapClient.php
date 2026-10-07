@@ -43,7 +43,7 @@ class SoapClient extends \SoapClientProxy
      */
     public function __construct($wsdl, $options = array(), $debug = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
 
         $listener = new SoapClientProxyListener($debug);
         $this->setSubject($this);

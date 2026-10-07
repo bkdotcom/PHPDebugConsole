@@ -72,7 +72,7 @@ class Manager implements SubscriberInterface
     public function addPlugin($plugin, $name = null)
     {
         // we don't check for RouteInterface (it extends SubscriberInterface)
-        \bdk\Debug\Utility\PhpType::assertType($plugin, 'bdk\Debug\AssetProviderInterface|bdk\PubSub\SubscriberInterface', 'plugin');
+        \bdk\Utility\PhpType::assertType($plugin, 'bdk\Debug\AssetProviderInterface|bdk\PubSub\SubscriberInterface', 'plugin');
         if ($this->hasPlugin($plugin)) {
             return $this->debug;
         }
@@ -201,7 +201,7 @@ class Manager implements SubscriberInterface
             return isset($this->namedPlugins[$plugin]);
         }
         // we don't check for RouteInterface (it extends SubscriberInterface)
-        \bdk\Debug\Utility\PhpType::assertType($plugin, 'string|bdk\Debug\AssetProviderInterface|bdk\PubSub\SubscriberInterface');
+        \bdk\Utility\PhpType::assertType($plugin, 'string|bdk\Debug\AssetProviderInterface|bdk\PubSub\SubscriberInterface');
         return $this->registeredPlugins->offsetExists($plugin);
     }
 
@@ -222,7 +222,7 @@ class Manager implements SubscriberInterface
             return $this->debug;
         }
         // we don't check for RouteInterface (it extends SubscriberInterface)
-        \bdk\Debug\Utility\PhpType::assertType($plugin, 'string|bdk\Debug\AssetProviderInterface|bdk\PubSub\SubscriberInterface');
+        \bdk\Utility\PhpType::assertType($plugin, 'string|bdk\Debug\AssetProviderInterface|bdk\PubSub\SubscriberInterface');
         $pluginName = \array_search($plugin, $this->namedPlugins, true);
         if ($pluginName !== false) {
             unset($this->namedPlugins[$pluginName]);

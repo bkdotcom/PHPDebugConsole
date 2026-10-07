@@ -110,7 +110,7 @@ class ProxyHooks implements SubscriberInterface
      *
      * @return int trace index
      */
-    private function findBacktraceStartFrame(array $trace, string $class)
+    private function findBacktraceStartFrame(array $trace, $class)
     {
         $count = \count($trace);
         for ($i = 2; $i < $count; $i++) {

@@ -226,7 +226,7 @@ abstract class AbstractDebug
      */
     public function publishBubbleEvent($eventName, Event $event, $debug = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
+        \bdk\Utility\PhpType::assertType($debug, 'bdk\Debug|null', 'debug');
         if ($debug === null) {
             $debug = $event->getSubject();
         }

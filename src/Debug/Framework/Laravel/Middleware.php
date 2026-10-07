@@ -106,7 +106,7 @@ class Middleware
      */
     protected function getUserInformation($user = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($user, 'Illuminate\Foundation\Auth\User|null');
+        \bdk\Utility\PhpType::assertType($user, 'Illuminate\Foundation\Auth\User|null');
 
         // Defaults
         if ($user === null) {

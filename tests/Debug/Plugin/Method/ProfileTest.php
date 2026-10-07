@@ -7,13 +7,14 @@ use bdk\Debug\Abstraction\Type;
 use bdk\Debug\LogEntry;
 use bdk\PubSub\Event;
 use bdk\Test\Debug\DebugTestFramework;
+use bdk\Utility\FileStreamWrapper;
 
 /**
  * PHPUnit tests for Debug::profile() method
  *
  * @covers \bdk\Debug\Dump\Html\Table
  * @covers \bdk\Debug\Plugin\Method\Profile
- * @covers \bdk\Debug\Utility\Profile
+ * @covers \bdk\Utility\Profile
  */
 class ProfileTest extends DebugTestFramework
 {
@@ -43,9 +44,9 @@ class ProfileTest extends DebugTestFramework
                 $fileContentModified = $event['content'];
             }
         };
-        $this->debug->eventManager->subscribe(\bdk\Debug::EVENT_STREAM_WRAP, $closure);
+        $this->debug->eventManager->subscribe(FileStreamWrapper::EVENT_STREAM_WRAP, $closure);
         require $filepath;
-        $this->debug->eventManager->unsubscribe(\bdk\Debug::EVENT_STREAM_WRAP, $closure);
+        $this->debug->eventManager->unsubscribe(FileStreamWrapper::EVENT_STREAM_WRAP, $closure);
 
         self::assertStringContainsString('<?php declare(ticks=1);' . "\n\n//", $fileContentModified);
     }

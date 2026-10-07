@@ -51,7 +51,7 @@ class RouteTest extends DebugTestFramework
 
     public function testOnCfgRoute()
     {
-        $container = \bdk\Debug\Utility\Reflection::propGet($this->debug, 'container');
+        $container = \bdk\Utility\Reflection::propGet($this->debug, 'container');
         unset($container['routeFirephp']);
 
         $this->debug->setCfg('route', new \bdk\Debug\Route\Firephp($this->debug));

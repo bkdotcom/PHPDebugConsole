@@ -281,6 +281,7 @@ class ReqRes implements SubscriberInterface
      */
     public function getServerParam($name, $default = null)
     {
+        // serverRequest is an instance of ServerRequestExtended
         return $this->debug->serverRequest->getServerParam($name, $default);
     }
 

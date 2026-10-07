@@ -61,7 +61,7 @@ class ServerLog extends ChromeLogger
      */
     public function processLogEntries($event = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($event, 'bdk\PubSub\Event|null');
+        \bdk\Utility\PhpType::assertType($event, 'bdk\PubSub\Event|null');
 
         $this->dumper->crateRaw = false;
         $this->collectGarbage();

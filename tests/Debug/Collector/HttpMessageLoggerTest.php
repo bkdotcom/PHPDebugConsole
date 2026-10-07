@@ -290,11 +290,12 @@ class HttpMessageLoggerTest extends DebugTestFramework
         $response = (new Response(200))
             ->withHeader('Content-Type', 'text/plain; charset="utf-8"')
             ->withBody(new Stream('Brad was here'));
-        $line = __LINE__ + 1;
-        $logger->logResponse($response, array(
+        $opts = array(
             'isAsynchronous' => true,
             'requestId' => 'qwerty',
-        ), $exception);
+        );
+        $line = __LINE__ + 1;
+        $logger->logResponse($response, $opts, $exception);
         // $logEntries = self::getLogEntries();
         self::assertLogEntries(array(
             array(

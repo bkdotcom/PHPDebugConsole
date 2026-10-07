@@ -3,14 +3,14 @@
 namespace bdk\Test\Debug\Collector;
 
 use bdk\Debug\Collector\DoctrineLogger;
-use bdk\Debug\Utility\Reflection;
 use bdk\Test\Debug\DebugTestFramework;
+use bdk\Utility\Reflection;
 use Doctrine\DBAL\DriverManager;
 
 /**
  * @covers \bdk\Debug\Collector\DoctrineLogger
  * @covers \bdk\Debug\Collector\Doctrine\LoggerCompatTrait
- * @covers \bdk\Debug\Utility\Sql
+ * @covers \bdk\Utility\Sql
  */
 class DoctrineLoggerTest extends DebugTestFramework
 {

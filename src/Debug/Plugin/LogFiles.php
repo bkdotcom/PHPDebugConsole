@@ -12,9 +12,9 @@ namespace bdk\Debug\Plugin;
 
 use bdk\Debug;
 use bdk\Debug\AbstractComponent;
-use bdk\Debug\Utility\FileTree;
 use bdk\PubSub\Event;
 use bdk\PubSub\SubscriberInterface;
+use bdk\Utility\FileTree;
 
 /**
  * Log files that were included during request

@@ -96,16 +96,16 @@ class Helper
     public function resetContainerValue($name)
     {
         $debug = Debug::getInstance();
-        $container = \bdk\Debug\Utility\Reflection::propGet($debug, 'container');
-        $invoked = \bdk\Debug\Utility\Reflection::propGet($container, 'invoked');
+        $container = \bdk\Utility\Reflection::propGet($debug, 'container');
+        $invoked = \bdk\Utility\Reflection::propGet($container, 'invoked');
         if (isset($invoked[$name])) {
-            $raw = \bdk\Debug\Utility\Reflection::propGet($container, 'raw');
-            $values = \bdk\Debug\Utility\Reflection::propGet($container, 'values');
+            $raw = \bdk\Utility\Reflection::propGet($container, 'raw');
+            $values = \bdk\Utility\Reflection::propGet($container, 'values');
             $values[$name] = $raw[$name];
             unset($invoked[$name]);
-            \bdk\Debug\Utility\Reflection::propSet($container, 'invoked', $invoked);
-            \bdk\Debug\Utility\Reflection::propSet($container, 'raw', $raw);
-            \bdk\Debug\Utility\Reflection::propSet($container, 'values', $values);
+            \bdk\Utility\Reflection::propSet($container, 'invoked', $invoked);
+            \bdk\Utility\Reflection::propSet($container, 'raw', $raw);
+            \bdk\Utility\Reflection::propSet($container, 'values', $values);
         }
     }
 

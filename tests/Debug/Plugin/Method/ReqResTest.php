@@ -36,7 +36,7 @@ class ReqResTest extends DebugTestFramework
     {
         $GLOBALS['collectedHeaders'] = array();
         $GLOBALS['headersSent'] = array();
-        \bdk\Debug\Utility::emitHeaders(array(
+        \bdk\Utility::emitHeaders(array(
             'Content-Type' => 'application/json',
             'Location' => 'http://www.test.com/',
             'Content-Security-Policy' => array(
@@ -61,7 +61,7 @@ class ReqResTest extends DebugTestFramework
     {
         $GLOBALS['collectedHeaders'] = array();
         $GLOBALS['headersSent'] = array();
-        \bdk\Debug\Utility::emitHeaders(array(
+        \bdk\Utility::emitHeaders(array(
             'Location' => 'http://www.test.com/',
             'Content-Security-Policy' => array(
                 'foo',

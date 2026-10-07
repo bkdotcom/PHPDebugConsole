@@ -2,11 +2,11 @@
 
 namespace bdk\Table;
 
-use bdk\Debug\Utility\ArrayUtil;
-use bdk\Debug\Utility\Html;
-use bdk\Debug\Utility\PhpType;
 use bdk\Table\Element;
 use bdk\Table\Factory;
+use bdk\Utility\ArrayUtil;
+use bdk\Utility\Html;
+use bdk\Utility\PhpType;
 use InvalidArgumentException;
 
 /**

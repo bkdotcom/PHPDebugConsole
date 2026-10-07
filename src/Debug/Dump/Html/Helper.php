@@ -25,7 +25,7 @@ class Helper
     /** @var Dumper */
     protected $dumper;
 
-    /** @var \bdk\Debug\Utility\Html */
+    /** @var \bdk\Utility\Html */
     protected $html;
 
     /**

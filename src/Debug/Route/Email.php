@@ -13,7 +13,7 @@ namespace bdk\Debug\Route;
 use bdk\Debug;
 use bdk\Debug\LogEntry;
 use bdk\Debug\Route\RouteInterface;
-use bdk\Debug\Utility\SerializeLog;
+use bdk\Debug\Serialize\SerializeLog;
 use bdk\PubSub\Event;
 
 /**
@@ -61,7 +61,7 @@ class Email implements RouteInterface
      */
     public function processLogEntries($event = null)
     {
-        \bdk\Debug\Utility\PhpType::assertType($event, 'bdk\PubSub\Event|null');
+        \bdk\Utility\PhpType::assertType($event, 'bdk\PubSub\Event|null');
 
         $debug = $event->getSubject();
         $this->debug->email(

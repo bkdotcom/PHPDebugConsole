@@ -245,72 +245,72 @@ class ServiceProvider implements ServiceProviderInterface
      */
     protected function registerUtilities(Container $container) // phpcs:ignore SlevomatCodingStandard.Functions.FunctionLength
     {
-        $container['bdk\Debug\Utility\ArrayUtil'] = static function () {
-            return new \bdk\Debug\Utility\ArrayUtil();
+        $container['bdk\Utility\ArrayUtil'] = static function () {
+            return new \bdk\Utility\ArrayUtil();
         };
-        $container->addAlias('arrayUtil', 'bdk\Debug\Utility\ArrayUtil');
+        $container->addAlias('arrayUtil', 'bdk\Utility\ArrayUtil');
 
-        $container['bdk\Debug\Utility\ErrorLevel'] = static function () {
-            return new \bdk\Debug\Utility\ErrorLevel();
+        $container['bdk\Utility\ErrorLevel'] = static function () {
+            return new \bdk\Utility\ErrorLevel();
         };
-        $container->addAlias('errorLevel', 'bdk\Debug\Utility\ErrorLevel');
+        $container->addAlias('errorLevel', 'bdk\Utility\ErrorLevel');
 
-        $container['bdk\Debug\Utility\FindExit'] = static function () {
-            return new \bdk\Debug\Utility\FindExit();
+        $container['bdk\Utility\FindExit'] = static function () {
+            return new \bdk\Utility\FindExit();
         };
-        $container->addAlias('findExit', 'bdk\Debug\Utility\FindExit');
+        $container->addAlias('findExit', 'bdk\Utility\FindExit');
 
-        $container['bdk\Debug\Utility\Html'] = static function () {
-            return new \bdk\Debug\Utility\Html();
+        $container['bdk\Utility\Html'] = static function () {
+            return new \bdk\Utility\Html();
         };
-        $container->addAlias('html', 'bdk\Debug\Utility\Html');
+        $container->addAlias('html', 'bdk\Utility\Html');
 
-        $container['bdk\Debug\Utility\Php'] = static function () {
-            return new \bdk\Debug\Utility\Php();
+        $container['bdk\Utility\Php'] = static function () {
+            return new \bdk\Utility\Php();
         };
-        $container->addAlias('php', 'bdk\Debug\Utility\Php');
+        $container->addAlias('php', 'bdk\Utility\Php');
 
-        $container['bdk\Debug\Utility\PhpDoc'] = static function () {
-            return new \bdk\Debug\Utility\PhpDoc();
+        $container['bdk\Utility\PhpDoc'] = static function () {
+            return new \bdk\Utility\PhpDoc();
         };
-        $container->addAlias('phpDoc', 'bdk\Debug\Utility\PhpDoc');
+        $container->addAlias('phpDoc', 'bdk\Utility\PhpDoc');
 
-        $container['bdk\Debug\Utility\Reflection'] = static function () {
-            return new \bdk\Debug\Utility\Reflection();
+        $container['bdk\Utility\Reflection'] = static function () {
+            return new \bdk\Utility\Reflection();
         };
-        $container->addAlias('reflection', 'bdk\Debug\Utility\Reflection');
+        $container->addAlias('reflection', 'bdk\Utility\Reflection');
 
-        $container['bdk\Debug\Utility\Sql'] = static function () {
-            return new \bdk\Debug\Utility\Sql();
+        $container['bdk\Utility\Sql'] = static function () {
+            return new \bdk\Utility\Sql();
         };
-        $container->addAlias('sql', 'bdk\Debug\Utility\Sql');
+        $container->addAlias('sql', 'bdk\Utility\Sql');
 
-        $container['bdk\Debug\Utility\SqlQueryAnalysis'] = static function () {
-            return new \bdk\Debug\Utility\SqlQueryAnalysis();
+        $container['bdk\Utility\SqlQueryAnalysis'] = static function () {
+            return new \bdk\Utility\SqlQueryAnalysis();
         };
-        $container->addAlias('sqlQueryAnalysis', 'bdk\Debug\Utility\SqlQueryAnalysis');
+        $container->addAlias('sqlQueryAnalysis', 'bdk\Utility\SqlQueryAnalysis');
 
-        $container['bdk\Debug\Utility\StopWatch'] = static function (Container $container) {
+        $container['bdk\Utility\StopWatch'] = static function (Container $container) {
             $debug = $container['debug'];
-            return new \bdk\Debug\Utility\StopWatch(array(
+            return new \bdk\Utility\StopWatch(array(
                 'requestTime' => $debug->getServerParam('REQUEST_TIME_FLOAT'),
             ));
         };
-        $container->addAlias('stopWatch', 'bdk\Debug\Utility\StopWatch');
+        $container->addAlias('stopWatch', 'bdk\Utility\StopWatch');
 
-        $container['bdk\Debug\Utility\StringUtil'] = static function () {
-            return new \bdk\Debug\Utility\StringUtil();
+        $container['bdk\Utility\StringUtil'] = static function () {
+            return new \bdk\Utility\StringUtil();
         };
-        $container->addAlias('stringUtil', 'bdk\Debug\Utility\StringUtil');
+        $container->addAlias('stringUtil', 'bdk\Utility\StringUtil');
 
-        $container['bdk\Debug\Utility\Utf8'] = static function () {
-            return new \bdk\Debug\Utility\Utf8();
+        $container['bdk\Utility\Utf8'] = static function () {
+            return new \bdk\Utility\Utf8();
         };
-        $container->addAlias('utf8', 'bdk\Debug\Utility\Utf8');
+        $container->addAlias('utf8', 'bdk\Utility\Utf8');
 
-        $container['bdk\Debug\Utility'] = static function () {
-            return new \bdk\Debug\Utility();
+        $container['bdk\Utility'] = static function () {
+            return new \bdk\Utility();
         };
-        $container->addAlias('utility', 'bdk\Debug\Utility');
+        $container->addAlias('utility', 'bdk\Utility');
     }
 }

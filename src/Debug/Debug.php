@@ -88,8 +88,6 @@ use bdk\Debug\Abstraction\Abstracter;
  */
 class Debug extends AbstractDebug
 {
-    const BOM = "\xef\xbb\xbf";
-
     const CLEAR_ALERTS = 1;
     const CLEAR_LOG = 2;
     const CLEAR_LOG_ERRORS = 4;
@@ -116,6 +114,7 @@ class Debug extends AbstractDebug
     const EVENT_OUTPUT_LOG_ENTRY = 'debug.outputLogEntry';
     const EVENT_PLUGIN_INIT = 'debug.pluginInit';
     const EVENT_PRETTIFY = 'debug.prettify';
+    #[\Deprecated('Use \bdk\Utility\FileStreamWrapper::EVENT_STREAM_WRAP instead', '3.6')]
     const EVENT_STREAM_WRAP = 'debug.streamWrap';
 
     const META = "\x00meta\x00";

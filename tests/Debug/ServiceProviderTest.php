@@ -37,7 +37,7 @@ class ServiceProviderTest extends DebugTestFramework
 {
     public function testDebugConstruct()
     {
-        \bdk\Debug\Utility\Reflection::propSet('bdk\ErrorHandler', 'instance', null);
+        \bdk\Utility\Reflection::propSet('bdk\ErrorHandler', 'instance', null);
 
         $debug = new Debug(array(
             'logResponse' => false,
@@ -45,13 +45,13 @@ class ServiceProviderTest extends DebugTestFramework
 
         self::assertInstanceOf('\bdk\Backtrace', $debug->backtrace);
         self::assertInstanceOf('\bdk\ErrorHandler', $debug->errorHandler);
-        self::assertInstanceOf('\bdk\Debug\Utility\Html', $debug->html);
+        self::assertInstanceOf('\bdk\Utility\Html', $debug->html);
         if (PHP_VERSION_ID >= 70000) {
             self::assertInstanceOf('\bdk\Debug\Psr15\Middleware', $debug->middleware);
         }
         self::assertInstanceOf('\bdk\Debug\Plugin\Highlight', $debug->pluginHighlight);
         self::assertInstanceOf('\bdk\Debug\Route\Wamp', $debug->routeWamp);
-        self::assertInstanceOf('\bdk\Debug\Utility\StopWatch', $debug->stopWatch);
+        self::assertInstanceOf('\bdk\Utility\StopWatch', $debug->stopWatch);
 
         $debug = new Debug(array(
             'logResponse' => false,

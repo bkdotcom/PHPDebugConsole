@@ -36,7 +36,7 @@ class StringTest extends DebugTestFramework
         parent::setUpBeforeClass();
         $debug = Debug::getInstance();
         $htmlString = $debug->getDump('html')->valDumper->string;
-        \bdk\Debug\Utility\Reflection::propSet($htmlString, 'lazy', array());
+        \bdk\Utility\Reflection::propSet($htmlString, 'lazy', array());
     }
 
     public function testInvalidHtmlStringPropertyThrowsException()

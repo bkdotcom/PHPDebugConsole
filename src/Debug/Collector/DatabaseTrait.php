@@ -20,9 +20,6 @@ use Pdo as PdoBase;
  */
 trait DatabaseTrait
 {
-    /** @var Debug */
-    protected $debug;
-
     /** @var string */
     protected $icon = ':database:';
 
@@ -62,6 +59,41 @@ trait DatabaseTrait
     protected function currentDatabase()
     {
         return null;
+    }
+
+    /**
+     * Initialize Debug
+     *
+     * @param Debug|null $debug       (optional) Specify Debug instance
+     *                                  if not passed, will create MySqli channel on singleton instance
+     *                                  if root channel is specified, will create a MySqli channel
+     * @param string     $channelName Channel name to use for debug instance
+     *
+     * @return Debug
+     */
+    protected function initDebug($debug, $channelName = 'SQL')
+    {
+        $channelKey = $channelName; // getChannel converts to lowercase
+        $channelOptions = array(
+            'channelIcon' => $this->icon,
+            'channelName' => $channelName,
+        );
+        if (!$debug) {
+            $debug = Debug::getChannel($channelKey, $channelOptions);
+        } elseif ($debug === $debug->rootInstance) {
+            $debug = $debug->getChannel($channelKey, $channelOptions);
+        }
+        return $debug;
+    }
+
+    /**
+     * Initialize trait
+     *
+     * @return void
+     */
+    protected function initTrait()
+    {
+        $this->statementInfoLogger = new StatementInfoLogger($this->debug);
     }
 
     /**
@@ -160,31 +192,5 @@ trait DatabaseTrait
     protected function serverInfo()
     {
         return array();
-    }
-
-    /**
-     * Initialize Debug and StatementInfoLogger
-     *
-     * @param Debug|null $debug       (optional) Specify Debug instance
-     *                                  if not passed, will create MySqli channel on singleton instance
-     *                                  if root channel is specified, will create a MySqli channel
-     * @param string     $channelName Channel name to use for debug instance
-     *
-     * @return void
-     */
-    protected function traitInit($debug, $channelName = 'SQL')
-    {
-        $channelKey = $channelName; // getChannel converts to lowercase
-        $channelOptions = array(
-            'channelIcon' => $this->icon,
-            'channelName' => $channelName,
-        );
-        if (!$debug) {
-            $debug = Debug::getChannel($channelKey, $channelOptions);
-        } elseif ($debug === $debug->rootInstance) {
-            $debug = $debug->getChannel($channelKey, $channelOptions);
-        }
-        $this->debug = $debug;
-        $this->statementInfoLogger = new StatementInfoLogger($debug);
     }
 }

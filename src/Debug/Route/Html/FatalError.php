@@ -14,8 +14,8 @@ use bdk\Debug;
 use bdk\Debug\Abstraction\Type;
 use bdk\Debug\LogEntry;
 use bdk\Debug\Route\Html as RouteHtml;
-use bdk\Debug\Utility\Html as HtmlUtil;
 use bdk\ErrorHandler\Error;
+use bdk\Utility\Html as HtmlUtil;
 
 /**
  * Output fatal error info

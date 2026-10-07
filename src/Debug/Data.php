@@ -21,7 +21,7 @@ class Data
     /** @var Debug */
     private $debug;
 
-    /** @var \bdk\Debug\Utility\ArrayUtil */
+    /** @var \bdk\Utility\ArrayUtil */
     private $arrayUtil;
 
     /** @var array<string,mixed> */

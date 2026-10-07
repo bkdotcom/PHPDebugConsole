@@ -12,7 +12,7 @@ namespace bdk\Debug\Abstraction;
 
 use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\Abstraction;
-use bdk\Debug\Utility\PhpType;
+use bdk\Utility\PhpType;
 use Closure;
 use UnitEnum;
 

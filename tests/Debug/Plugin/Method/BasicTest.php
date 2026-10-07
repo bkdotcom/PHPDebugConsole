@@ -8,6 +8,7 @@ use bdk\Debug\Abstraction\Type;
 use bdk\Debug\LogEntry;
 use bdk\ErrorHandler\Error;
 use bdk\Test\Debug\DebugTestFramework;
+use bdk\Utility\Reflection;
 
 /**
  * PHPUnit tests for Debug Methods
@@ -543,11 +544,11 @@ class BasicTest extends DebugTestFramework
     {
         $stream = \fopen('php://output', 'w');
         $pluginMethodBasic = $this->debug->getPlugin('methodBasic');
-        $isCliWas = \bdk\Debug\Utility\Reflection::propGet($pluginMethodBasic, 'isCli');
-        $streamWas = \bdk\Debug\Utility\Reflection::propGet($pluginMethodBasic, 'cliOutputStream');
-        $hasColorSupportWas = \bdk\Debug\Utility\Reflection::propGet($pluginMethodBasic, 'hasColorSupport');
-        \bdk\Debug\Utility\Reflection::propSet($pluginMethodBasic, 'cliOutputStream', $stream);
-        \bdk\Debug\Utility\Reflection::propSet($pluginMethodBasic, 'hasColorSupport', true);
+        $isCliWas = Reflection::propGet($pluginMethodBasic, 'isCli');
+        $streamWas = Reflection::propGet($pluginMethodBasic, 'cliOutputStream');
+        $hasColorSupportWas = Reflection::propGet($pluginMethodBasic, 'hasColorSupport');
+        Reflection::propSet($pluginMethodBasic, 'cliOutputStream', $stream);
+        Reflection::propSet($pluginMethodBasic, 'hasColorSupport', true);
         $this->testMethod(
             'varDump',
             array(
@@ -588,7 +589,7 @@ class BasicTest extends DebugTestFramework
             )
         );
 
-        \bdk\Debug\Utility\Reflection::propSet($pluginMethodBasic, 'isCli', false);
+        Reflection::propSet($pluginMethodBasic, 'isCli', false);
         $this->testMethod(
             'varDump',
             array(
@@ -629,9 +630,9 @@ class BasicTest extends DebugTestFramework
                 )</pre>',
             )
         );
-        \bdk\Debug\Utility\Reflection::propSet($pluginMethodBasic, 'isCli', $isCliWas);
-        \bdk\Debug\Utility\Reflection::propSet($pluginMethodBasic, 'cliOutputStream', $streamWas);
-        \bdk\Debug\Utility\Reflection::propSet($pluginMethodBasic, 'hasColorSupport', $hasColorSupportWas);
+        Reflection::propSet($pluginMethodBasic, 'isCli', $isCliWas);
+        Reflection::propSet($pluginMethodBasic, 'cliOutputStream', $streamWas);
+        Reflection::propSet($pluginMethodBasic, 'hasColorSupport', $hasColorSupportWas);
     }
 
     /**

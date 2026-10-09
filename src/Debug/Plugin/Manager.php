@@ -145,6 +145,7 @@ class Manager implements SubscriberInterface
      *
      * @deprecated 3.5
      */
+    #[\Deprecated('use AssetManager::getProviders() instead', '3.5')]
     public function getAssetProviders()
     {
         return $this->debug->assetManager->getProviders();

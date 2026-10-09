@@ -180,7 +180,7 @@ class Utility
      *
      * @return string|string[]
      *
-     * @deprecated use $debug->getEmittedHeader() instead
+     * @deprecated 3.6 use $debug->getEmittedHeader() instead
      */
     #[\Deprecated('Use \bdk\Debug::getEmittedHeader() instead', '3.6')]
     public static function getEmittedHeader($key = 'Content-Type', $delimiter = ', ')
@@ -198,7 +198,7 @@ class Utility
      *
      * @return array<string,list<string>>
      *
-     * @deprecated use $debug->getEmittedHeaders() instead
+     * @deprecated 3.6 use $debug->getEmittedHeaders() instead
      */
     #[\Deprecated('Use \bdk\Debug::getEmittedHeaders() instead', '3.6')]
     public static function getEmittedHeaders()

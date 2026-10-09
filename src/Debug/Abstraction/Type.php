@@ -30,6 +30,7 @@ class Type
     const TYPE_OBJECT = 'object';
     const TYPE_RESOURCE = 'resource';
     const TYPE_STRING = 'string';
+    #\Deprecated('use TYPE_IDENTIFIER instead', '3.3')
     const TYPE_CONST = 'const'; // non-native type (Abstraction: we store name and value)
                                 //   deprecated (use TYPE_IDENTIFIER)
     const TYPE_IDENTIFIER = 'identifier'; // const, className, method, property
@@ -55,6 +56,7 @@ class Type
     const TYPE_OBJ_ENUM = 'enum';                   // subtype of object
     const TYPE_STRING_BASE64 = 'base64';            // "encoded" / auto-detected
     const TYPE_STRING_BINARY = 'binary';            // string that contains non-utf8
+    #[\Deprecated('use TYPE_IDENTIFIER instead', '3.3')]
     const TYPE_STRING_CLASSNAME = 'classname';      // deprecated (use TYPE_IDENTIFIER)
     const TYPE_STRING_FILEPATH = 'filepath';        // we store components of filepath (common or docroot, relative, basename)
     const TYPE_STRING_FORM = 'form';                // "encoded" / NOT auto-detected

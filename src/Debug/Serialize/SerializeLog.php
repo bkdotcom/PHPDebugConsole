@@ -32,6 +32,7 @@ class SerializeLog
      *
      * @deprecated 3.6 use UnserializeLog::import instead
      */
+    #[\Deprecated('use UnserializeLog::import() instead', '3.6')]
     public static function import(array $data, $debug = null)
     {
         return UnserializeLog::import($data, $debug);
@@ -71,6 +72,7 @@ class SerializeLog
      *
      * @deprecated 3.6 use UnserializeLog::unserialize instead
      */
+    #[\Deprecated('use UnserializeLog::unserialize() instead', '3.6')]
     public static function unserialize($str)
     {
         return UnserializeLog::unserialize($str);

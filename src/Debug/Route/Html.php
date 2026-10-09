@@ -65,6 +65,7 @@ class Html extends AbstractRoute
      *
      * @deprecated 3.5
      */
+    #[\Deprecated('use AssetManager::addAsset() instead', '3.5')]
     public function addAsset($what, $asset, $priority = 0)
     {
         $this->debug->assetManager->addAsset($what, $asset, $priority);
@@ -128,6 +129,7 @@ class Html extends AbstractRoute
      *
      * @deprecated 3.5
      */
+    #[\Deprecated('use AssetManager::getAssets() instead', '3.5')]
     public function getAssets($what = null)
     {
         return $this->debug->assetManager->getAssets($what);
@@ -140,6 +142,7 @@ class Html extends AbstractRoute
      *
      * @deprecated 3.5
      */
+    #[\Deprecated('use AssetManager::getAssetsAsString("css") instead', '3.5')]
     public function getCss()
     {
         return $this->debug->assetManager->getAssetsAsString('css');
@@ -152,6 +155,7 @@ class Html extends AbstractRoute
      *
      * @deprecated 3.5
      */
+    #[\Deprecated('use AssetManager::getAssetsAsString("script") instead', '3.5')]
     public function getScript()
     {
         return $this->debug->assetManager->getAssetsAsString('script');
@@ -193,6 +197,7 @@ class Html extends AbstractRoute
      *
      * @deprecated 3.5
      */
+    #[\Deprecated('use AssetManager::removeAsset() instead', '3.5')]
     public function removeAsset($what, $asset)
     {
         return $this->debug->assetManager->removeAsset($what, $asset);

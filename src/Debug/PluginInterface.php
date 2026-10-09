@@ -17,6 +17,7 @@ use bdk\Debug;
  *
  * @deprecated 3.5 use \bdk\PubSub\SubscriberInterface with EVENT_PLUGIN_INIT or EVENT_BOOTSTRAP instead
  */
+#[\Deprecated('use \bdk\PubSub\SubscriberInterface with EVENT_PLUGIN_INIT or EVENT_BOOTSTRAP instead', '3.5')]
 interface PluginInterface
 {
     /**

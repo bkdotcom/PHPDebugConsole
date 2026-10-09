@@ -58,7 +58,8 @@ class PropertiesPhpDoc
     {
         $declaredLast = $abs['className'];
         $phpDoc = $this->phpDoc->getPhpDoc($abs['reflector'], $abs['fullyQualifyPhpDocType']);
-        $haveMagic = !empty(\array_intersect_key($phpDoc, $this->magicPhpDocTags));
+        $magicTags = \array_intersect_key($phpDoc, $this->magicPhpDocTags);
+        $haveMagic = !empty($magicTags);
         if (!$haveMagic && $abs['reflector']->hasMethod('__get')) {
             // phpDoc doesn't contain any @property tags
             // we've got __get method:  check if parent classes have @property tags

@@ -210,15 +210,10 @@ class SoapClientTest extends DebugTestFramework
                 'args' => array(
                     'response headers',
                     \implode("%A\n", array(
+                        // response headers vary by PHP version.. just check for the ones we know will be there
                         'HTTP/1.1 200 OK',
-                        // . 'Content-Length: %d' . "\r\n"
-                        'Host: 127.0.0.1:8080',
-                        // 'Date: %s',
-                        'Connection: close',
                         'Content-Type: text/xml; charset="utf-8"',
                         '',
-                        // . 'Set-Cookie: SessionId=%s;path=/;expires=%s GMT;Version=1; secure; HttpOnly' . "\r\n"
-                        // . 'Server: SQLData-Server/%s Microsoft-HTTPAPI/2.0' . "\r\n"
                     )),
                 ),
                 'meta' => array(
@@ -437,13 +432,8 @@ class SoapClientTest extends DebugTestFramework
                 'args' => array(
                     'response headers',
                     \implode("%A\n", array(
+                        // response headers vary by PHP version.. just check for the ones we know will be there
                         'HTTP/1.1 200 OK',
-                        'Host: 127.0.0.1:8080',
-                        // . 'Content-Length: 664' . "\r\n"
-                        // . 'Set-Cookie: SessionId=%s;path=/;expires=%s GMT;Version=1; secure; HttpOnly' . "\r\n"
-                        // . 'Server: SQLData-Server/%s Microsoft-HTTPAPI/2.0' . "\r\n"
-                        // 'Date: %s',
-                        'Connection: close',
                         'Content-Type: text/xml; charset="utf-8"',
                         '',
                     )),

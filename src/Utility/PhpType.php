@@ -10,7 +10,6 @@
 
 namespace bdk\Utility;
 
-use bdk\Utility\Php;
 use Closure;
 use Exception;
 use InvalidArgumentException;
@@ -70,7 +69,7 @@ class PhpType
      *
      * like php's `get_debug_type`, but will return
      *  - 'callable' for callable array
-     *  - enumClass::name for enums (unless Php::ENUM_AS_OBJECT opt/flag passed)
+     *  - enumClass::name for enums (unless PhpType::ENUM_AS_OBJECT opt/flag passed)
      *
      * @param mixed $val      The value being type checked
      * @param int   $opts     Bitmask of ENUM_AS_OBJECT flag
@@ -123,7 +122,7 @@ class PhpType
     public static function getDebugTypeObject($obj, $opts = 0, &$isObject = false)
     {
         $isObject = false;
-        $enumAsObject = ($opts & Php::ENUM_AS_OBJECT) === Php::ENUM_AS_OBJECT;
+        $enumAsObject = ($opts & self::ENUM_AS_OBJECT) === self::ENUM_AS_OBJECT;
         if ($obj instanceof UnitEnum && !$enumAsObject) {
             return \get_class($obj) . '::' . $obj->name;
         }

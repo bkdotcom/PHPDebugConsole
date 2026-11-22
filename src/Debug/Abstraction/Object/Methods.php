@@ -86,7 +86,7 @@ class Methods extends AbstractInheritable
         $abs['cfgFlags'] & AbstractObject::METHOD_COLLECT
             ? $this->addFull($abs)
             : $this->addMin($abs);
-        $this->helper->clearPhpDoc($abs);
+        $this->phpDoc->clearPhpDoc($abs);
         \ksort($abs['methods']);
         if (isset($abs['methods']['__toString'])) {
             $info = $abs['methods']['__toString'];
@@ -157,7 +157,7 @@ class Methods extends AbstractInheritable
     private function addFull(Abstraction $abs)
     {
         $this->addViaRef($abs);
-        $this->addViaPhpDoc($abs);
+        $this->phpDoc->addMethods($abs);
         $this->addImplements($abs);
     }
 
@@ -199,89 +199,6 @@ class Methods extends AbstractInheritable
                 $abs['methods'][$methodName]['implements'] = $classname;
             }
         }
-    }
-
-    /**
-     * "Magic" methods may be defined in a class' doc-block
-     * If so... move this information to method info
-     *
-     * @param Abstraction $abs Object Abstraction instance
-     *
-     * @return void
-     *
-     * @see http://docs.phpdoc.org/references/phpdoc/tags/method.html
-     */
-    private function addViaPhpDoc(Abstraction $abs)
-    {
-        $declaredLast = $abs['className'];
-        $phpDoc = $this->phpDoc->getPhpDoc($abs['reflector'], $abs['fullyQualifyPhpDocType']);
-        if (
-            empty($phpDoc['method'])
-            && \array_intersect_key($abs['methods'], \array_flip(['__call', '__callStatic']))
-        ) {
-            // phpDoc doesn't contain any @method tags,
-            // we've got __call and/or __callStatic method:  check if parent classes have @method tags
-            $phpDoc = $this->addViaPhpDocInherit($abs, $declaredLast);
-        }
-        if (empty($phpDoc['method'])) {
-            // still undefined or empty
-            return;
-        }
-        foreach ($phpDoc['method'] as $phpDocMethod) {
-            $abs['methods'][$phpDocMethod['name']] = $this->addViaPhpDocBuild($abs, $phpDocMethod, $declaredLast);
-        }
-    }
-
-    /**
-     * Build magic method info
-     *
-     * @param Abstraction $abs          Object Abstraction instance
-     * @param array       $phpDoc       Parsed phpdoc method info
-     * @param string      $declaredLast class-name or null
-     *
-     * @return array
-     */
-    private function addViaPhpDocBuild(Abstraction $abs, array $phpDoc, $declaredLast)
-    {
-        $className = $declaredLast
-            ? $declaredLast
-            : $abs['className'];
-        return static::buildValues(array(
-            'declaredLast' => $declaredLast,
-            'isStatic' => $phpDoc['static'],
-            'params' => $this->params->getParamsPhpDoc($abs, $phpDoc, $className),
-            'phpDoc' => array(
-                'desc' => '',
-                'summary' => $phpDoc['desc'],
-            ),
-            'return' => array(
-                'desc' => '',
-                'type' => $this->helper->getType(null, $phpDoc['type']),
-            ),
-            'visibility' => 'magic',
-        ));
-    }
-
-    /**
-     * Inspect inherited classes until we find methods defined in PhpDoc
-     *
-     * @param Abstraction $abs          Object Abstraction instance
-     * @param string      $declaredLast Populated with class-name where phpdoc containing @method found
-     *
-     * @return string|null class where found
-     */
-    private function addViaPhpDocInherit(Abstraction $abs, &$declaredLast = null)
-    {
-        $phpDoc = array();
-        $reflector = $abs['reflector'];
-        while ($reflector = $reflector->getParentClass()) {
-            $phpDoc = $this->phpDoc->getPhpDoc($reflector, $abs['fullyQualifyPhpDocType']);
-            if (isset($phpDoc['method'])) {
-                $declaredLast = $reflector->getName();
-                break;
-            }
-        }
-        return $phpDoc;
     }
 
     /**

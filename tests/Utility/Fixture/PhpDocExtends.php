@@ -1,8 +1,8 @@
 <?php
 
-namespace bdk\Test\Debug\Fixture\Utility;
+namespace bdk\Test\Utility\Fixture;
 
-use bdk\Test\Debug\Fixture\Utility\PhpDocImplements;
+use bdk\Test\Utility\Fixture\PhpDocImplements;
 
 /**
  * {@inheritDoc}

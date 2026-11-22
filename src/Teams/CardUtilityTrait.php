@@ -131,7 +131,7 @@ trait CardUtilityTrait
                 return $val === null;
             },
             static function ($val) use ($instanceOf) {
-                return \is_a($val, $instanceOf);
+                return \is_object($val) && \is_a($val, $instanceOf);
             },
             static function ($val) {
                 self::assertEnumValue($val, 'FALLBACK_', 'width');

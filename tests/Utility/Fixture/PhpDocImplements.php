@@ -1,6 +1,6 @@
 <?php
 
-namespace bdk\Test\Debug\Fixture\Utility;
+namespace bdk\Test\Utility\Fixture;
 
 use bdk\Test\Debug\Fixture\SomeInterface;
 

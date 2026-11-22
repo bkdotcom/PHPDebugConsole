@@ -15,11 +15,13 @@ use InvalidArgumentException;
 use OutOfBoundsException;
 use ReflectionClass;
 use ReflectionClassConstant;
+use ReflectionConstant;
 use ReflectionEnum;
 use ReflectionEnumBackedCase;
 use ReflectionEnumUnitCase;
 use ReflectionException;
 use ReflectionFunction;
+use ReflectionGenerator;
 use ReflectionMethod;
 use ReflectionObject;
 use ReflectionProperty;
@@ -31,9 +33,6 @@ use UnitEnum;
  */
 class Reflection
 {
-    /** @var array<string,array> */
-    protected static $methodDefaultArgs = array();
-
     /** @var non-empty-string */
     private static $regex = '/^(?:
             (?:
@@ -41,7 +40,7 @@ class Reflection
                 (?:::(?:
                     (?P<constant>\w+)|       # constant
                     (?:\$(?P<property>\w+))| # property
-                    (?:(?P<method>\w+)\(\))| # method
+                    (?:(?P<method>\w+)\(\))| # method (note we need the parens)
                 ))?
             )|(?:
                 (?P<function>[\w\\\]*\w+)\(\)
@@ -49,7 +48,7 @@ class Reflection
         )$/x';
 
     /**
-     * Get the reflectee's classname
+     * Get the classname
      *
      * @param Reflector $reflector Reflector instance
      *
@@ -62,62 +61,93 @@ class Reflection
      */
     public static function classname(Reflector $reflector)
     {
-        if ($reflector instanceof ReflectionFunction) {
-            return null;
+        if ($reflector instanceof ReflectionClass) {
+            return $reflector->getName();
         }
-        return \method_exists($reflector, 'getDeclaringClass')
-            ? $reflector->getDeclaringClass()->getName()
-            : $reflector->getName();
+        if (\method_exists($reflector, 'getDeclaringClass')) {
+            return $reflector->getDeclaringClass()->getName();
+        }
+        return null;
+    }
+
+    /**
+     * Get the fully qualified name
+     *
+     * @param Reflector $reflector Reflector instance
+     *
+     * @return string
+     */
+    public static function getFullyQualifiedName(Reflector $reflector)
+    {
+        $name = $reflector->getName();
+        switch (static::getReflectorType($reflector)) {
+            case 'class':
+            case 'constant':
+                return $name;
+            case 'classConstant':
+                return $reflector->getDeclaringClass()->getName() . '::' . $name;
+            case 'method':
+                return $reflector->getDeclaringClass()->getName() . '::' . $name . '()';
+            case 'property':
+                return $reflector->getDeclaringClass()->getName() . '::$' . $name;
+            case 'function':
+                return $name . '()'; // name includes namespace;
+        }
+        return '';
     }
 
     /**
      * Get Method's default argument list
      *
-     * @param string $method Method identifier
+     * @param string|ReflectionMethod $method Method identifier
      *
      * @return array
      */
     public static function getMethodDefaultArgs($method)
     {
-        if (isset(self::$methodDefaultArgs[$method])) {
-            return self::$methodDefaultArgs[$method];
+        if (\is_string($method) && \substr($method, -2) !== '()') {
+            // disambiguation with constant of same name
+            $method .= '()';
         }
-        $regex = '/^(?P<class>[\w\\\]+)::(?P<method>\w+)(?:\(\))?$/';
-        \preg_match($regex, $method, $matches);
-        $refMethod = new ReflectionMethod($matches['class'], $matches['method']);
-        $params = $refMethod->getParameters();
+        /** @var ReflectionMethod $refMethod */
+        $refMethod = self::getReflector($method);
         $defaultArgs = array();
-        foreach ($params as $refParameter) {
+        foreach ($refMethod->getParameters() as $refParameter) {
             $name = $refParameter->getName();
             $defaultArgs[$name] = $refParameter->isOptional()
                 ? $refParameter->getDefaultValue()
                 : null;
         }
         unset($defaultArgs['args']);
-        self::$methodDefaultArgs[$method] = $defaultArgs;
         return $defaultArgs;
     }
 
     /**
-     * Find "parent" reflector
+     * Get the "type" of reflector
      *
-     * @param Reflector $reflector Reflector interface
+     * shortcut for testing instanceof
      *
-     * @return Reflector|false
+     * @param Reflector|ReflectionGenerator $reflector Reflector to identify
+     *
+     * @return string|null class, method, property, classConstant, constant, function, generator
      */
-    public static function getParentReflector(Reflector $reflector)
+    public static function getReflectorType($reflector)
     {
-        if ($reflector instanceof ReflectionMethod) {
-            return self::getParentReflectorMpc($reflector, 'method');
+        switch (true) {
+            case $reflector instanceof ReflectionClass:
+                // includes ReflectionEnum & ReflectionObject
+                return 'class';
+            case $reflector instanceof ReflectionClassConstant:  // php 7.1
+                // includes ReflectionEnumUnitCase & ReflectionEnumBackedCase
+                return 'classConstant';
+            case $reflector instanceof ReflectionMethod:
+            case $reflector instanceof ReflectionProperty:
+            case $reflector instanceof ReflectionConstant:
+            case $reflector instanceof ReflectionFunction:
+            case $reflector instanceof ReflectionGenerator:
+                return \lcfirst(\str_replace('Reflection', '', \get_class($reflector)));
         }
-        if ($reflector instanceof ReflectionProperty) {
-            return self::getParentReflectorMpc($reflector, 'property');
-        }
-        if ($reflector instanceof ReflectionClassConstant) {
-            return self::getParentReflectorMpc($reflector, 'constant');
-        }
-        // ReflectionClass  (incl ReflectionObject & ReflectionEnum)
-        return self::getParentReflectorC($reflector);
+        return null;
     }
 
     /**
@@ -159,35 +189,26 @@ class Reflection
     /**
      * Hash reflector name
      *
-     * @param Reflector $reflector Reflector instance
+     * @param Reflector|string|object $reflector Reflector instance or thing to be reflected
      *
      * @return string
+     *
+     * @deprecated 3.6
      */
-    public static function hash(Reflector $reflector)
+    #[\Deprecated('No replacement', '3.6')]
+    public static function hash($reflector)
     {
-        $str = '';
-        $name = $reflector->getName();
-        if ($reflector instanceof ReflectionClass) {
-            // and ReflectionEnum
-            $str = $name;
-        } elseif ($reflector instanceof ReflectionClassConstant) {
-            // and ReflectionEnumUnitCase / ReflectionEnumBackedCase
-            $str = $reflector->getDeclaringClass()->getName() . '::' . $name;
-        } elseif ($reflector instanceof ReflectionMethod) {
-            $str = $reflector->getDeclaringClass()->getName() . '::' . $name .= '()';
-        } elseif ($reflector instanceof ReflectionProperty) {
-            $str = $reflector->getDeclaringClass()->getName() . '::$' . $name;
-        } elseif ($reflector instanceof ReflectionFunction) {
-            $str = $name .= '()';
+        if (!($reflector instanceof Reflector)) {
+            $reflector = self::getReflector($reflector);
         }
-        return \md5($str);
+        return \md5(static::getFullyQualifiedName($reflector));
     }
 
     /**
      * Get inaccessible property value via reflection
      *
-     * @param object|classname $obj  object instance
-     * @param string           $prop property name
+     * @param object|class-string $obj  Object instance or classname
+     * @param string              $prop Property name
      *
      * @return mixed
      *
@@ -212,9 +233,9 @@ class Reflection
     /**
      * Set inaccessible property value via reflection
      *
-     * @param object|classname $obj  object or classname
-     * @param string           $prop property name
-     * @param mixed            $val  new value
+     * @param object|class-string $obj  object or classname
+     * @param string              $prop property name
+     * @param mixed               $val  new value
      *
      * @return mixed
      *
@@ -237,8 +258,8 @@ class Reflection
     /**
      * Get ReflectionProperty
      *
-     * @param object|classname $obj  object or classname
-     * @param string           $prop property name
+     * @param object|class-string $obj  object or classname
+     * @param string              $prop property name
      *
      * @return ReflectionProperty
      * @throws OutOfBoundsException
@@ -269,59 +290,6 @@ class Reflection
     }
 
     /**
-     * Find parent class reflector or first interface
-     *
-     * @param ReflectionClass $reflector ReflectionClass instance
-     *
-     * @return ReflectionClass|false
-     */
-    private static function getParentReflectorC(ReflectionClass $reflector)
-    {
-        $parentReflector = $reflector->getParentClass();
-        if ($parentReflector) {
-            return $parentReflector;
-        }
-        $interfaces = $reflector->getInterfaceNames();
-        foreach ($interfaces as $className) {
-            return new ReflectionClass($className);
-        }
-        return false;
-    }
-
-    /**
-     * Find method/property/constant phpDoc in parent classes / interfaces
-     *
-     * @param Reflector $reflector Reflector interface
-     * @param string    $what      'method' or 'property', or 'constant'
-     *
-     * @return Reflector|false
-     */
-    private static function getParentReflectorMpc(Reflector $reflector, $what)
-    {
-        $hasWhat = 'has' . \ucfirst($what);
-        $getWhat = $what === 'constant'
-            ? 'getReflectionConstant'  // php 7.1
-            : 'get' . \ucfirst($what);
-        $name = $reflector->getName();
-        $declaringClassRef = $reflector->getDeclaringClass();
-
-        $parentClass = $declaringClassRef->getParentClass();
-        if ($parentClass && $parentClass->{$hasWhat}($name)) {
-            return $parentClass->{$getWhat}($name);
-        }
-
-        $interfaces = $declaringClassRef->getInterfaceNames();
-        foreach ($interfaces as $className) {
-            $reflectionInterface = new ReflectionClass($className);
-            if ($reflectionInterface->{$hasWhat}($name)) {
-                return $reflectionInterface->{$getWhat}($name);
-            }
-        }
-
-        return false;
-    }
-
-    /**
      * String to Reflector
      *
      * Accepts:
@@ -343,12 +311,6 @@ class Reflection
         $matches = \array_merge($defaults, $matches);
         // Handle enum specially due to additional checks
         try {
-            if ($matches['class'] && PHP_VERSION_ID >= 80100 && \enum_exists($matches['class'])) {
-                return self::getReflectorFromStringEnum($matches);
-            }
-            if ($matches['constant'] && PHP_VERSION_ID >= 70100) {
-                return new ReflectionClassConstant($matches['class'], $matches['constant']);
-            }
             return self::getReflectorFromMatches($matches);
         } catch (ReflectionException $e) {
             // do nothing
@@ -365,17 +327,24 @@ class Reflection
      */
     private static function getReflectorFromMatches(array $matches)
     {
-        if ($matches['method']) {
-            return new ReflectionMethod($matches['class'], $matches['method']);
+        if ($matches['class'] && PHP_VERSION_ID >= 80100 && \enum_exists($matches['class'])) {
+            return self::getReflectorFromMatchesEnum($matches);
         }
-        if ($matches['property']) {
-            return new ReflectionProperty($matches['class'], $matches['property']);
+        if ($matches['constant'] && PHP_VERSION_ID >= 70100) {
+            $reflectionClass = new ReflectionClass($matches['class']);
+            return $reflectionClass->hasConstant($matches['constant'])
+                ? $reflectionClass->getReflectionConstant($matches['constant'])
+                : $reflectionClass->getMethod($matches['constant']);
         }
-        if ($matches['class']) {
-            return new ReflectionClass($matches['class']);
-        }
-        if ($matches['function']) {
-            return new ReflectionFunction($matches['function']);
+        switch (true) {
+            case $matches['method']:
+                return new ReflectionMethod($matches['class'], $matches['method']);
+            case $matches['property']:
+                return new ReflectionProperty($matches['class'], $matches['property']);
+            case $matches['class']:
+                return new ReflectionClass($matches['class']);
+            case $matches['function']:
+                return new ReflectionFunction($matches['function']);
         }
         return false;
     }
@@ -387,7 +356,7 @@ class Reflection
      *
      * @return Reflector ReflectionEnum | ReflectionEnumUnitCase | ReflectionEnumBackedCase | ReflectionClassConstant
      */
-    private static function getReflectorFromStringEnum(array $matches)
+    private static function getReflectorFromMatchesEnum(array $matches)
     {
         $refEnum = new ReflectionEnum($matches['class']);
         if (empty($matches['constant'])) {

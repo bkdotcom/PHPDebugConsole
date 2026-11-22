@@ -3,7 +3,7 @@
 namespace bdk\Test\Promise;
 
 use bdk\Promise;
-use bdk\Promise\Is;
+use bdk\Promise\TestIs;
 use bdk\Promise\Each;
 use bdk\Promise\FulfilledPromise;
 use bdk\Promise\RejectedPromise;
@@ -33,7 +33,7 @@ class EachTest extends TestCase
         $aggregate = Each::ofLimitAll($p, 2);
 
         Promise::queue()->run();
-        $this->assertTrue(Is::rejected($aggregate));
+        $this->assertTrue(TestIs::rejected($aggregate));
 
         $result = Promise::inspect($aggregate);
 

@@ -136,6 +136,7 @@ class ComposerScripts
             ? \exec($composer . ' require twig/twig ~3.1 --dev --no-scripts')
             : \exec($composer . ' require twig/twig ~1.42 --dev --no-scripts');
         if (\version_compare(self::$phpVersion, '7.0.0', '>=')) {
+            \exec($composer . ' require psr/http-client --dev --no-scripts');
             \exec($composer . ' require psr/http-server-middleware --dev --no-scripts');
             \exec($composer . ' require mindplay/middleman --dev --no-scripts --with-all-dependencies');
         }

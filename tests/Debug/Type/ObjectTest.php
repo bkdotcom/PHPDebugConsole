@@ -747,7 +747,7 @@ EOD;
             'phpDocExtends' => array(
                 'log',
                 array(
-                    new \bdk\Test\Debug\Fixture\Utility\PhpDocExtends(),
+                    new \bdk\Test\Utility\Fixture\PhpDocExtends(),
                 ),
                 array(
                     'entry' => static function (LogEntry $logEntry) {
@@ -755,7 +755,7 @@ EOD;
                         self::assertSame(array(
                             'attributes' => array(),
                             'declaredLast' => PHP_VERSION_ID >= 70100
-                                ? 'bdk\Test\Debug\Fixture\Utility\PhpDocExtends'
+                                ? 'bdk\Test\Utility\Fixture\PhpDocExtends'
                                 : null,
                             'declaredOrig' => 'bdk\Test\Debug\Fixture\SomeInterface',
                             'declaredPrev' => PHP_VERSION_ID >= 70100
@@ -784,20 +784,21 @@ EOD;
                                 ? '<dd class="constant public" data-declared-prev="bdk\Test\Debug\Fixture\SomeInterface"><span class="t_modifier_public">public</span> <span class="no-quotes t_identifier t_string" title="Interface summary">SOME_CONSTANT</span> <span class="t_operator">=</span> <span class="t_string">never change</span></dd>'
                                 : '<dd class="constant public"><span class="t_modifier_public">public</span> <span class="no-quotes t_identifier t_string">SOME_CONSTANT</span> <span class="t_operator">=</span> <span class="t_string">never change</span></dd>'
                             ) . "\n"
-                            // . '<dd class="heading">Inherited from <span class="classname"><span class="namespace">bdk\Test\Debug\Fixture\Utility\</span>PhpDocImplements</span></dd>' . "\n"
+                            // . '<dd class="heading">Inherited from <span class="classname"><span class="namespace">bdk\Test\Utility\Fixture\</span>PhpDocImplements</span></dd>' . "\n"
                             . '<dt class="properties">properties</dt>' . "\n"
-                            . '<dd class="property public" data-declared-prev="bdk\Test\Debug\Fixture\Utility\PhpDocImplements"><span class="t_modifier_public">public</span> <span class="t_type">string</span> <span class="no-quotes t_identifier t_string" title="$someProperty summary' . "\n"
+                            . '<dd class="property public" data-declared-prev="bdk\Test\Utility\Fixture\PhpDocImplements"><span class="t_modifier_public">public</span> <span class="t_type">string</span> <span class="no-quotes t_identifier t_string" title="$someProperty summary' . "\n"
                                 . "\n"
                                 . 'desc">someProperty</span> <span class="t_operator">=</span> <span class="t_string">St. James Place</span></dd>' . "\n"
-                            . '<dd class="magic property"><span class="t_modifier_magic">magic</span> <span class="t_type">bool</span> <span class="no-quotes t_identifier t_string" title="I\'m avail via __get()">magicProp</span></dd>' . "\n"
-                            . '<dd class="magic-read property"><span class="t_modifier_magic-read">magic-read</span> <span class="t_type">bool</span> <span class="no-quotes t_identifier t_string" title="Read Only!">magicReadProp</span></dd>' . "\n"
-                            // . '<dd class="heading">Inherited from <span class="classname"><span class="namespace">bdk\Test\Debug\Fixture\Utility\</span>PhpDocImplements</span></dd>' . "\n"
+                            . '<dd class="heading">Defined in <span class="classname"><span class="namespace">bdk\Test\Debug\Fixture\</span>SomeInterface</span></dd>' . "\n"
+                            . '<dd class="magic property" data-inherited-from="bdk\Test\Debug\Fixture\SomeInterface"><span class="t_modifier_magic">magic</span> <span class="t_type">bool</span> <span class="no-quotes t_identifier t_string" title="I\'m avail via __get()">magicProp</span></dd>' . "\n"
+                            . '<dd class="magic-read property" data-inherited-from="bdk\Test\Debug\Fixture\SomeInterface"><span class="t_modifier_magic-read">magic-read</span> <span class="t_type">bool</span> <span class="no-quotes t_identifier t_string" title="Read Only!">magicReadProp</span></dd>' . "\n"
+                            // . '<dd class="heading">Inherited from <span class="classname"><span class="namespace">bdk\Test\Utility\Fixture\</span>PhpDocImplements</span></dd>' . "\n"
                             . '<dt class="methods">methods</dt>' . "\n"
-                            . '<dd class="method public" data-declared-prev="bdk\Test\Debug\Fixture\Utility\PhpDocImplements" data-implements="bdk\Test\Debug\Fixture\SomeInterface"><span class="t_modifier_public">public</span> <span class="t_identifier" title="SomeInterface summary' . "\n"
+                            . '<dd class="method public" data-declared-prev="bdk\Test\Utility\Fixture\PhpDocImplements" data-implements="bdk\Test\Debug\Fixture\SomeInterface"><span class="t_modifier_public">public</span> <span class="t_identifier" title="SomeInterface summary' . "\n"
                             . '' . "\n"
                             . 'Tests that self resolves to fully qualified SomeInterface">someMethod</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type"><span class="classname"><span class="namespace">bdk\Test\Debug\Fixture\</span>SomeInterface</span></span></dd>' . "\n"
-                            . '<dd class="method public" data-declared-prev="bdk\Test\Debug\Fixture\Utility\PhpDocImplements" data-implements="bdk\Test\Debug\Fixture\SomeInterface"><span class="t_modifier_public">public</span> <span class="t_identifier" title="SomeInterface summary">someMethod2</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">void</span></dd>' . "\n"
-                            . '<dd class="method public" data-declared-prev="bdk\Test\Debug\Fixture\Utility\PhpDocImplements"><span class="t_modifier_public">public</span> <span class="t_identifier" title="PhpDocExtends summary' . "\n"
+                            . '<dd class="method public" data-declared-prev="bdk\Test\Utility\Fixture\PhpDocImplements" data-implements="bdk\Test\Debug\Fixture\SomeInterface"><span class="t_modifier_public">public</span> <span class="t_identifier" title="SomeInterface summary">someMethod2</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">void</span></dd>' . "\n"
+                            . '<dd class="method public" data-declared-prev="bdk\Test\Utility\Fixture\PhpDocImplements"><span class="t_modifier_public">public</span> <span class="t_identifier" title="PhpDocExtends summary' . "\n"
                             . '' . "\n"
                             . 'PhpDocExtends desc / PhpDocImplements desc">someMethod3</span><span class="t_punct">(</span><span class="t_punct">)</span></dd>';
                         if (PHP_VERSION_ID >= 80100) {
@@ -813,7 +814,7 @@ EOD;
             'phpDocMixin' => array(
                 'log',
                 array(
-                    new \bdk\Test\Debug\Fixture\Utility\PhpDocMixinTag(),
+                    new \bdk\Test\Utility\Fixture\PhpDocMixinTag(),
                 ),
                 array(
                     'entry' => static function (LogEntry $logEntry) {
@@ -825,7 +826,7 @@ EOD;
                                 'desc' => '',
                                 'mixin' => [
                                     array(
-                                        'class' => '\\bdk\\Test\\Debug\\Fixture\\Utility\\Mixin',
+                                        'class' => '\\bdk\\Test\\Utility\\Fixture\\Mixin',
                                         'desc' => '',
                                     ),
                                 ],
@@ -833,7 +834,7 @@ EOD;
                             ),
                             $objAbs['phpDoc']
                         );
-                        self::assertSame(['eat','live','perish','repeat'], \array_keys($objAbs['methods']));
+                        self::assertSame(['eat','live','magicMethod','perish','repeat'], \array_keys($objAbs['methods']));
                         self::assertSame('magic', $objAbs['methods']['eat']['visibility']);
                         self::assertSame('I\'m a public method', $objAbs['methods']['eat']['phpDoc']['summary']);
                         self::assertSame('Defined in Mixin', $objAbs['methods']['eat']['phpDoc']['desc']);
@@ -845,7 +846,7 @@ EOD;
                         self::assertSame('Defined in PhpDocMixinTag', $objAbs['properties']['bibbidi']['phpDoc']['summary']);
                     },
                     'html' => static function ($html) {
-                        $expect = '<li class="m_log"><div class="groupByInheritance t_object" data-accessible="public"><span class="t_identifier" data-type-more="className" title="I&#039;m a class comment with the mixin tag"><span class="classname"><span class="namespace">bdk\Test\Debug\Fixture\Utility\</span>PhpDocMixinTag</span></span>
+                        $expect = '<li class="m_log"><div class="groupByInheritance t_object" data-accessible="public"><span class="t_identifier" data-type-more="className" title="I&#039;m a class comment with the mixin tag"><span class="classname"><span class="namespace">bdk\Test\Utility\Fixture\</span>PhpDocMixinTag</span></span>
                             <dl class="object-inner">
                             <dt class="properties">properties</dt>
                             <dd class="property public"><span class="t_modifier_public">public</span> <span class="t_type">string</span> <span class="no-quotes t_identifier t_string" title="Defined in PhpDocMixinTag">bibbidi</span> <span class="t_operator">=</span> <span class="t_string">foo</span></dd>
@@ -858,10 +859,12 @@ EOD;
                             <dd class="magic method"><span class="t_modifier_magic">magic</span> <span class="t_identifier" title="I&#039;m a public method
 
                             Defined in Mixin">eat</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
+                            <dd class="magic method"><span class="t_modifier_magic">magic</span> <span class="t_identifier" title="I&#039;m a magic method">magicMethod</span><span class="t_punct">(</span><span class="parameter"><span class="t_type">string</span> <span class="t_parameter-name">$foo</span></span><span class="t_punct">,</span>
+                                <span class="parameter"><span class="t_type">int</span> <span class="t_parameter-name">$bar</span></span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
                             <dd class="method protected"><span class="t_modifier_protected">protected</span> <span class="t_identifier" title="I&#039;m a public method">perish</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
                             <dd class="method private"><span class="t_modifier_private">private</span> <span class="t_identifier" title="I&#039;m a private method">repeat</span><span class="t_punct">(</span><span class="t_punct">)</span><span class="t_punct t_colon">:</span> <span class="t_type">bool</span></dd>
                             <dt>phpDoc</dt>
-                            <dd class="phpdoc phpdoc-mixin"><span class="phpdoc-tag">mixin</span><span class="t_operator">:</span> \bdk\Test\Debug\Fixture\Utility\Mixin</dd>
+                            <dd class="phpdoc phpdoc-mixin"><span class="phpdoc-tag">mixin</span><span class="t_operator">:</span> \bdk\Test\Utility\Fixture\Mixin</dd>
                             </dl>
                             </div></li>';
                         // echo 'expect = ' . $expect . "\n\n";

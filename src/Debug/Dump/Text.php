@@ -170,7 +170,7 @@ class Text extends Base
         } elseif (\count($args) === 2) {
             $glueDefault = $this->cfg['glue']['equal'];
         }
-        $glue = $metaGlue ?: $glueDefault;
+        $glue = \is_string($metaGlue) ? $metaGlue : $glueDefault;
         return [$glue, $glueAfterFirst];
     }
 

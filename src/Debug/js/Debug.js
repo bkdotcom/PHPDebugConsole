@@ -2599,9 +2599,9 @@ var phpDebugConsole = (function (exports, $) {
     }
     if ($tabPane.text().trim().length === 0) {
       $tab.hide();
-    } else if ($tabPane.find('.m_error').length) {
+    } else if ($tabPane.find('.m_error, .alert-error').length) {
       $tab.addClass('has-error');
-    } else if ($tabPane.find('.m_warn').length) {
+    } else if ($tabPane.find('.m_warn, .alert-warn').length) {
       $tab.addClass('has-warn');
     } else if ($tabPane.find('.m_assert').length) {
       $tab.addClass('has-assert');

@@ -160,7 +160,7 @@ class Definition
 
         if ($abs['isAnonymous'] === false) {
             $abs['caching'] = true; // affects Abstraction's __serialize behavior (__serialize removes this value)
-            $this->debug->cache->set($cacheKey, $abs);
+            $this->debug->getCache('objectAbstractions')->set($cacheKey, $abs);
         }
         return $abs;
     }
@@ -283,15 +283,7 @@ class Definition
      */
     protected function addPhpDoc(ValueStore $abs)
     {
-        $fullyQualifyType = $abs['fullyQualifyPhpDocType'];
-        $reflector = $abs['reflector'];
-        do {
-            $phpDoc = $this->phpDoc->getPhpDoc($reflector, $fullyQualifyType);
-            $reflector = $reflector->getParentClass();
-        } while ($reflector && $phpDoc === array('desc' => '', 'summary' => ''));
-        unset($phpDoc['method']);
-        // magic properties removed via HelperPhpDoc::addViaPhpDocIter
-        $abs['phpDoc'] = $phpDoc;
+        $abs['phpDoc'] = $this->phpDoc->getPhpDoc($abs['reflector'], $abs['fullyQualifyPhpDocType']);
     }
 
     /**
@@ -332,7 +324,7 @@ class Definition
      */
     protected function getAbstractionFromCache($cacheKey)
     {
-        $valueStore = $this->debug->cache->get($cacheKey);
+        $valueStore = $this->debug->getCache('objectAbstractions')->get($cacheKey);
         if (!$valueStore) {
             return null;
         }

@@ -58,7 +58,6 @@ class ServiceProvider implements ServiceProviderInterface
         */
         $container['services'] = \array_merge($this->utilities, [
             'backtrace',
-            'cache',
             'configNormalizer',
             'data',
             'errorHandler',
@@ -94,14 +93,6 @@ class ServiceProvider implements ServiceProviderInterface
                 'bdk\\Proxy',
             ]);
             return $backtrace;
-        };
-        $container['cache'] = static function (Container $container) {
-            $cacheDir = $container['debug']->getCfg('cacheDir', Debug::CONFIG_DEBUG);
-            $fileSystemCache = new \bdk\Cache\FileSystem($cacheDir);
-            // convert to PSR-16 via proxy
-            $proxyManager = new \bdk\Proxy\Manager();
-            return $proxyManager->buildFromClassName('Psr\SimpleCache\CacheInterface')
-                ->setSubject($fileSystemCache);
         };
         $container['config'] = static function (Container $container) {
             return new \bdk\Debug\Config($container['debug'], $container['debug']->configNormalizer);
@@ -156,10 +147,10 @@ class ServiceProvider implements ServiceProviderInterface
             return new \bdk\Debug\Plugin\Manager();
         };
         $container['proxyManager'] = static function (Container $container) {
-            $debug = $container['debug'];
+            $debug = $container['debug']->rootInstance;
             // treat the proxy classes as "internal"
             $debug->addPlugin(new \bdk\Debug\Plugin\ProxyHooks($debug));
-            $cache = $container['cache'];
+            $cache = $debug->getCache('proxyManager');
             return new \bdk\Proxy\Manager($cache);
         };
     }

@@ -327,6 +327,8 @@ class ConfigTest extends DebugTestFramework
             'files' => true,
             'gitInfo' => false,
             'phpInfo' => false,
+            'phpVersion' => false,
+            'phpVersionCheck' => false,
             'serverVals' => false,
             'session' => false,
         ), $this->debug->getCfg('logEnvInfo'));

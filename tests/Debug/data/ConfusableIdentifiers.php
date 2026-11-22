@@ -296,7 +296,7 @@ return array(
         'mаgicMethod' => array(
             'attributes' => array(),
             'declaredLast' => 'bdk\Test\Debug\Fixture\Con𝘧usableIdenti𝘧iers',
-            'declaredOrig' => null,
+            'declaredOrig' => 'bdk\Test\Debug\Fixture\Con𝘧usableIdenti𝘧iers',
             'declaredPrev' => null,
             'implements' => null,
             'isAbstract' => false,

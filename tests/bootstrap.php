@@ -63,6 +63,9 @@ $httpdCfg = array(
     'errorLogPath' => TEST_DIR . '/../tmp/httpd_error_log.txt',
 );
 
+\bdk\Utility\Reflection::propSet('bdk\Utility\PhpVersionCheck', 'urlActive', TEST_DIR . '/Utility/Fixture/phpActive.json');
+\bdk\Utility\Reflection::propSet('bdk\Utility\PhpVersionCheck', 'urlVersion', TEST_DIR . '/Utility/Fixture/phpVersion{version}.json');
+
 /*
     We also initialize via DebugTestFramework::setUp()
     however, testProviders are called before setup (I believe)
@@ -101,7 +104,8 @@ $debug = \bdk\Debug::getInstance(array(
         $debug = $event->getSubject();
         $wamp = $debug->getRoute('wamp');
         $debug->addPlugin($wamp);
-        $debug->cache->clear();
+        $debug->getCache('objectAbstractions')->clear();
+        $debug->getCache('proxyManager')->clear();
     },
     'route' => 'html',
     'serviceProvider' => array(

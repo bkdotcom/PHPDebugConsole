@@ -14,6 +14,7 @@ use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Abstraction\AbstractObject;
 use bdk\Debug\Abstraction\Object\Helper;
+use bdk\Debug\Abstraction\Object\HelperPhpDoc as PhpDoc;
 use bdk\Debug\Abstraction\Type;
 use ReflectionMethod;
 use ReflectionParameter;
@@ -53,6 +54,9 @@ class MethodParams
     /** @var array<string,array> */
     private $phpDocParamsByName = array();
 
+    /** @var PhpDoc */
+    protected $phpDoc;
+
     /**
      * Constructor
      *
@@ -62,6 +66,7 @@ class MethodParams
     {
         $this->abstracter = $abstractObject->abstracter;
         $this->helper = $abstractObject->helper;
+        $this->phpDoc = $abstractObject->phpDoc;
     }
 
     /**
@@ -108,7 +113,7 @@ class MethodParams
         for ($i = \count($params); $i < $phpDocCount; $i++) {
             $phpDocParam = $phpDoc['param'][$i];
             $params[] = $this->buildValues(array(
-                'defaultValue' => $this->phpDocParamValue($phpDocParam, $this->abs['className']),
+                'defaultValue' => $this->phpDoc->paramValue($phpDocParam, $this->abs['className']),
                 'desc' => $phpDocParam['desc'],
                 'isOptional' => true,
                 'isVariadic' => $phpDocParam['isVariadic'],
@@ -118,27 +123,6 @@ class MethodParams
         }
         $this->abs = null;
         return $params;
-    }
-
-    /**
-     * Get parameter details for phpDoc @method param
-     *
-     * @param Abstraction $abs             Object Abstraction instance
-     * @param array       $parsedMethodTag Parsed @method tag
-     * @param string      $className       Classname where @method tag found
-     *
-     * @return array
-     */
-    public function getParamsPhpDoc(Abstraction $abs, $parsedMethodTag, $className)
-    {
-        $this->abs = $abs;
-        return \array_map(function ($phpDocParam) use ($className) {
-            return $this->buildValues(array(
-                'defaultValue' => $this->phpDocParamValue($phpDocParam, $className),
-                'name' => $phpDocParam['name'],
-                'type' => $this->helper->getType(null, $phpDocParam['type']),
-            ));
-        }, $parsedMethodTag['param']);
     }
 
     /**
@@ -239,34 +223,6 @@ class MethodParams
     }
 
     /**
-     * Build default value via PhpDoc
-     *
-     * @param string $defaultValue Default value as specified in PhpDoc
-     * @param string $className    classname where defined
-     * @param array  $matches      regex matches
-     *
-     * @return string|Abstraction
-     */
-    private function phpDocConstant($defaultValue, $className, array $matches)
-    {
-        if ($matches['classname'] === 'self' && \defined($className . '::' . $matches['const'])) {
-            return new Abstraction(Type::TYPE_IDENTIFIER, array(
-                'backedValue' => \constant($className . '::' . $matches['const']),
-                'typeMore' => Type::TYPE_IDENTIFIER_CONST,
-                'value' => $defaultValue, // constant name
-            ));
-        }
-        if (\defined($defaultValue)) {
-            return new Abstraction(Type::TYPE_IDENTIFIER, array(
-                'backedValue' => \constant($defaultValue),
-                'typeMore' => Type::TYPE_IDENTIFIER_CONST,
-                'value' => $defaultValue, // constant name
-            ));
-        }
-        return $defaultValue;
-    }
-
-    /**
      * Get PhpDoc param info
      *
      * @param string $name Param name
@@ -285,43 +241,6 @@ class MethodParams
                 ? $this->phpDocParamsByName[$name]
                 : array()
         );
-    }
-
-    /**
-     * Get defaultValue from phpDoc param
-     *
-     * Converts the defaultValue string to php scalar
-     *
-     * @param array  $param     parsed param from @method tag
-     * @param string $className className where phpDoc was found
-     *
-     * @return mixed
-     */
-    private function phpDocParamValue(array $param, $className = null)
-    {
-        if (\array_key_exists('defaultValue', $param) === false) {
-            return Abstracter::UNDEFINED;
-        }
-        $defaultValue = $param['defaultValue'];
-        if (\in_array($defaultValue, ['true', 'false', 'null'], true)) {
-            return \json_decode($defaultValue);
-        }
-        if (\is_numeric($defaultValue)) {
-            // there are no quotes around value
-            return $defaultValue * 1;
-        }
-        if (\preg_match('/^(array\(\s*\)|\[\s*\])$/i', $defaultValue)) {
-            // empty array...
-            // we're not going to eval non-empty arrays...
-            //    non empty array will appear as a string
-            return array();
-        }
-        $matches = array();
-        if (\preg_match('/^(:?(?P<classname>\S+)::)?(?P<const>[^()\[\]\'"]+)$/i', $defaultValue, $matches)) {
-            // appears to be a constant
-            return $this->phpDocConstant($defaultValue, $className, $matches);
-        }
-        return \trim($defaultValue, '\'"');
     }
 
     /**

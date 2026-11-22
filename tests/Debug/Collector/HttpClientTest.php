@@ -24,9 +24,10 @@ class HttpClientTest extends DebugTestFramework
 
     public function setUp(): void
     {
-        if (\class_exists('Psr\Http\Client\ClientInterface') === false) {
+        if (\interface_exists('Psr\Http\Client\ClientInterface') === false) {
             $this->markTestSkipped('HttpClientInterface not available');
         }
+        parent::setUp();
     }
 
     public function testSendRequest()

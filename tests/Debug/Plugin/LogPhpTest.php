@@ -33,7 +33,7 @@ class LogPhpTest extends DebugTestFramework
             'REQUEST_METHOD' => 'POST',
         ));
         $this->debug->setCfg(array(
-            'logEnvInfo' => true,
+            'logEnvInfo' => ['phpInfo', 'phpVersion', 'serverVals'],
             'serviceProvider' => array(
                 'serverRequest' => new ServerRequest(
                     'POST',

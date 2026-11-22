@@ -678,6 +678,10 @@ EOD;
     {
         self::assertPhpClient();
 
+        if (PHP_VERSION_ID >= 80600) {
+            self::markTestSkipped('stmt_init() is deprecated in PHP 8.6+');
+        }
+
         $stmt = self::$client->stmt_init();
         self::assertInstanceOf('bdk\\Debug\\Collector\\MySqli\\MySqliStmt', $stmt);
     }
@@ -876,7 +880,7 @@ EOD;
             },
             {
                 "method": "log",
-                "args": ["Connection string", "mysql://root:█████████@localhost:3306/test"],
+                "args": ["Connection string", "mysql://root:█████████@%s:3306/test"],
                 "meta": {
                     "channel": "general.mysqli",
                     "redact": true
@@ -948,7 +952,7 @@ EOD;
     protected function assertPhpClient()
     {
         if (PHP_VERSION_ID < 50600) {
-            self::markTestSkipped('Our MysqliStmt implementation requires PHP 5.6');
+            // self::markTestSkipped('Our MysqliStmt implementation requires PHP 5.6');
         }
         if (self::$error === true) {
             self::markTestSkipped('Error initiating client');

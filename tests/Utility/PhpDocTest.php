@@ -24,7 +24,8 @@ class PhpDocTest extends TestCase
 
     public static function setUpBeforeClass(): void
     {
-        \bdk\Utility\Reflection::propSet('bdk\Utility\PhpDoc', 'cache', array());
+        // \bdk\Utility\Reflection::propSet('bdk\Utility\PhpDoc', 'cache', array());
+        parent::setUpBeforeClass();
     }
 
     public function testConstruct()
@@ -38,7 +39,7 @@ class PhpDocTest extends TestCase
 
     public function testGetParsedObject()
     {
-        $obj = new \bdk\Test\Debug\Fixture\Utility\PhpDocImplements();
+        $obj = new \bdk\Test\Utility\Fixture\PhpDocImplements();
         $expectJson = <<<'EOD'
         {
             "author": [
@@ -55,8 +56,11 @@ class PhpDocTest extends TestCase
                     "uri": "https:\/\/github.com\/bkdotcom\/PHPDebugConsole"
                 }
             ],
-            "method": [
-                {
+            "method": {
+                "presto": {
+                    "declaredLast": "bdk\\Test\\Debug\\Fixture\\SomeInterface",
+                    "declaredOrig": "bdk\\Test\\Debug\\Fixture\\SomeInterface",
+                    "declaredPrev": null,
                     "desc": "I'm a magic method",
                     "name": "presto",
                     "param": [
@@ -87,7 +91,10 @@ class PhpDocTest extends TestCase
                     "static": false,
                     "type": "void"
                 },
-                {
+                "prestoStatic": {
+                    "declaredLast": "bdk\\Test\\Debug\\Fixture\\SomeInterface",
+                    "declaredOrig": "bdk\\Test\\Debug\\Fixture\\SomeInterface",
+                    "declaredPrev": null,
                     "desc": "I'm a static magic method",
                     "name": "prestoStatic",
                     "param": [
@@ -112,21 +119,27 @@ class PhpDocTest extends TestCase
                     "static": true,
                     "type": "void"
                 }
-            ],
-            "property": [
-                {
+            },
+            "property": {
+                "magicProp": {
+                    "declaredLast": "bdk\\Test\\Debug\\Fixture\\SomeInterface",
+                    "declaredOrig": "bdk\\Test\\Debug\\Fixture\\SomeInterface",
+                    "declaredPrev": null,
                     "desc": "I'm avail via __get()",
                     "name": "magicProp",
                     "type": "bool"
                 }
-            ],
-            "property-read": [
-                {
+            },
+            "property-read": {
+                "magicReadProp": {
+                    "declaredLast": "bdk\\Test\\Debug\\Fixture\\SomeInterface",
+                    "declaredOrig": "bdk\\Test\\Debug\\Fixture\\SomeInterface",
+                    "declaredPrev": null,
                     "desc": "Read Only!",
                     "name": "magicReadProp",
                     "type": "bool"
                 }
-            ],
+            },
             "see": [
                 {
                     "desc": "",
@@ -144,15 +157,16 @@ class PhpDocTest extends TestCase
 EOD;
 
         $parsed = Debug::getInstance()->phpDoc->getParsed($obj);
-        self::assertSame(\json_decode($expectJson, true), $parsed);
+        $json = \json_decode($expectJson, true);
+        self::assertSame($json, $parsed);
 
-        $parsed = Debug::getInstance()->phpDoc->getParsed('\bdk\Test\Debug\Fixture\Utility\PhpDocImplements');
+        $parsed = Debug::getInstance()->phpDoc->getParsed('\bdk\Test\Utility\Fixture\PhpDocImplements');
         self::assertSame(\json_decode($expectJson, true), $parsed, true);
 
-        $parsed = Debug::getInstance()->phpDoc->getParsed('\bdk\Test\Debug\Fixture\Utility\PhpDocExtends');
+        $parsed = Debug::getInstance()->phpDoc->getParsed('\bdk\Test\Utility\Fixture\PhpDocExtends');
         self::assertSame(\json_decode($expectJson, true), $parsed);
 
-        $parsed = Debug::getInstance()->phpDoc->getParsed('\bdk\Test\Debug\Fixture\Utility\PhpDocNoParent');
+        $parsed = Debug::getInstance()->phpDoc->getParsed('\bdk\Test\Utility\Fixture\PhpDocNoParent');
         self::assertSame(array(
             'desc' => '',
             'summary' => '',
@@ -163,7 +177,7 @@ EOD;
     {
         return array(
             'someMethod' => array(
-                '\bdk\Test\Debug\Fixture\Utility\PhpDocImplements::someMethod()',
+                '\bdk\Test\Utility\Fixture\PhpDocImplements::someMethod()',
                 array(
                     'desc' => 'Tests that self resolves to fully qualified SomeInterface',
                     'return' => array(
@@ -174,7 +188,7 @@ EOD;
                 ),
             ),
             'someMethod2' => array(
-                '\bdk\Test\Debug\Fixture\Utility\PhpDocImplements::someMethod2()',
+                '\bdk\Test\Utility\Fixture\PhpDocImplements::someMethod2()',
                 array(
                     'desc' => '',
                     'return' => array(
@@ -185,7 +199,7 @@ EOD;
                 ),
             ),
             'someMethod3' => array(
-                '\bdk\Test\Debug\Fixture\Utility\PhpDocExtends::someMethod3()',
+                '\bdk\Test\Utility\Fixture\PhpDocExtends::someMethod3()',
                 array(
                     'desc' => 'PhpDocExtends desc / PhpDocImplements desc',
                     'return' => array(
@@ -196,7 +210,7 @@ EOD;
                 ),
             ),
             'someMethod4' => array(
-                '\bdk\Test\Debug\Fixture\Utility\PhpDocExtends::someMethod4()',
+                '\bdk\Test\Utility\Fixture\PhpDocExtends::someMethod4()',
                 array(
                     'desc' => '',
                     'return' => array(
@@ -207,7 +221,7 @@ EOD;
                 ),
             ),
             'someMethod5' => array(
-                '\bdk\Test\Debug\Fixture\Utility\PhpDocExtends::someMethod5()',
+                '\bdk\Test\Utility\Fixture\PhpDocExtends::someMethod5()',
                 array(
                     'desc' => '',
                     'return' => array(
@@ -218,7 +232,7 @@ EOD;
                 ),
             ),
             'noParent' => array(
-                '\bdk\Test\Debug\Fixture\Utility\PhpDocNoParent::someMethod()',
+                '\bdk\Test\Utility\Fixture\PhpDocNoParent::someMethod()',
                 array(
                     'desc' => '',
                     'return' => array(
@@ -277,7 +291,7 @@ EOD;
             ),
         ), $phpDoc);
 
-        $parsed = Debug::getInstance()->phpDoc->getParsed('\bdk\Test\Debug\Fixture\Utility\PhpDocImplements::$someProperty');
+        $parsed = Debug::getInstance()->phpDoc->getParsed('\bdk\Test\Utility\Fixture\PhpDocImplements::$someProperty');
         self::assertSame(array(
             'desc' => '',
             'summary' => '$someProperty summary',
@@ -296,14 +310,14 @@ EOD;
         if (PHP_VERSION_ID < 70100) {
             self::markTestSkipped('ReflectionConstant is PHP >= 7.1');
         }
-        $reflector = Reflection::getReflector('bdk\Test\Debug\Fixture\Utility\PhpDocExtends::SOME_CONSTANT');
+        $reflector = Reflection::getReflector('bdk\Test\Utility\Fixture\PhpDocExtends::SOME_CONSTANT');
         $parsed = Debug::getInstance()->phpDoc->getParsed($reflector);
         self::assertSame(array(
             'desc' => '',
             'summary' => 'Interface summary',
         ), $parsed);
 
-        $parsed = Debug::getInstance()->phpDoc->getParsed('\bdk\Test\Debug\Fixture\Utility\PhpDocExtends::SOME_CONSTANT');
+        $parsed = Debug::getInstance()->phpDoc->getParsed('\bdk\Test\Utility\Fixture\PhpDocExtends::SOME_CONSTANT');
         self::assertSame(array(
             'desc' => '',
             'summary' => 'Interface summary',
@@ -336,7 +350,10 @@ EOD;
                 array(
                     'desc' => '',
                     'method' => array(
-                        array(
+                        'magicMethod' => array(
+                            'declaredLast' => null,
+                            'declaredOrig' => null,
+                            'declaredPrev' => null,
                             'desc' => '',
                             'name' => 'magicMethod',
                             'param' => array(),

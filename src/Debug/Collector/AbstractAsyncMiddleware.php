@@ -96,7 +96,7 @@ abstract class AbstractAsyncMiddleware extends AbstractComponent
         if ($logEntry->getMeta('asyncResponseGroup') !== true) {
             return;
         }
-        if ($logEntry->getMeta('middlewareId') !== \spl_object_hash($this)) {
+        if ($logEntry->getMeta('middlewareId') !== $this->hash($this)) {
             // processed by a different middleware instance
             return;
         }
@@ -136,7 +136,7 @@ abstract class AbstractAsyncMiddleware extends AbstractComponent
         if ($requestInfo['isAsynchronous']) {
             $meta = $this->debug->meta(array(
                 'asyncResponseGroup' => true,
-                'middlewareId' => \spl_object_hash($this),
+                'middlewareId' => $this->hash($this),
             ));
             $this->asyncResponseGroup(
                 $requestInfo['request'],
@@ -173,5 +173,19 @@ abstract class AbstractAsyncMiddleware extends AbstractComponent
                 : null,
             $meta
         );
+    }
+
+    /**
+     * Get the id or hash of an object
+     *
+     * @param object $object Object to identify
+     *
+     * @return int|string
+     */
+    protected function hash($object)
+    {
+        return \function_exists('spl_object_id')
+            ? \spl_object_id($object)
+            : \spl_object_hash($object);
     }
 }

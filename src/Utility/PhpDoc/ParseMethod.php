@@ -45,6 +45,9 @@ class ParseMethod
     {
         $parsed = $this->parseParamSplit($parsed);
         $parsed = $this->parseParam($parsed, $info);
+        $parsed['declaredLast'] = $info['className'];
+        $parsed['declaredOrig'] = $info['className'];
+        $parsed['declaredPrev'] = null; // initialize here
         $parsed['static'] = $parsed['static'] !== null;
         $parsed['type'] = $info['phpDoc']->type->normalize($parsed['type'], $info['className'], $info['fullyQualifyType']);
         return $parsed;

@@ -65,15 +65,6 @@ class ReflectionTest extends TestCase
     }
 
     /**
-     * @dataProvider providerGetParentReflector
-     */
-    public function testGetParentReflector(Reflector $what, callable $callable)
-    {
-        $parentReflector = Reflection::getParentReflector($what);
-        $callable($parentReflector);
-    }
-
-    /**
      * @dataProvider providerTests
      */
     public function testReflector($what, $returnSelf, $expect)
@@ -87,7 +78,13 @@ class ReflectionTest extends TestCase
 
         self::assertInstanceOf($expect['instanceOf'], $reflector);
         self::assertSame($expect['classname'], Reflection::classname($reflector));
+        \set_error_handler(static function ($errNo, $errStr, $file, $line) {});
         self::assertSame($expect['hash'], Reflection::hash($reflector));
+        \restore_error_handler();
+        // if (PHP_VERSION_ID > 80400) {
+            // self::assertInstanceOf('ErrorException', $caughtException);
+            // self::assertSame('Method bdk\Utility\Reflection::hash() is deprecated since 3.6, No replacement', $caughtException->getMessage());
+        // }
     }
 
     /**
@@ -142,104 +139,6 @@ class ReflectionTest extends TestCase
             'classname.staticVal' => array($classname, 'propStatic', 'newVal 3'),
             'classname.bogusProp' => array($classname, 'noSuchProp', 'irrelevant', new \OutOfBoundsException('Property ' . $classname . '::$noSuchProp is not defined')),
         );
-    }
-
-    public function providerGetParentReflector()
-    {
-        $testObj = new \bdk\Test\Debug\Fixture\TestObj();
-        $declaringClassName = 'bdk\\Test\\Debug\\Fixture\\TestBase';
-
-        $implements = new \bdk\Test\Debug\Fixture\Utility\PhpDocImplements();
-        $interfaceClassName = 'bdk\\Test\\Debug\\Fixture\\SomeInterface';
-
-        $extends = new \bdk\Test\Debug\Fixture\Utility\PHpDocExtends();
-
-        $tests = array(
-            'noParent' => array(
-                new ReflectionClass('bdk\\Test\\Debug\\Fixture\\TestBase'),
-                static function ($parent) {
-                    self::assertFalse($parent);
-                },
-            ),
-
-            'reflectionClass' => array(
-                new ReflectionClass($testObj),
-                static function (ReflectionClass $parent) use ($declaringClassName) {
-                    self::assertSame($declaringClassName, $parent->getName());
-                },
-            ),
-            'reflectionObject' => array(
-                new ReflectionObject($testObj),
-                static function (ReflectionClass $parent) use ($declaringClassName) {
-                    self::assertSame($declaringClassName, $parent->getName());
-                },
-            ),
-            'reflectionMethod' => array(
-                new ReflectionMethod($testObj, '__construct'),
-                static function (ReflectionMethod $parent) use ($declaringClassName) {
-                    self::assertSame('__construct', $parent->getName());
-                    self::assertSame($declaringClassName, $parent->getDeclaringClass()->getName());
-                },
-            ),
-            'reflectionProperty' => array(
-                new ReflectionProperty($testObj, 'propPublic'),
-                static function (ReflectionProperty $parent) use ($declaringClassName) {
-                    self::assertSame('propPublic', $parent->getName());
-                    self::assertSame($declaringClassName, $parent->getDeclaringClass()->getName());
-                },
-            ),
-
-            // implements
-
-            'reflectionImplementsClass' => array(
-                new ReflectionClass($implements),
-                static function (ReflectionClass $parent) use ($interfaceClassName) {
-                    self::assertSame($interfaceClassName, $parent->getName());
-                },
-            ),
-            'reflectionImplementsObject' => array(
-                new ReflectionObject($implements),
-                static function (ReflectionClass $parent) use ($interfaceClassName) {
-                    self::assertSame($interfaceClassName, $parent->getName());
-                },
-            ),
-            'reflectionImplementsMethod' => array(
-                new ReflectionMethod($implements, 'someMethod'),
-                static function (ReflectionMethod $parent) use ($interfaceClassName) {
-                    self::assertSame('someMethod', $parent->getName());
-                    self::assertSame($interfaceClassName, $parent->getDeclaringClass()->getName());
-                },
-            ),
-            'reflectionImplementsProperty' => array(
-                new ReflectionProperty($implements, 'someProperty'),
-                static function ($parent) {
-                    self::assertFalse($parent);
-                },
-            ),
-        );
-
-        if (PHP_VERSION_ID <= 70100) {
-            return $tests;
-        }
-
-        $tests = \array_merge($tests, array(
-            'reflectionConstant' => array(
-                new ReflectionClassConstant($testObj, 'MY_CONSTANT'),
-                static function (ReflectionClassConstant $parent) use ($declaringClassName) {
-                    self::assertSame('MY_CONSTANT', $parent->getName());
-                    self::assertSame($declaringClassName, $parent->getDeclaringClass()->getName());
-                },
-            ),
-            'reflectionImplementsConstant' => array(
-                new ReflectionClassConstant($extends, 'SOME_CONSTANT'),
-                static function (ReflectionClassConstant $parent) use ($interfaceClassName) {
-                    self::assertSame('SOME_CONSTANT', $parent->getName());
-                    self::assertSame($interfaceClassName, $parent->getDeclaringClass()->getName());
-                },
-            ),
-        ));
-
-        return $tests;
     }
 
     public function providerTests()

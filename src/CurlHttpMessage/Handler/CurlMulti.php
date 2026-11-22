@@ -79,7 +79,7 @@ class CurlMulti extends Curl
      */
     public function __invoke(CurlReqRes $curlReqRes)
     {
-        $hash = \spl_object_hash($curlReqRes);
+        $hash = $this->hash($curlReqRes);
         $this->queue[$hash] = $curlReqRes;
         $promise = new Promise(
             array($this, 'process'),
@@ -122,7 +122,7 @@ class CurlMulti extends Curl
             \curl_multi_remove_handle($this->multiHandle, $curlHandle);
             $this->releaseHandle($curlReqRes);
         }
-        $hash = \spl_object_hash($curlReqRes);
+        $hash = $this->hash($curlReqRes);
         if (isset($this->queue[$hash])) {
             unset($this->queue[$hash]);
         }
@@ -158,6 +158,20 @@ class CurlMulti extends Curl
         return $nextTime !== PHP_INT_MAX
             ? \ceil(\max(0, $nextTime - $currentTime) * 1000)
             : 0;
+    }
+
+    /**
+     * Get the id or hash of a CurlReqRes object
+     *
+     * @param CurlReqRes $curlReqRes CurlReqRes instance to identify
+     *
+     * @return int|string
+     */
+    private function hash(CurlReqRes $curlReqRes)
+    {
+        return \function_exists('spl_object_id')
+            ? \spl_object_id($curlReqRes)
+            : \spl_object_hash($curlReqRes);
     }
 
     /**

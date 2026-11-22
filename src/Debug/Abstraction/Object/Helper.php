@@ -10,8 +10,6 @@
 
 namespace bdk\Debug\Abstraction\Object;
 
-use bdk\Debug\Abstraction\Abstraction;
-use bdk\Debug\Abstraction\AbstractObject;
 use bdk\Utility\ArrayUtil;
 use bdk\Utility\Php as PhpUtil;
 use ReflectionAttribute;
@@ -28,34 +26,6 @@ use Reflector;
  */
 class Helper
 {
-    /**
-     * Remove desc & summary if not collecting phpDoc
-     *
-     * Easier to collect and then remove vs having logic everywhere
-     *
-     * @param Abstraction $abs Object Abstraction instance
-     *
-     * @return void
-     */
-    public function clearPhpDoc(Abstraction $abs)
-    {
-        if ($abs['cfgFlags'] & AbstractObject::PHPDOC_COLLECT) {
-            return;
-        }
-        $methods = $abs['methods'];
-        foreach ($methods as &$methodInfo) {
-            $methodInfo['phpDoc'] = array(
-                'desc' => '',
-                'summary' => '',
-            );
-            foreach (\array_keys($methodInfo['params']) as $index) {
-                $methodInfo['params'][$index]['desc'] = '';
-            }
-            $methodInfo['return']['desc'] = '';
-        }
-        $abs['methods'] = $methods;
-    }
-
     /**
      * Get object, constant, property, or method attributes
      *

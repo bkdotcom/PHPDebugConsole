@@ -321,7 +321,7 @@ class ProxiedClassBuilder
      */
     private function buildReturn(array $method)
     {
-        return $method['name'] === '__construct' || $method['returnType'] === 'void'
+        return \in_array($method['name'], ['__construct', '__destruct'], true)  || $method['returnType'] === 'void'
             ? ''
             : 'return ';
     }

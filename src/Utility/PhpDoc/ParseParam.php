@@ -43,6 +43,10 @@ class ParseParam
         }
         if ($tagName === 'var') {
             $parsed = $this->processVarTag($parsed, $info);
+        } elseif (\in_array($tagName, $info['phpDoc']->magicTags, true)) {
+            $parsed['declaredLast'] = $info['className'];
+            $parsed['declaredOrig'] = $info['className'];
+            $parsed['declaredPrev'] = null; // initialize here
         }
         $parsed['type'] = $info['phpDoc']->type->normalize(
             $parsed['type'],

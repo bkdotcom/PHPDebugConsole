@@ -387,7 +387,7 @@ class InternalEventsTest extends DebugTestFramework
 
     public function assertContainsSerializedLog($string)
     {
-        $unserialized = \bdk\Debug\Serialize\SerializeLog::unserialize($string);
+        $unserialized = \bdk\Debug\Serialize\UnserializeLog::unserialize($string);
         $rootInstance = $this->debug->rootInstance;
         $channelKeyRoot = $rootInstance->getCfg('channelKey', Debug::CONFIG_DEBUG);
         $channelNameRoot = $rootInstance->getCfg('channelName', Debug::CONFIG_DEBUG);

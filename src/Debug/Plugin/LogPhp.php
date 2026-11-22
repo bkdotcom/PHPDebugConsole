@@ -13,6 +13,7 @@ namespace bdk\Debug\Plugin;
 use bdk\Debug;
 use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Plugin\AssertSettingTrait;
+use bdk\Debug\Plugin\LogPhpVersionCheck;
 use bdk\PubSub\Event;
 use bdk\PubSub\SubscriberInterface;
 
@@ -36,8 +37,10 @@ class LogPhp implements SubscriberInterface
 
     /** @var Debug|null */
     private $debug;
-    /** @var array<string,mixed> */
+
+    /** @var array<string,mixed> ini values / able to update via reflection for testing */
     private $iniValues = array();
+
     /** @var array<string,mixed> */
     private $detectFilesFalseMeta = array(
         'file' => null,
@@ -75,6 +78,7 @@ class LogPhp implements SubscriberInterface
     {
         $this->debug = $event->getSubject()->getChannel($this->cfg['channelKey'], $this->cfg['channelOptions']);
         $collectWas = $this->debug->setCfg('collect', true);
+        $this->logPhpVersion();
         $this->logPhpInfo();
         $this->logPhpEr();
         $this->logServerVals();
@@ -91,7 +95,6 @@ class LogPhp implements SubscriberInterface
         if (!$this->debug->getCfg('logEnvInfo.phpInfo', Debug::CONFIG_DEBUG)) {
             return;
         }
-        $this->logPhpVersion();
         $this->logPhpIni();
         $this->logTimezone();
         $this->logPhpMemoryLimit();
@@ -128,12 +131,18 @@ class LogPhp implements SubscriberInterface
      */
     protected function logPhpVersion()
     {
-        $buildDate = $this->debug->php->buildDate();
+        if (!$this->debug->getCfg('logEnvInfo.phpVersion', Debug::CONFIG_DEBUG)) {
+            return;
+        }
         $this->debug->log('PHP ' . $this->debug->i18n->trans('word.version'), PHP_VERSION);
+        if ($this->debug->getCfg('logEnvInfo.phpVersionCheck', Debug::CONFIG_DEBUG)) {
+            $phpVersionCheck = new LogPhpVersionCheck($this->debug);
+            $phpVersionCheck->log();
+        }
         $this->debug->log($this->debug->i18n->trans('php.server-api'), PHP_SAPI);
+        $buildDate = $this->debug->php->buildDate();
         if ($buildDate) {
-            $ts = \strtotime($buildDate);
-            $buildDateTime = \date('Y-m-d H:i:s T', $ts);
+            $buildDateTime = \date('Y-m-d H:i:s T', \strtotime($buildDate));
             $this->debug->log($this->debug->i18n->trans('php.build-date'), $buildDateTime);
         }
         $this->debug->log($this->debug->i18n->trans('php.thread-safe'), PHP_ZTS
@@ -280,15 +289,12 @@ class LogPhp implements SubscriberInterface
         }
         $this->debug->log(
             $this->debug->i18n->trans('php.ini-files'),
-            $this->debug->abstracter->crateWithVals(
-                $iniFiles,
-                array(
-                    'detectFiles' => true,
-                    'options' => array(
-                        'showListKeys' => false,
-                    ),
-                )
-            )
+            $this->debug->abstracter->crateWithVals($iniFiles, array(
+                'detectFiles' => true,
+                'options' => array(
+                    'showListKeys' => false,
+                ),
+            ))
         );
     }
 
@@ -339,12 +345,9 @@ class LogPhp implements SubscriberInterface
     private function logWithSubstitution($msg)
     {
         $args = [$msg];
-        $styleMono = 'font-family:monospace; opacity:0.8;';
-        $styleReset = 'font-family:inherit; white-space:pre-wrap;';
-        $cCount = \substr_count($msg, '%c');
-        for ($i = 0; $i < $cCount; $i += 2) {
-            $args[] = $styleMono;
-            $args[] = $styleReset;
+        for ($i = 0, $cCount = \substr_count($msg, '%c'); $i < $cCount; $i += 2) {
+            $args[] = 'font-family:monospace; opacity:0.8;';
+            $args[] = 'font-family:inherit; white-space:pre-wrap;'; // reset
         }
         $args[] = $this->debug->meta($this->detectFilesFalseMeta);
         \call_user_func_array([$this->debug, 'warn'], $args);

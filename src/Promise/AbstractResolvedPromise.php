@@ -3,7 +3,7 @@
 namespace bdk\Promise;
 
 use bdk\Promise;
-use bdk\Promise\Is;
+use bdk\Promise\TestIs;
 use InvalidArgumentException;
 
 /**
@@ -21,7 +21,7 @@ abstract class AbstractResolvedPromise extends Promise
      */
     public function __construct($state, $result)
     {
-        if (Is::thenable($result)) {
+        if (TestIs::thenable($result)) {
             $classStr = \str_replace(__NAMESPACE__ . '\\', '', \get_called_class());
             throw new InvalidArgumentException(\sprintf(
                 'You cannot create a %s with a promise.',

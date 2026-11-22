@@ -203,7 +203,7 @@ class Helper
         } elseif (\count($args) === 2) {
             $glueDefault = ' = ';
         }
-        $glue = $metaGlue ?: $glueDefault;
+        $glue = \is_string($metaGlue) ? $metaGlue : $glueDefault;
         return [$glue, $glueAfterFirst];
     }
 

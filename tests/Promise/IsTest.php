@@ -4,12 +4,12 @@ namespace bdk\Test\Promise;
 
 use bdk\Promise;
 use bdk\Promise\FulfilledPromise;
-use bdk\Promise\Is;
+use bdk\Promise\TestIs;
 use bdk\Promise\RejectedPromise;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers bdk\Promise\Is
+ * @covers bdk\Promise\TestIs
  */
 class IsTest extends TestCase
 {
@@ -17,8 +17,8 @@ class IsTest extends TestCase
     {
         $p = new FulfilledPromise(null);
 
-        $this->assertTrue(Is::fulfilled($p));
-        $this->assertFalse(Is::rejected($p));
+        $this->assertTrue(TestIs::fulfilled($p));
+        $this->assertFalse(TestIs::rejected($p));
 
         $this->assertTrue(Promise::isFulfilled($p));
         $this->assertFalse(Promise::isRejected($p));
@@ -31,8 +31,8 @@ class IsTest extends TestCase
     {
         $p = new RejectedPromise(null);
 
-        $this->assertTrue(Is::rejected($p));
-        $this->assertFalse(Is::fulfilled($p));
+        $this->assertTrue(TestIs::rejected($p));
+        $this->assertFalse(TestIs::fulfilled($p));
 
         $this->assertTrue(Promise::isRejected($p));
         $this->assertFalse(Promise::isFulfilled($p));
@@ -45,8 +45,8 @@ class IsTest extends TestCase
     {
         $p = new RejectedPromise(null);
 
-        $this->assertTrue(Is::settled($p));
-        $this->assertFalse(Is::pending($p));
+        $this->assertTrue(TestIs::settled($p));
+        $this->assertFalse(TestIs::pending($p));
 
         $this->assertTrue(Promise::isSettled($p));
         $this->assertFalse(Promise::isPending($p));
@@ -59,8 +59,8 @@ class IsTest extends TestCase
     {
         $p = new Promise();
 
-        $this->assertFalse(Is::settled($p));
-        $this->assertTrue(Is::pending($p));
+        $this->assertFalse(TestIs::settled($p));
+        $this->assertTrue(TestIs::pending($p));
 
         $this->assertFalse(Promise::isSettled($p));
         $this->assertTrue(Promise::isPending($p));

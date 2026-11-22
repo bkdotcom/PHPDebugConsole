@@ -89,14 +89,18 @@ abstract class AbstractSection
     /**
      * Build "inherited from" classname heading/divider
      *
-     * @param string $className Class name
+     * @param string $className   Class name
+     * @param bool   $isInterface Whether the class is an interface
      *
      * @return string
      */
-    protected function buildInheritedFromHeading($className)
+    protected function buildInheritedFromHeading($className, $isInterface)
     {
         return '<dd class="heading">'
-            . $this->debug->i18n->trans('object.inherited-from')
+            . ($isInterface
+                ? $this->debug->i18n->trans('object.inherited-from-interface')
+                : $this->debug->i18n->trans('object.inherited-from')
+            )
             . ' '
             . $this->valDumper->markupIdentifier($className, Type::TYPE_IDENTIFIER_CLASSNAME)
             . '</dd>' . "\n";
@@ -211,6 +215,7 @@ abstract class AbstractSection
         \array_unshift($classes, $className);
         while ($classes && $itemOutCount < $itemCount) {
             $classNameCur = \array_shift($classes);
+            $isInterface = \in_array($classNameCur, $abs['extends'], true) === false;
             $itemsFiltered = \array_filter($items, static function ($info) use ($classNameCur) {
                 return !isset($info['declaredLast']) || $info['declaredLast'] === $classNameCur;
             });
@@ -218,7 +223,7 @@ abstract class AbstractSection
             $items = \array_diff_key($items, $itemsFiltered);
             $itemOutCount += \count($itemsFiltered);
             $html .= $itemsFiltered && \in_array($classNameCur, [$className, 'stdClass'], true) === false
-                ? $this->buildInheritedFromHeading($classNameCur)
+                ? $this->buildInheritedFromHeading($classNameCur, $isInterface)
                 : '';
             $html .= $this->dumpItemsFiltered($abs, $keys, $cfg);
         }
@@ -365,8 +370,9 @@ abstract class AbstractSection
             \preg_match_all('/("[^"]+")/', \json_encode($classes), $matches);
             $classes = \array_map('json_decode', $matches[1]);
         }
-        if ($what === 'constants') {
+        if (\in_array($what, ['constants', 'methods', 'properties'], true)) {
             // constants can be defined in interface
+            // magic methods and properties may be defined in interfaces
             // flatten the tree
             \preg_match_all('/("[^"]+")/', \json_encode($abs['implements']), $matches);
             $implementsList = \array_map('json_decode', $matches[1]);

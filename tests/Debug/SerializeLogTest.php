@@ -27,6 +27,7 @@ class SerializeLogTest extends DebugTestFramework
      */
     public function testImport($version, $dataFilepath)
     {
+        self::$allowError = true; // SerializeLog::unserialize is deprecated
         $serialized = \file_get_contents($dataFilepath);
         $data = SerializeLog::unserialize($serialized);
 
@@ -121,7 +122,9 @@ class SerializeLogTest extends DebugTestFramework
             $serialized = $matches[1];
         }
         $serialized = \base64_decode($serialized, true);
+        \set_error_handler(static function ($errNo, $errStr, $file, $line) {});
         $unserialized = SerializeLog::unserialize($serialized);
+        \restore_error_handler();
         self::assertFalse($unserialized);
     }
 }

@@ -68,6 +68,10 @@ class Subscriber implements SubscriberInterface
     public function onStart(ObjectAbstraction $abs)
     {
         $obj = $abs->getSubject();
+        if (\is_string($obj)) {
+            // only interested in instances
+            return;
+        }
         // @phpcs:ignore SlevomatCodingStandard.Arrays.AlphabeticallySortedByKeys.IncorrectKeyOrder
         $handlers = array(
             'bdk\Table\Table' => [$this, 'onStartTable'],

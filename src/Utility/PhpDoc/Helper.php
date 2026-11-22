@@ -10,6 +10,8 @@
 
 namespace bdk\Utility\PhpDoc;
 
+use bdk\Utility\ArrayUtil;
+
 /**
  * PhpDoc parsing helper methods
  *
@@ -17,6 +19,21 @@ namespace bdk\Utility\PhpDoc;
  */
 class Helper
 {
+    /** @var array<string,mixed> */
+    protected $cfg = array();
+
+    /**
+     * Constructor
+     *
+     * @param array<string,mixed> $cfg Configuration
+     */
+    public function __construct(array $cfg = array())
+    {
+        $this->cfg = \array_merge(array(
+            'sanitizer' => ['bdk\Utility\HtmlSanitize', 'sanitize'],
+        ), $cfg);
+    }
+
     /**
      * Split description and summary
      *
@@ -42,6 +59,22 @@ class Helper
             'desc' => self::trimDesc($split[2]),
             'summary' => \trim($split[0] . $split[1]),    // split[1] is the ".\n"
         ));
+    }
+
+    /**
+     * Sanitize parsed values
+     *
+     * @param array $parsed Parsed tags
+     *
+     * @return array<string,string|null>
+     */
+    public function sanitize(array $parsed)
+    {
+        return ArrayUtil::mapRecursive(function ($value, $key) {
+            return \is_string($value) && \in_array($key, array('defaultValue', 'type', 'uri'), true) === false
+                ? \call_user_func($this->cfg['sanitizer'], $value)
+                : $value;
+        }, $parsed);
     }
 
     /**

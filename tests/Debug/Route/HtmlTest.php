@@ -65,7 +65,7 @@ class HtmlTest extends DebugTestFramework
             ),
         ));
         $routeHtml = $debug->getRoute('html');
-        $assets = $routeHtml->getAssets();
+        $assets = $debug->assetManager->getAssets();
         $this->assertArrayHasKey('css', $assets);
         $this->assertArrayHasKey('script', $assets);
 
@@ -73,14 +73,14 @@ class HtmlTest extends DebugTestFramework
         $dir = \realpath(__DIR__ . '/../../../src/Debug/Plugin');
         $css = \realpath($dir . '/../css/Debug.css');
         $assets['css'] = \array_values(\array_diff($assets['css'], array($css)));
-        $routeHtml->removeAsset('css', './css/Debug.css');
-        $this->assertSame($assets, $routeHtml->getAssets(), 'Assets should match after removing Debug.css');
+        $debug->assetManager->removeAsset('css', './css/Debug.css');
+        $this->assertSame($assets, $debug->assetManager->getAssets(), 'Assets should match after removing Debug.css');
 
         // test add/remove assetProvider
         $highlight = new \bdk\Debug\Plugin\Highlight();
         $debug->addPlugin($highlight);
-        $assetsCss = $routeHtml->getAssets('css');
-        $assetsScript = $routeHtml->getAssets('script');
+        $assetsCss = $debug->assetManager->getAssets('css');
+        $assetsScript = $debug->assetManager->getAssets('script');
         $this->assertCount(2, $assetsCss);   // prism & highlight  (Debug.css was removed)
         $this->assertCount(5, $assetsScript); // zest, debug, prism & highlight, & javascriptStrings
         self::assertStringContainsString('/js/zest.min.js', $assetsScript[0]);
@@ -91,8 +91,8 @@ class HtmlTest extends DebugTestFramework
         self::assertStringContainsString('Prism.manual = true', $assetsScript[4]);
 
         $debug->removePlugin($highlight);
-        $this->assertCount(0, $routeHtml->getAssets('css'));
-        $this->assertCount(3, $routeHtml->getAssets('script')); // zest, debug, & javascriptStrings
-        $this->assertFalse($routeHtml->removeAsset('css', 'does not exist'));
+        $this->assertCount(0, $debug->assetManager->getAssets('css'));
+        $this->assertCount(3, $debug->assetManager->getAssets('script')); // zest, debug, & javascriptStrings
+        $this->assertFalse($debug->assetManager->removeAsset('css', 'does not exist'));
     }
 }

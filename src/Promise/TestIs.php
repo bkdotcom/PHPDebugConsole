@@ -14,7 +14,7 @@ use bdk\Promise\PromiseInterface;
 /**
  * State test methods
  */
-final class Is
+final class TestIs
 {
     /**
      * Returns true if a promise is pending.

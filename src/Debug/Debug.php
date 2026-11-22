@@ -43,14 +43,14 @@ use bdk\Debug\Abstraction\Abstracter;
  * @method static $this warn(mixed ...$arg)
  * @method static string output()
  *
- * @method static $this addPlugin(AssetProviderInterface|SubscriberInterface $plugin, string $name = null)
+ * @method static $this addPlugin(Debug\AssetProviderInterface|PubSub\SubscriberInterface $plugin, string $name = null)
  * @method static $this addPlugins(mixed[] $plugins)
  * @method static bool email(string $toAddr, string $subject, string $body)
  * @method static array errorStats()
- * @method static self getChannel(string $name, $config = array())
+ * @method static self getChannel(string $name, $config = [])
  * @method static self[] getChannels($allDescendants = false, $inclTop = false)
  * @method static string getInterface()
- * @method static int|bool string getResponseCode()
+ * @method static int|bool getResponseCode()
  * @method static array|string getResponseHeader(string $header = 'Content-Type', string|null $delimiter = ', ')
  * @method static array|string getResponseHeaders($asString = false)
  * @method static object|bool getRoute(string $name, bool $checkOnly = false)
@@ -58,31 +58,31 @@ use bdk\Debug\Abstraction\Abstracter;
  * @method static bool hasLog()
  * @method static void obEnd()
  * @method static void obStart()
- * @method static Abstraction|string prettify(string $string, string $contentType)
+ * @method static Debug\Abstraction\Abstraction|string prettify(string $string, string $contentType)
  * @method static mixed redact($val, $key = null)
- * @method static $this removePlugin(string|SubscriberInterface $plugin)
+ * @method static $this removePlugin(string|PubSub\SubscriberInterface $plugin)
  * @method static string requestId()
  * @method static void setErrorCaller(array $callerInfo)
  * @method static void varDump(mixed ...$arg)
  *
- * @property-read Abstracter           $abstracter
- * @property-read Debug\Utility\ArrayUtil $arrayUtil
- * @property-read Backtrace            $backtrace
- * @property-read Debug\Data           $data
- * @property-read ErrorHandler         $errorHandler
- * @property-read PubSub\Manager       $eventManager
- * @property-read Debug\Utility\Html   $html
- * @property-read Debug\Psr3\Logger    $logger
- * @property-read Debug|null           $parentInstance parent "channel"
- * @property-read Debug\Utility\Php    $php
- * @property-read Debug\Utility\PhpDoc $phpDoc
+ * @property-read Abstracter        $abstracter
+ * @property-read Utility\ArrayUtil $arrayUtil
+ * @property-read Backtrace         $backtrace
+ * @property-read Debug\Data        $data
+ * @property-read ErrorHandler      $errorHandler
+ * @property-read PubSub\Manager    $eventManager
+ * @property-read Utility\Html      $html
+ * @property-read Debug\Psr3\Logger $logger
+ * @property-read Debug|null        $parentInstance parent "channel"
+ * @property-read Utility\Php       $php
+ * @property-read Utility\PhpDoc    $phpDoc
  * @property-read \Psr\Http\Message\ResponseInterface $response lazy-loaded ResponseInterface (set via writeToResponse)
  * @property-read \bdk\HttpMessage\ServerRequestExtendedInterface $serverRequest
- * @property-read Debug                $rootInstance  root "channel"
- * @property-read Debug\Utility\StringUtil $stringUtil
- * @property-read Debug\Utility\StopWatch $stopWatch
- * @property-read Debug\Utility\Utf8   $utf8
- * @property-read Debug\Utility        $utility
+ * @property-read Debug              $rootInstance  root "channel"
+ * @property-read Utility\StringUtil $stringUtil
+ * @property-read Utility\StopWatch  $stopWatch
+ * @property-read Utility\Utf8       $utf8
+ * @property-read Utility            $utility
  *
  * @psalm-consistent-constructor
  */
@@ -195,6 +195,8 @@ class Debug extends AbstractDebug
             'files' => true,
             'gitInfo' => true,
             'phpInfo' => true,
+            'phpVersion' => true,
+            'phpVersionCheck' => true,
             'serverVals' => true,
             'session' => true,
         ),
@@ -275,6 +277,29 @@ class Debug extends AbstractDebug
         $this->cfg['errorMask'] = E_ERROR | E_PARSE | E_COMPILE_ERROR
             | E_CORE_ERROR | E_USER_ERROR | E_RECOVERABLE_ERROR;
         parent::__construct($cfg);
+    }
+
+    /**
+     * Get SimpleCache instance
+     *
+     * @param string $name (optional) name of the cache instance
+     *
+     * @return \Psr\SimpleCache\CacheInterface
+     */
+    public function getCache($name = null)
+    {
+        $property = 'cache' . \ucfirst((string) $name);
+        if ($this->rootInstance->container->has($property)) {
+            return $this->rootInstance->container[$property];
+        }
+        $cacheDir = $this->getCfg('cacheDir', Debug::CONFIG_DEBUG) . DIRECTORY_SEPARATOR . $name;
+        $cache = new \bdk\Cache\FileSystem($cacheDir);
+        // convert to PSR-16 (cacheInterface) via proxy
+        $proxyManager = new \bdk\Proxy\Manager();
+        $cache = $proxyManager->buildFromClassName('Psr\SimpleCache\CacheInterface')
+            ->setSubject($cache);
+        $this->rootInstance->container[$property] = $cache;
+        return $cache;
     }
 
     /**

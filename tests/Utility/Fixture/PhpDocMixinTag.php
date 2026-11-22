@@ -1,13 +1,15 @@
 <?php
 
-namespace bdk\Test\Debug\Fixture\Utility;
+namespace bdk\Test\Utility\Fixture;
 
 /**
  * I'm a class comment with the mixin tag
  *
+ * @method bool magicMethod(string $foo, int $bar) I'm a magic method
+ *
  * @property array $things a bunch of things
  *
- * @mixin \bdk\Test\Debug\Fixture\Utility\Mixin
+ * @mixin \bdk\Test\Utility\Fixture\Mixin
  */
 class PhpDocMixinTag
 {

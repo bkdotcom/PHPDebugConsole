@@ -31,7 +31,6 @@ class LogEnvTest extends DebugTestFramework
                     )),
             ),
         ));
-        // Debug::varDump('noIdPassed', $this->helper->deObjectifyData($debug->data->get('log')));
         $debug->obEnd();
         self::assertEmpty($debug->data->get('log'));
     }

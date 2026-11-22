@@ -13,7 +13,6 @@ namespace bdk\Debug\Abstraction\Object;
 use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\Abstraction;
 use bdk\Debug\Abstraction\AbstractObject;
-use bdk\Debug\Abstraction\Object\PropertiesPhpDoc;
 use bdk\Debug\Abstraction\Type;
 use ReflectionClass;
 use ReflectionProperty;
@@ -62,20 +61,6 @@ class Properties extends AbstractInheritable
                                         //   debug
     );
 
-    /** @var PropertiesPhpDoc */
-    private $phpDocProps;
-
-    /**
-     * Constructor
-     *
-     * @param AbstractObject $abstractObject Object abstracter
-     */
-    public function __construct(AbstractObject $abstractObject)
-    {
-        parent::__construct($abstractObject);
-        $this->phpDocProps = new PropertiesPhpDoc($abstractObject);
-    }
-
     /**
      * Add declared property info
      *
@@ -86,7 +71,7 @@ class Properties extends AbstractInheritable
     public function add(Abstraction $abs)
     {
         $this->addViaRef($abs);
-        $this->phpDocProps->addMagicProperties($abs); // magic properties documented via phpDoc
+        $this->phpDoc->addProperties($abs); // magic properties documented via phpDoc
 
         $properties = $abs['properties'];
 

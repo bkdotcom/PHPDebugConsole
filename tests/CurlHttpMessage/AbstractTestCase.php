@@ -60,8 +60,8 @@ abstract class AbstractTestCase extends TestCaseBase
     /**
      * Get inaccessible property value via reflection
      *
-     * @param object|classname $obj  object instance
-     * @param string           $prop property name
+     * @param object|class-string $obj  object instance
+     * @param string              $prop property name
      *
      * @return mixed
      *
@@ -82,11 +82,11 @@ abstract class AbstractTestCase extends TestCaseBase
         return $refProp->getValue($obj);
     }
 
-        /**
+    /**
      * Get ReflectionProperty
      *
-     * @param object|classname $obj  object or classname
-     * @param string           $prop property name
+     * @param object|class-string $obj  object or classname
+     * @param string              $prop property name
      *
      * @return ReflectionProperty
      * @throws OutOfBoundsException

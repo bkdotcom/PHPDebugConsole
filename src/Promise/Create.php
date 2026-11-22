@@ -12,7 +12,7 @@ namespace bdk\Promise;
 use ArrayIterator;
 use bdk\Promise;
 use bdk\Promise\Exception\RejectionException;
-use bdk\Promise\Is;
+use bdk\Promise\TestIs;
 use bdk\Promise\PromiseInterface;
 use Exception;
 use Iterator;
@@ -36,7 +36,7 @@ final class Create
             return $value;
         }
 
-        $isThenable = Is::thenable($value);
+        $isThenable = TestIs::thenable($value);
         if ($isThenable === false) {
             return new FulfilledPromise($value);
         }

@@ -65,7 +65,7 @@ class GuzzleMiddleware extends AbstractAsyncMiddleware
         $requestInfo = array(
             'isAsynchronous' => empty($options[RequestOptions::SYNCHRONOUS]),
             'request' => $request,
-            'requestId' => \spl_object_hash($request),
+            'requestId' => $this->hash($request),
         );
         if ($options['allow_redirects'] === true) {
             $options['allow_redirects'] = \defined('GuzzleHttp\RedirectMiddleware::DEFAULT_SETTINGS')
@@ -101,7 +101,7 @@ class GuzzleMiddleware extends AbstractAsyncMiddleware
         if ($requestInfo['isAsynchronous']) {
             $meta = $this->debug->meta(array(
                 'asyncResponseGroup' => true,
-                'middlewareId' => \spl_object_hash($this),
+                'middlewareId' => $this->hash($this),
             ));
             $this->asyncResponseGroup(
                 $requestInfo['request'],

@@ -38,7 +38,7 @@ Log, Debug, Inspect
 
 ## Installation
 
-This library supports PHP 5.4 - 8.5
+This library supports PHP 5.4 - 8.6
 
 It is installable and autoloadable via [Composer](https://getcomposer.org/) as [bdk/debug](https://packagist.org/packages/bdk/debug).
 
@@ -105,7 +105,7 @@ $monolog->critical('all your base are belong to them');
 
 ## Tests / Quality
 
-![Supported PHP versions](https://img.shields.io/static/v1?label=PHP&message=5.4%20-%208.5&color=blue)
+![Supported PHP versions](https://img.shields.io/static/v1?label=PHP&message=5.4%20-%208.6&color=blue)
 ![Build Status](https://img.shields.io/github/actions/workflow/status/bkdotcom/PHPDebugConsole/phpunit.yml.svg?branch=master&logo=github)
 [![Maintainability](https://img.shields.io/badge/A-B?style=flat&logo=codeclimate&label=Maintainability&labelColor=5b5b5b&color=4cc71e)](https://qlty.sh/gh/bkdotcom/projects/PHPDebugConsole)
 [![Coverage](https://img.shields.io/badge/98%25-B?style=flat&logo=codeclimate&label=Coverage&labelColor=5b5b5b&color=4cc71e)](https://qlty.sh/gh/bkdotcom/projects/PHPDebugConsole)

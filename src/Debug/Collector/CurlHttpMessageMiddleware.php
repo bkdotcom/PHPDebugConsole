@@ -62,7 +62,7 @@ class CurlHttpMessageMiddleware extends AbstractAsyncMiddleware
         $requestInfo = array(
             'isAsynchronous' => $options['isAsynchronous'],
             'request' => $request,
-            'requestId' => \spl_object_hash($request),
+            'requestId' => $this->hash($request),
         );
         $this->onRedirectOrig = $options['onRedirect'];
         if ($requestInfo['isAsynchronous'] === false) {
@@ -87,7 +87,7 @@ class CurlHttpMessageMiddleware extends AbstractAsyncMiddleware
         if ($requestInfo['isAsynchronous']) {
             $meta = $this->debug->meta(array(
                 'asyncResponseGroup' => true,
-                'middlewareId' => \spl_object_hash($this),
+                'middlewareId' => $this->hash($this),
             ));
             $this->asyncResponseGroup(
                 $requestInfo['request'],

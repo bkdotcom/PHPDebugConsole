@@ -152,7 +152,7 @@ class PropertiesInstance extends Properties
         $obj = $abs->getSubject();
         foreach ($classProperties as $name => $propInfo) {
             $isEager = false;
-            if ($propInfo['declaredOrig']) {
+            if ($propInfo['declaredOrig'] && \in_array('magic', $propInfo['visibility'], true) === false) {
                 // declared property
                 $refProperty = $reflector->getProperty($name);
                 $isEager = $refProperty->isLazy($obj) === false;

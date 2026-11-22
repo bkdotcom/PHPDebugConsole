@@ -83,7 +83,7 @@ class I18n
     /** @var list<string> Prioritized preferred locales */
     private $locales = [];
 
-    /** @var classname */
+    /** @var class-string */
     private $messageFormatterClass = 'MessageFormatter';
 
     /** @var UserLocales */

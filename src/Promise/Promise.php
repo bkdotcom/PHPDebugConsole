@@ -94,13 +94,13 @@ class Promise implements PromiseInterface
      */
     public static function __callStatic($method, array $args)
     {
-        $isClass = 'bdk\\Promise\\Is';
+        $testIsClass = 'bdk\\Promise\\TestIs';
         $utilClasses = [
             'bdk\\Promise\\Utils',
             'bdk\\Promise\\Create',
         ];
-        if (\preg_match('/^is([A-Z][a-z]+)$/', $method, $matches) && \method_exists($isClass, \strtolower($matches[1]))) {
-            return \call_user_func([$isClass, \strtolower($matches[1])], $args[0]);
+        if (\preg_match('/^is([A-Z][a-z]+)$/', $method, $matches) && \method_exists($testIsClass, \strtolower($matches[1]))) {
+            return \call_user_func([$testIsClass, \strtolower($matches[1])], $args[0]);
         }
         foreach ($utilClasses as $class) {
             if (\method_exists($class, $method)) {

@@ -10,7 +10,6 @@
 
 namespace bdk\Utility;
 
-use bdk\Utility\ArrayUtil;
 use bdk\Utility\PhpDoc\Helper;
 use bdk\Utility\PhpDoc\Parsers;
 use bdk\Utility\PhpDoc\Type;
@@ -39,6 +38,7 @@ use Reflector;
  * @psalm-type Parsed = array{
  *   desc: string,
  *   summary?: string,
+ *   name?: string,
  *   ...<string,array>,
  * }
  */
@@ -47,17 +47,11 @@ class PhpDoc
     const FULLY_QUALIFY = 1;
     const FULLY_QUALIFY_AUTOLOAD = 2;
 
+     /** @var list<string> */
+     public $magicTags = ['method', 'property', 'property-read', 'property-write'];
+
     /** @var Type */
     public $type;
-
-    /** @var array<string,Parsed> */
-    protected static $cache = array();
-
-    /** @var string|null */
-    protected $className;
-
-    /** @var array<string,mixed> */
-    protected $cfg = array();
 
     /** @var int */
     protected $fullyQualifyType = 0;
@@ -78,10 +72,7 @@ class PhpDoc
      */
     public function __construct(array $cfg = array())
     {
-        $this->cfg = \array_merge(array(
-            'sanitizer' => ['bdk\Utility\HtmlSanitize', 'sanitize'],
-        ), $cfg);
-        $this->helper = new Helper();
+        $this->helper = new Helper($cfg);
         $this->parsers = new Parsers($this->helper);
         $this->type = new Type();
     }
@@ -118,21 +109,16 @@ class PhpDoc
      * @param int                     $fullyQualifyType Whether to fully qualify type(s)
      *                                                    Bitmask of FULLY_QUALIFY* constants
      * @param bool                    $sanitize         (true) Whether to sanitize comment
+     * @param bool                    $inherit          (true) Whether to inherit parent values
      *
      * @return array
      *
      * @psalm-return Parsed
      */
-    public function getParsed($what, $fullyQualifyType = 0, $sanitize = true)
+    public function getParsed($what, $fullyQualifyType = 0, $sanitize = true, $inherit = true)
     {
-        $hash = $this->hash($what);
-        if (isset(self::$cache[$hash])) {
-            return self::$cache[$hash];
-        }
         $comment = $this->getComment($what);
-        $parsed = $this->parse($comment, $this->reflector, $fullyQualifyType, $sanitize);
-        self::$cache[$hash] = $parsed;
-        return $parsed;
+        return $this->parse($comment, $this->reflector, $fullyQualifyType, $sanitize, $inherit);
     }
 
     /**
@@ -143,17 +129,166 @@ class PhpDoc
      * @param mixed $what classname, object, or Reflector
      *
      * @return string
+     *
+     * @deprecated 3.6
      */
+    #[\Deprecated('No replacement', '3.6')]
     public static function hash($what)
     {
-        if (\is_string($what)) {
-            return \md5($what);
+        return Reflection::hash($what);
+    }
+
+    /**
+     * Get default values
+     *
+     * @param array $parsed Parsed tags
+     *
+     * @return array<string,string|null>
+     *
+     * @psalm-return Parsed
+     */
+    private function getDefaultValues(array $parsed)
+    {
+        $default = array(
+            'desc' => '',
+            'summary' => '',
+        );
+        if ($this->reflector instanceof ReflectionMethod || !empty($parsed['param'])) {
+            $default['return'] = array(
+                'desc' => '',
+                'type' => null,
+            );
         }
-        if ($what instanceof Reflector) {
-            return Reflection::hash($what);
+        return $default;
+    }
+
+    /**
+     * Get all ancestor reflectors that phpDoc may inherit from
+     *
+     * @param Reflector $reflector Reflector instance
+     *
+     * @return array
+     */
+    private function getInheritanceChain(Reflector $reflector)
+    {
+        $what = Reflection::getReflectorType($reflector);
+
+        $reflectionClass = \method_exists($reflector, 'getDeclaringClass')
+            ? $reflector->getDeclaringClass()
+            : $reflector;
+        $reflectionInterfaces = \array_values($reflectionClass->getInterfaces());
+
+        $reflectionClasses = [];
+        while ($reflectionClass = $reflectionClass->getParentClass()) {
+            $reflectionClasses[] = $reflectionClass;
         }
-        $str = \is_object($what) ? \get_class($what) : \gettype($what);
-        return \md5($str);
+        $reflectionClasses = \array_merge($reflectionClasses, $reflectionInterfaces);
+        return $what === 'class'
+            ? $reflectionClasses
+            : $this->getInheritanceChainMpc($what, $reflector->getName(), $reflectionClasses);
+    }
+
+    /**
+     * Get inheritance chain for method, property, or constants
+     *
+     * @param string $what              Reflector name
+     * @param string $name              Name of constant/property/method/etc
+     * @param array  $reflectionClasses ReflectionClasses
+     *
+     * @return array
+     */
+    private function getInheritanceChainMpc($what, $name, array $reflectionClasses)
+    {
+        $chain = [];
+        $hasWhat = $what === 'classConstant'
+            ? 'hasConstant'
+            : 'has' . \ucfirst($what);
+        $getWhat = $what === 'classConstant'
+            ? 'getReflectionConstant'
+            : 'get' . \ucfirst($what);
+        foreach ($reflectionClasses as $refClass) {
+            if ($refClass->{$hasWhat}($name)) {
+                $chain[] = $refClass->{$getWhat}($name);
+            }
+        }
+        return $chain;
+    }
+
+    /**
+     * Merge parent values
+     *
+     * @param array $parsed Parsed phpdoc
+     *
+     * @return array
+     *
+     * @psalm-return Parsed
+     */
+    private function inherit(array $parsed)
+    {
+        if (!$this->reflector) {
+            return $parsed;
+        }
+        $reflectors = $this->getInheritanceChain($this->reflector);
+        foreach ($reflectors as $reflector) {
+            $inherited = $this->getParsed($reflector, $this->fullyQualifyType, false, false);
+            $parsed['desc'] = \str_ireplace('{@inheritDoc}', $inherited['desc'], $parsed['desc']);
+            $parsed = \array_filter($parsed, [__CLASS__, 'isNotEmpty']);
+            $inherited = \array_filter($inherited, [__CLASS__, 'isNotEmpty']);
+            // don't inherit template tags
+            unset($inherited['template']);
+            if (isset($parsed['package']) && isset($inherited['package']) && $parsed['package'] !== $inherited['package']) {
+                unset($inherited['subpackage']);
+            }
+            $parsed = $this->inheritMagic($parsed, \array_intersect_key($inherited, \array_flip($this->magicTags)));
+            $parsed = \array_merge($this->getDefaultValues($parsed), $inherited, $parsed);
+        }
+        return $parsed;
+    }
+
+    /**
+     * Merge in inherited magic tags
+     *
+     * @param array $parsed         Parsed phpdoc
+     * @param array $inheritedMagic parsed magic tags
+     *
+     * @return array
+     *
+     * @psalm-return Parsed
+     */
+    private function inheritMagic(array $parsed, array $inheritedMagic)
+    {
+        foreach ($inheritedMagic as $tagName => $info) {
+            if (!isset($parsed[$tagName])) {
+                $parsed[$tagName] = $info;
+                continue;
+            }
+            $parsed[$tagName] = \array_merge($info, $parsed[$tagName]);
+            foreach ($info as $name => $inheritedValues) {
+                $parsedValues = $parsed[$tagName][$name];
+                $parsedValues['declaredOrig'] = $inheritedValues['declaredLast'];
+                if ($parsed[$tagName][$name]['declaredPrev'] === null && $parsedValues['declaredLast'] !== $inheritedValues['declaredLast']) {
+                    $parsedValues['declaredPrev'] = $inheritedValues['declaredLast'];
+                }
+                $parsed[$tagName][$name] = $parsedValues;
+            }
+        }
+        return $parsed;
+    }
+
+    /**
+     * Test for "emptiness"
+     *
+     * An array containing only empty values is also considered empty
+     *
+     * @param string|array $value Value to test
+     *
+     * @return bool
+     */
+    private static function isNotEmpty($value)
+    {
+        return \is_array($value)
+            ? \array_filter($value, __METHOD__) !== array()
+            : \strlen((string) $value) > 0;
     }
 
     /**
@@ -165,39 +300,32 @@ class PhpDoc
      * @param Reflector|null $reflector        Reflector instance
      * @param int            $fullyQualifyType Whether to fully qualify type(s)
      * @param bool           $sanitize         Whether to sanitize comment
+     * @param bool           $inherit          Whether to inherit parent tags
      *
      * @return array
      *
      * @psalm-return Parsed
      */
-    private function parse($comment, $reflector = null, $fullyQualifyType = 0, $sanitize = true)
+    private function parse($comment, $reflector = null, $fullyQualifyType = 0, $sanitize = true, $inherit = true)
     {
         \bdk\Utility\PhpType::assertType($reflector, 'Reflector|null', 'reflector');
 
         $this->reflector = $reflector;
         $this->fullyQualifyType = $fullyQualifyType;
-        $this->className = $reflector
-            ? Reflection::classname($reflector)
-            : null;
-        /** @var string|null */
-        $elementName = $reflector
-            ? $reflector->getName()
-            : null;
-        $parsed = array();
         list($comment, $strTags) = $this->separateComment($comment);
-        $parsed = \array_merge($parsed, $this->helper->parseDescSummary($comment));
-        $parsed = \array_merge($parsed, $this->parseTags($strTags, $elementName));
-        $parsed = \array_merge($this->parseGetDefaults($parsed), $parsed);
-        $parsed = \array_merge($parsed, $this->replaceInheritDoc($parsed, $comment));
-        \ksort($parsed);
-        if (!$sanitize) {
-            return $parsed;
+        $parsed = $this->helper->parseDescSummary($comment);
+        $parsed = \array_filter($parsed, static function ($value) {
+            return \strtolower($value) !== '{@inheritdoc}';
+        });
+        $parsed = \array_merge($parsed, $this->parseTags($strTags));
+        $parsed = \array_merge($this->getDefaultValues($parsed), $parsed);
+        if ($inherit) {
+            $parsed = $this->inherit($parsed);
         }
-        return ArrayUtil::mapRecursive(function ($value, $key) {
-            return \is_string($value) && \in_array($key, array('defaultValue', 'type', 'uri'), true) === false
-                ? \call_user_func($this->cfg['sanitizer'], $value)
-                : $value;
-        }, $parsed);
+        \ksort($parsed);
+        return $sanitize
+            ? $this->helper->sanitize($parsed)
+            : $parsed;
     }
 
     /**
@@ -224,45 +352,6 @@ class PhpDoc
     }
 
     /**
-     * Get default values
-     *
-     * @param array $parsed Parsed tags
-     *
-     * @return array<string,string|null>
-     *
-     * @psalm-return Parsed
-     */
-    private function parseGetDefaults(array $parsed)
-    {
-        $default = array(
-            'desc' => '',
-            'summary' => '',
-        );
-        if ($this->reflector instanceof ReflectionMethod || !empty($parsed['param'])) {
-            $default['return'] = array(
-                'desc' => '',
-                'type' => null,
-            );
-        }
-        return $default;
-    }
-
-    /**
-     * Get parent method/property/etc's parsed docblock
-     *
-     * @param Reflector $reflector Reflector instance
-     *
-     * @return array
-     *
-     * @psalm-return Parsed
-     */
-    private function parseParent(Reflector $reflector)
-    {
-        $parentReflector = Reflection::getParentReflector($reflector);
-        return $this->getParsed($parentReflector, $this->fullyQualifyType);
-    }
-
-    /**
      * Parse phpDoc tag
      *
      * Notes:
@@ -272,14 +361,14 @@ class PhpDoc
      *         parameters:  defaultValue key only returned if defined.
      *                      defaultValue is not parsed
      *
-     * @param string $tagName     tag name/type
-     * @param string $tagStr      tag values (ie "[Type] [name] [<description>]")
-     * @param string $elementName class, property, method, or constant name if available
+     * @param string $tagName Tag name/type
+     * @param string $tagStr  Tag values (ie "[Type] [name] [<description>]")
      *
      * @return Parsed
      */
-    private function parseTag($tagName, $tagStr = '', $elementName = null)
+    private function parseTag($tagName, $tagStr)
     {
+        $info = $this->parseTagInfo($tagName, $tagStr);
         $parser = $this->parsers->getTagParser($tagName);
         $parsed = $parser['regex']
             ? $this->parseTagRegex($parser, $tagStr)
@@ -288,15 +377,6 @@ class PhpDoc
                 \array_fill_keys(\array_intersect($parser['parts'], ['desc', 'summary']), '')
             );
         foreach ((array) $parser['callable'] as $callable) {
-            $info = array(
-                'className' => $this->className,
-                'elementName' => $elementName,
-                'fullyQualifyType' => $this->fullyQualifyType,
-                'phpDoc' => $this,
-                'reflector' => $this->reflector,
-                'tagName' => $tagName,
-                'tagStr' => $tagStr,
-            );
             $parsed = \call_user_func($callable, $parsed, $info);
         }
         if (!empty($parsed['desc'])) {
@@ -304,6 +384,31 @@ class PhpDoc
         }
         \ksort($parsed);
         return $parsed;
+    }
+
+    /**
+     * Get info passed to parsers
+     *
+     * @param string $tagName Tag name/type
+     * @param string $tagStr  Tag values (ie "[Type] [name] [<description>]")
+     *
+     * @return Parsed
+     */
+    private function parseTagInfo($tagName, $tagStr)
+    {
+        return array(
+            'className' => $this->reflector
+                ? Reflection::classname($this->reflector)
+                : null,
+            'elementName' => $this->reflector
+                ? $this->reflector->getName()
+                : null,
+            'fullyQualifyType' => $this->fullyQualifyType,
+            'phpDoc' => $this,
+            'reflector' => $this->reflector,
+            'tagName' => $tagName,
+            'tagStr' => $tagStr,
+        );
     }
 
     /**
@@ -333,12 +438,11 @@ class PhpDoc
     /**
      * Parse tags
      *
-     * @param string      $str         Portion of phpdoc content that contains tags
-     * @param string|null $elementName class, property, method, or constant name if available
+     * @param string $str Portion of phpdoc content that contains tags
      *
      * @return array<string,array>
      */
-    private function parseTags($str, $elementName = null)
+    private function parseTags($str)
     {
         $regexNotTag = '(?P<value>(?:(?!^@).)*)';
         $regexTags = '#^@(?P<tag>[\w-]+)[ \t]*' . $regexNotTag . '#imsu';
@@ -349,50 +453,17 @@ class PhpDoc
             $value = $match['value'];
             $value = \preg_replace('/\n\s*\*\s*/', "\n", $value);
             $value = \trim($value);
-            $value = $this->parseTag($match['tag'], $value, $elementName);
+            $value = $this->parseTag($match['tag'], $value);
             if (\in_array($match['tag'], $singleTags, true)) {
                 $return[ $match['tag'] ] = $value;
+                continue;
+            }
+            if (\in_array($match['tag'], $this->magicTags, true)) {
+                $return[ $match['tag'] ][ $value['name'] ] = $value;
                 continue;
             }
             $return[ $match['tag'] ][] = $value;
         }
         return $return;
-    }
-
-    /**
-     * Replace "{@inheritDoc}"
-     *
-     * @param array  $parsed  Parsed PhpDoc comment
-     * @param string $comment raw comment (asterisks removed)
-     *
-     * @return array Parsed PhpDoc comment
-     *
-     * @psalm-return Parsed
-     */
-    private function replaceInheritDoc(array $parsed, $comment)
-    {
-        if (!$this->reflector) {
-            return $parsed;
-        }
-        if ($comment === '' || \strtolower($comment) === '{@inheritdoc}') {
-            // phpDoc considers this non-standard
-            return $this->parseParent($this->reflector);
-        }
-        if (\strtolower($parsed['desc'] . $parsed['summary']) === '{@inheritdoc}') {
-            // phpDoc considers this non-standard
-            $parentParsed = $this->parseParent($this->reflector);
-            $parsed['summary'] = $parentParsed['summary'];
-            $parsed['desc'] = $parentParsed['desc'];
-            return $parsed;
-        }
-        $parsed['desc'] = \preg_replace_callback(
-            '/{@inheritdoc}/i',
-            function () {
-                $parentParsed = $this->parseParent($this->reflector);
-                return $parentParsed['desc'];
-            },
-            $parsed['desc']
-        );
-        return $parsed;
     }
 }

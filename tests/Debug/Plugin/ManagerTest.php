@@ -93,11 +93,11 @@ class ManagerTest extends TestCase
         // static::$debug->getRoute('html')->removeAssetProvider($plugin);
         static::$debug->removePlugin('highlight');
 
-        $assetsBefore = $routeHtml->getAssets();
+        $assetsBefore = static::$debug->assetManager->getAssets();
         $return = static::$debug->addPlugin($highlightPlugin, 'highlight');
         self::assertEquals(static::$debug, $return);
 
-        $assetsAfter = $routeHtml->getAssets();
+        $assetsAfter = static::$debug->assetManager->getAssets();
 
         $assetsNew = array(
             'css' => \array_diff($assetsAfter['css'], $assetsBefore['css']),
@@ -108,7 +108,7 @@ class ManagerTest extends TestCase
         self::assertCount(2, $assetsNew['script']);
 
         static::$debug->removePlugin('highlight');
-        $assetsAfter = $routeHtml->getAssets();
+        $assetsAfter = static::$debug->assetManager->getAssets();
         self::assertEmpty(\array_merge(
             \array_intersect($assetsNew['css'], $assetsAfter['css']),
             \array_intersect($assetsNew['script'], $assetsAfter['script'])

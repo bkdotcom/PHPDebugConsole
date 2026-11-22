@@ -1,6 +1,6 @@
 <?php
 
-namespace bdk\Test\Debug\Fixture\Utility;
+namespace bdk\Test\Utility\Fixture;
 
 /**
  * @property string $magic magic prop

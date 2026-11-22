@@ -4,7 +4,7 @@
  * @package   bdk/i18n
  * @author    Brad Kent <bkfake-github@yahoo.com>
  * @license   http://opensource.org/licenses/MIT MIT
- * @copyright 2025-2025 Brad Kent
+ * @copyright 2025-2026 Brad Kent
  * @since     1.0
  */
 

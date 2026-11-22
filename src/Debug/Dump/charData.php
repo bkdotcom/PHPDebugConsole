@@ -5,12 +5,12 @@
  *
  * `composer run update-char-data`
  *
- * Built / Checked:  2025-11-21T08:45:32-06:00
+ * Built / Checked:  2026-11-22T10:43:22-06:00
  *
  * Source:
  *  url: https://www.unicode.org/Public/security/latest/confusables.txt
- *  date: 2025-07-22, 05:49:37 GMT
- *  version: 17.0.0
+ *  date: 2026-08-06, 01:05:35 GMT
+ *  version: 18.0.0
  */
 
 return array(
@@ -201,6 +201,11 @@ return array(
         'replaceWith' => '\\u{00a0}',
         'similarTo' => ' ',
     ),
+    '¡' => array(
+        'codePoint' => 'A1',
+        'desc' => 'INVERTED EXCLAMATION MARK',
+        'similarTo' => 'i',
+    ),
     '´' => array(
         'codePoint' => 'B4',
         'desc' => 'ACUTE ACCENT',
@@ -306,10 +311,20 @@ return array(
         'desc' => 'LATIN SMALL LETTER OU',
         'similarTo' => '8',
     ),
+    'ȷ' => array(
+        'codePoint' => '0237',
+        'desc' => 'LATIN SMALL LETTER DOTLESS J',
+        'similarTo' => 'j',
+    ),
     'Ɂ' => array(
         'codePoint' => '0241',
         'desc' => 'LATIN CAPITAL LETTER GLOTTAL STOP',
         'similarTo' => '?',
+    ),
+    'Ɍ' => array(
+        'codePoint' => '024C',
+        'desc' => 'LATIN CAPITAL LETTER R WITH STROKE',
+        'similarTo' => 'R',
     ),
     'ɑ' => array(
         'codePoint' => '0251',
@@ -340,6 +355,11 @@ return array(
         'codePoint' => '026F',
         'desc' => 'LATIN SMALL LETTER TURNED M',
         'similarTo' => 'w',
+    ),
+    'ʄ' => array(
+        'codePoint' => '0284',
+        'desc' => 'LATIN SMALL LETTER DOTLESS J WITH STROKE AND HOOK',
+        'similarTo' => 'f',
     ),
     'ʋ' => array(
         'codePoint' => '028B',
@@ -426,11 +446,6 @@ return array(
         'desc' => 'MODIFIER LETTER MINUS SIGN',
         'similarTo' => '-',
     ),
-    '˛' => array(
-        'codePoint' => '02DB',
-        'desc' => 'OGONEK',
-        'similarTo' => 'i',
-    ),
     '˜' => array(
         'codePoint' => '02DC',
         'desc' => 'SMALL TILDE',
@@ -445,21 +460,6 @@ return array(
         'codePoint' => '02F8',
         'desc' => 'MODIFIER LETTER RAISED COLON',
         'similarTo' => ':',
-    ),
-    'ʹ' => array(
-        'codePoint' => '0374',
-        'desc' => 'GREEK NUMERAL SIGN',
-        'similarTo' => '\'',
-    ),
-    'ͺ' => array(
-        'codePoint' => '037A',
-        'desc' => 'GREEK YPOGEGRAMMENI',
-        'similarTo' => 'i',
-    ),
-    ';' => array(
-        'codePoint' => '037E',
-        'desc' => 'GREEK QUESTION MARK',
-        'similarTo' => ';',
     ),
     'Ϳ' => array(
         'codePoint' => '037F',
@@ -811,6 +811,11 @@ return array(
         'desc' => 'CYRILLIC SMALL LETTER STRAIGHT U',
         'similarTo' => 'y',
     ),
+    'Һ' => array(
+        'codePoint' => '04BA',
+        'desc' => 'CYRILLIC CAPITAL LETTER SHHA',
+        'similarTo' => 'h',
+    ),
     'һ' => array(
         'codePoint' => '04BB',
         'desc' => 'CYRILLIC SMALL LETTER SHHA',
@@ -846,6 +851,11 @@ return array(
         'desc' => 'CYRILLIC CAPITAL LETTER KOMI SJE',
         'similarTo' => 'G',
     ),
+    'Ԛ' => array(
+        'codePoint' => '051A',
+        'desc' => 'CYRILLIC CAPITAL LETTER QA',
+        'similarTo' => 'Q',
+    ),
     'ԛ' => array(
         'codePoint' => '051B',
         'desc' => 'CYRILLIC SMALL LETTER QA',
@@ -860,6 +870,11 @@ return array(
         'codePoint' => '051D',
         'desc' => 'CYRILLIC SMALL LETTER WE',
         'similarTo' => 'w',
+    ),
+    'Յ' => array(
+        'codePoint' => '0545',
+        'desc' => 'ARMENIAN CAPITAL LETTER YI',
+        'similarTo' => '3',
     ),
     'Ս' => array(
         'codePoint' => '054D',
@@ -879,6 +894,11 @@ return array(
     '՚' => array(
         'codePoint' => '055A',
         'desc' => 'ARMENIAN APOSTROPHE',
+        'similarTo' => '\'',
+    ),
+    '՛' => array(
+        'codePoint' => '055B',
+        'desc' => 'ARMENIAN EMPHASIS MARK',
         'similarTo' => '\'',
     ),
     '՝' => array(
@@ -905,6 +925,11 @@ return array(
         'codePoint' => '0570',
         'desc' => 'ARMENIAN SMALL LETTER HO',
         'similarTo' => 'h',
+    ),
+    'յ' => array(
+        'codePoint' => '0575',
+        'desc' => 'ARMENIAN SMALL LETTER YI',
+        'similarTo' => 'j',
     ),
     'ո' => array(
         'codePoint' => '0578',
@@ -940,6 +965,11 @@ return array(
         'codePoint' => '0585',
         'desc' => 'ARMENIAN SMALL LETTER OH',
         'similarTo' => 'o',
+    ),
+    'ֆ' => array(
+        'codePoint' => '0586',
+        'desc' => 'ARMENIAN SMALL LETTER FEH',
+        'similarTo' => '$',
     ),
     '։' => array(
         'codePoint' => '0589',
@@ -995,6 +1025,11 @@ return array(
         'codePoint' => '0627',
         'desc' => 'ARABIC LETTER ALEF',
         'similarTo' => 'l',
+    ),
+    'ـ' => array(
+        'codePoint' => '0640',
+        'desc' => 'ARABIC TATWEEL',
+        'similarTo' => '_',
     ),
     'ه' => array(
         'codePoint' => '0647',
@@ -1101,6 +1136,31 @@ return array(
         'desc' => 'NKO LETTER A',
         'similarTo' => 'l',
     ),
+    'ߋ' => array(
+        'codePoint' => '07CB',
+        'desc' => 'NKO LETTER EE',
+        'similarTo' => 'o',
+    ),
+    'ߌ' => array(
+        'codePoint' => '07CC',
+        'desc' => 'NKO LETTER I',
+        'similarTo' => 'Y',
+    ),
+    'ߓ' => array(
+        'codePoint' => '07D3',
+        'desc' => 'NKO LETTER BA',
+        'similarTo' => 'F',
+    ),
+    'ߕ' => array(
+        'codePoint' => '07D5',
+        'desc' => 'NKO LETTER TA',
+        'similarTo' => 'b',
+    ),
+    'ߠ' => array(
+        'codePoint' => '07E0',
+        'desc' => 'NKO LETTER NA WOLOSO',
+        'similarTo' => 'T',
+    ),
     'ߴ' => array(
         'codePoint' => '07F4',
         'desc' => 'NKO HIGH TONE APOSTROPHE',
@@ -1116,10 +1176,25 @@ return array(
         'desc' => 'NKO LAJANYALAN',
         'similarTo' => '_',
     ),
+    '࠱' => array(
+        'codePoint' => '0831',
+        'desc' => 'SAMARITAN PUNCTUATION AFSAAQ',
+        'similarTo' => ':',
+    ),
+    'ࡀ' => array(
+        'codePoint' => '0840',
+        'desc' => 'MANDAIC LETTER HALQA',
+        'similarTo' => 'o',
+    ),
     'ः' => array(
         'codePoint' => '0903',
         'desc' => 'DEVANAGARI SIGN VISARGA',
         'similarTo' => ':',
+    ),
+    '।' => array(
+        'codePoint' => '0964',
+        'desc' => 'DEVANAGARI DANDA',
+        'similarTo' => 'l',
     ),
     '०' => array(
         'codePoint' => '0966',
@@ -1281,19 +1356,59 @@ return array(
         'desc' => 'MYANMAR DIGIT ZERO',
         'similarTo' => 'o',
     ),
+    '၊' => array(
+        'codePoint' => '104A',
+        'desc' => 'MYANMAR SIGN LITTLE SECTION',
+        'similarTo' => 'l',
+    ),
     'ၚ' => array(
         'codePoint' => '105A',
         'desc' => 'MYANMAR LETTER MON NGA',
         'similarTo' => 'c',
+    ),
+    'Ⴙ' => array(
+        'codePoint' => '10B9',
+        'desc' => 'GEORGIAN CAPITAL LETTER CHIN',
+        'similarTo' => 'h',
+    ),
+    'Ⴝ' => array(
+        'codePoint' => '10BD',
+        'desc' => 'GEORGIAN CAPITAL LETTER CHAR',
+        'similarTo' => 'S',
+    ),
+    'Ⴧ' => array(
+        'codePoint' => '10C7',
+        'desc' => 'GEORGIAN CAPITAL LETTER YN',
+        'similarTo' => '2',
+    ),
+    'Ⴭ' => array(
+        'codePoint' => '10CD',
+        'desc' => 'GEORGIAN CAPITAL LETTER AEN',
+        'similarTo' => 'Z',
     ),
     'ყ' => array(
         'codePoint' => '10E7',
         'desc' => 'GEORGIAN LETTER QAR',
         'similarTo' => 'y',
     ),
+    'ჽ' => array(
+        'codePoint' => '10FD',
+        'desc' => 'GEORGIAN LETTER AEN',
+        'similarTo' => 'S',
+    ),
     'ჿ' => array(
         'codePoint' => '10FF',
         'desc' => 'GEORGIAN LETTER LABIAL SIGN',
+        'similarTo' => 'o',
+    ),
+    'ᄋ' => array(
+        'codePoint' => '110B',
+        'desc' => 'HANGUL CHOSEONG IEUNG',
+        'similarTo' => 'o',
+    ),
+    'ᆼ' => array(
+        'codePoint' => '11BC',
+        'desc' => 'HANGUL JONGSEONG IEUNG',
         'similarTo' => 'o',
     ),
     'ሀ' => array(
@@ -1305,6 +1420,16 @@ return array(
         'codePoint' => '12D0',
         'desc' => 'ETHIOPIC SYLLABLE PHARYNGEAL A',
         'similarTo' => 'O',
+    ),
+    '፡' => array(
+        'codePoint' => '1361',
+        'desc' => 'ETHIOPIC WORDSPACE',
+        'similarTo' => ':',
+    ),
+    '᎓' => array(
+        'codePoint' => '1393',
+        'desc' => 'ETHIOPIC TONAL MARK SHORT RIKRIK',
+        'similarTo' => ':',
     ),
     'Ꭰ' => array(
         'codePoint' => '13A0',
@@ -1466,6 +1591,11 @@ return array(
         'desc' => 'CANADIAN SYLLABICS HYPHEN',
         'similarTo' => '=',
     ),
+    'ᐩ' => array(
+        'codePoint' => '1429',
+        'desc' => 'CANADIAN SYLLABICS FINAL PLUS',
+        'similarTo' => '+',
+    ),
     'ᐯ' => array(
         'codePoint' => '142F',
         'desc' => 'CANADIAN SYLLABICS PE',
@@ -1520,6 +1650,11 @@ return array(
         'codePoint' => '14BF',
         'desc' => 'CANADIAN SYLLABICS SAYISI M',
         'similarTo' => '2',
+    ),
+    'ᕀ' => array(
+        'codePoint' => '1540',
+        'desc' => 'CANADIAN SYLLABICS WEST-CREE Y',
+        'similarTo' => '+',
     ),
     'ᕁ' => array(
         'codePoint' => '1541',
@@ -1576,6 +1711,11 @@ return array(
         'desc' => 'CANADIAN SYLLABICS CARRIER KHE',
         'similarTo' => 'B',
     ),
+    'ᘖ' => array(
+        'codePoint' => '1616',
+        'desc' => 'CANADIAN SYLLABICS CARRIER JO',
+        'similarTo' => '2',
+    ),
     '᙭' => array(
         'codePoint' => '166D',
         'desc' => 'CANADIAN SYLLABICS CHI SIGN',
@@ -1613,6 +1753,11 @@ return array(
         'desc' => 'RUNIC LETTER SHORT-TWIG-SOL S',
         'similarTo' => '\'',
     ),
+    'ᛐ' => array(
+        'codePoint' => '16D0',
+        'desc' => 'RUNIC LETTER SHORT-TWIG-TYR T',
+        'similarTo' => 'l',
+    ),
     'ᛕ' => array(
         'codePoint' => '16D5',
         'desc' => 'RUNIC LETTER OPEN-P',
@@ -1633,10 +1778,30 @@ return array(
         'desc' => 'RUNIC CROSS PUNCTUATION',
         'similarTo' => '+',
     ),
+    'ᜂ' => array(
+        'codePoint' => '1702',
+        'desc' => 'TAGALOG LETTER U',
+        'similarTo' => '3',
+    ),
+    'ᜪ' => array(
+        'codePoint' => '172A',
+        'desc' => 'HANUNOO LETTER BA',
+        'similarTo' => '7',
+    ),
     '᜵' => array(
         'codePoint' => '1735',
         'desc' => 'PHILIPPINE SINGLE PUNCTUATION',
         'similarTo' => '/',
+    ),
+    'ᝍ' => array(
+        'codePoint' => '174D',
+        'desc' => 'BUHID LETTER RA',
+        'similarTo' => '-',
+    ),
+    'ᝣ' => array(
+        'codePoint' => '1763',
+        'desc' => 'TAGBANWA LETTER KA',
+        'similarTo' => 'x',
     ),
     '០' => array(
         'codePoint' => '17E0',
@@ -1659,6 +1824,81 @@ return array(
         'desc' => 'Mongolian Vowel Separator',
         'replaceWith' => '\\u{180e}',
         'similarTo' => '',
+    ),
+    'ᣔ' => array(
+        'codePoint' => '18D4',
+        'desc' => 'CANADIAN SYLLABICS OJIBWAY P',
+        'similarTo' => '^',
+    ),
+    'ᩅ' => array(
+        'codePoint' => '1A45',
+        'desc' => 'TAI THAM LETTER WA',
+        'similarTo' => 'o',
+    ),
+    '᪀' => array(
+        'codePoint' => '1A80',
+        'desc' => 'TAI THAM HORA DIGIT ZERO',
+        'similarTo' => 'o',
+    ),
+    '᪐' => array(
+        'codePoint' => '1A90',
+        'desc' => 'TAI THAM THAM DIGIT ZERO',
+        'similarTo' => 'o',
+    ),
+    'ᯪ' => array(
+        'codePoint' => '1BEA',
+        'desc' => 'BATAK VOWEL SIGN I',
+        'similarTo' => 'o',
+    ),
+    'ᯬ' => array(
+        'codePoint' => '1BEC',
+        'desc' => 'BATAK VOWEL SIGN O',
+        'similarTo' => 'x',
+    ),
+    '᯳' => array(
+        'codePoint' => '1BF3',
+        'desc' => 'BATAK PANONGONAN',
+        'similarTo' => '-',
+    ),
+    'ᲂ' => array(
+        'codePoint' => '1C82',
+        'desc' => 'CYRILLIC SMALL LETTER NARROW O',
+        'similarTo' => 'o',
+    ),
+    'ᲃ' => array(
+        'codePoint' => '1C83',
+        'desc' => 'CYRILLIC SMALL LETTER WIDE ES',
+        'similarTo' => 'c',
+    ),
+    'ᲄ' => array(
+        'codePoint' => '1C84',
+        'desc' => 'CYRILLIC SMALL LETTER TALL TE',
+        'similarTo' => '7',
+    ),
+    'Ვ' => array(
+        'codePoint' => '1C95',
+        'desc' => 'GEORGIAN MTAVRULI CAPITAL LETTER VIN',
+        'similarTo' => '3',
+    ),
+    'Ჷ' => array(
+        'codePoint' => '1CB7',
+        'desc' => 'GEORGIAN MTAVRULI CAPITAL LETTER YN',
+        'similarTo' => '2',
+    ),
+    'Ჽ' => array(
+        'codePoint' => '1CBD',
+        'desc' => 'GEORGIAN MTAVRULI CAPITAL LETTER AEN',
+        'similarTo' => 'S',
+    ),
+    'Ჿ' => array(
+        'codePoint' => '1CBF',
+        'desc' => 'GEORGIAN MTAVRULI CAPITAL LETTER LABIAL SIGN',
+        'similarTo' => 'O',
+    ),
+    'ᳵ' => array(
+        'codePoint' => '1CF5',
+        'desc' => 'VEDIC SIGN JIHVAMULIYA',
+        'similarTo' => 'X',
     ),
     'ᴄ' => array(
         'codePoint' => '1D04',
@@ -1710,6 +1950,11 @@ return array(
         'desc' => 'LATIN SMALL LETTER V WITH PALATAL HOOK',
         'similarTo' => 'y',
     ),
+    'ᶺ' => array(
+        'codePoint' => '1DBA',
+        'desc' => 'MODIFIER LETTER SMALL TURNED V',
+        'similarTo' => '^',
+    ),
     'ẝ' => array(
         'codePoint' => '1E9D',
         'desc' => 'LATIN SMALL LETTER LONG S WITH HIGH STROKE',
@@ -1725,11 +1970,6 @@ return array(
         'desc' => 'GREEK KORONIS',
         'similarTo' => '\'',
     ),
-    'ι' => array(
-        'codePoint' => '1FBE',
-        'desc' => 'GREEK PROSGEGRAMMENI',
-        'similarTo' => 'i',
-    ),
     '᾿' => array(
         'codePoint' => '1FBF',
         'desc' => 'GREEK PSILI',
@@ -1739,16 +1979,6 @@ return array(
         'codePoint' => '1FC0',
         'desc' => 'GREEK PERISPOMENI',
         'similarTo' => '~',
-    ),
-    '`' => array(
-        'codePoint' => '1FEF',
-        'desc' => 'GREEK VARIA',
-        'similarTo' => '\'',
-    ),
-    '´' => array(
-        'codePoint' => '1FFD',
-        'desc' => 'GREEK OXIA',
-        'similarTo' => '\'',
     ),
     '῾' => array(
         'codePoint' => '1FFE',
@@ -2075,11 +2305,6 @@ return array(
         'desc' => 'BLACK-LETTER CAPITAL Z',
         'similarTo' => 'Z',
     ),
-    'K' => array(
-        'codePoint' => '212A',
-        'desc' => 'KELVIN SIGN',
-        'similarTo' => 'K',
-    ),
     'ℬ' => array(
         'codePoint' => '212C',
         'desc' => 'SCRIPT CAPITAL B',
@@ -2220,6 +2445,11 @@ return array(
         'desc' => 'SMALL ROMAN NUMERAL FIVE HUNDRED',
         'similarTo' => 'd',
     ),
+    '↿' => array(
+        'codePoint' => '21BF',
+        'desc' => 'UPWARDS HARPOON WITH BARB LEFTWARDS',
+        'similarTo' => 'l',
+    ),
     '−' => array(
         'codePoint' => '2212',
         'desc' => 'MINUS SIGN',
@@ -2305,10 +2535,25 @@ return array(
         'desc' => 'POWER ON SYMBOL',
         'similarTo' => 'l',
     ),
+    '│' => array(
+        'codePoint' => '2502',
+        'desc' => 'BOX DRAWINGS LIGHT VERTICAL',
+        'similarTo' => 'l',
+    ),
+    '┃' => array(
+        'codePoint' => '2503',
+        'desc' => 'BOX DRAWINGS HEAVY VERTICAL',
+        'similarTo' => 'l',
+    ),
     '╱' => array(
         'codePoint' => '2571',
         'desc' => 'BOX DRAWINGS LIGHT DIAGONAL UPPER RIGHT TO LOWER LEFT',
         'similarTo' => '/',
+    ),
+    '╲' => array(
+        'codePoint' => '2572',
+        'desc' => 'BOX DRAWINGS LIGHT DIAGONAL UPPER LEFT TO LOWER RIGHT',
+        'similarTo' => '\\',
     ),
     '╳' => array(
         'codePoint' => '2573',
@@ -2380,6 +2625,11 @@ return array(
         'desc' => 'LARGE DOWN TACK',
         'similarTo' => 'T',
     ),
+    '⠀' => array(
+        'codePoint' => '2800',
+        'desc' => 'BRAILLE PATTERN BLANK',
+        'similarTo' => ' ',
+    ),
     '⤫' => array(
         'codePoint' => '292B',
         'desc' => 'RISING DIAGONAL CROSSING FALLING DIAGONAL',
@@ -2389,6 +2639,11 @@ return array(
         'codePoint' => '292C',
         'desc' => 'FALLING DIAGONAL CROSSING RISING DIAGONAL',
         'similarTo' => 'x',
+    ),
+    '⧢' => array(
+        'codePoint' => '29E2',
+        'desc' => 'SHUFFLE PRODUCT',
+        'similarTo' => 'w',
     ),
     '⧵' => array(
         'codePoint' => '29F5',
@@ -2410,6 +2665,16 @@ return array(
         'desc' => 'VECTOR OR CROSS PRODUCT',
         'similarTo' => 'x',
     ),
+    'Ⱬ' => array(
+        'codePoint' => '2C6B',
+        'desc' => 'LATIN CAPITAL LETTER Z WITH DESCENDER',
+        'similarTo' => 'Z',
+    ),
+    'ⱬ' => array(
+        'codePoint' => '2C6C',
+        'desc' => 'LATIN SMALL LETTER Z WITH DESCENDER',
+        'similarTo' => 'z',
+    ),
     'Ⲃ' => array(
         'codePoint' => '2C82',
         'desc' => 'COPTIC CAPITAL LETTER VIDA',
@@ -2419,6 +2684,16 @@ return array(
         'codePoint' => '2C85',
         'desc' => 'COPTIC SMALL LETTER GAMMA',
         'similarTo' => 'r',
+    ),
+    'Ⲍ' => array(
+        'codePoint' => '2C8C',
+        'desc' => 'COPTIC CAPITAL LETTER ZATA',
+        'similarTo' => 'Z',
+    ),
+    'ⲍ' => array(
+        'codePoint' => '2C8D',
+        'desc' => 'COPTIC SMALL LETTER ZATA',
+        'similarTo' => 'z',
     ),
     'Ⲏ' => array(
         'codePoint' => '2C8E',
@@ -2580,6 +2855,16 @@ return array(
         'desc' => 'COPTIC CAPITAL LETTER OLD NUBIAN SHIMA',
         'similarTo' => '6',
     ),
+    '⳿' => array(
+        'codePoint' => '2CFF',
+        'desc' => 'COPTIC MORPHOLOGICAL DIVIDER',
+        'similarTo' => '\'',
+    ),
+    'ⴭ' => array(
+        'codePoint' => '2D2D',
+        'desc' => 'GEORGIAN SMALL LETTER AEN',
+        'similarTo' => 'z',
+    ),
     'ⴸ' => array(
         'codePoint' => '2D38',
         'desc' => 'TIFINAGH LETTER YADH',
@@ -2589,6 +2874,11 @@ return array(
         'codePoint' => '2D39',
         'desc' => 'TIFINAGH LETTER YADD',
         'similarTo' => 'E',
+    ),
+    'ⵊ' => array(
+        'codePoint' => '2D4A',
+        'desc' => 'TIFINAGH LETTER YAZH',
+        'similarTo' => 'l',
     ),
     'ⵏ' => array(
         'codePoint' => '2D4F',
@@ -2615,10 +2905,30 @@ return array(
         'desc' => 'TIFINAGH LETTER YATH',
         'similarTo' => 'X',
     ),
+    'ⵦ' => array(
+        'codePoint' => '2D66',
+        'desc' => 'TIFINAGH LETTER YE',
+        'similarTo' => '<',
+    ),
+    '⸒' => array(
+        'codePoint' => '2E12',
+        'desc' => 'HYPODIASTOLE',
+        'similarTo' => ',',
+    ),
     '⹀' => array(
         'codePoint' => '2E40',
         'desc' => 'DOUBLE HYPHEN',
         'similarTo' => '=',
+    ),
+    '⹢' => array(
+        'codePoint' => '2E62',
+        'desc' => 'LEFT PARENTHESIS WITH MIDDLE RING',
+        'similarTo' => '(',
+    ),
+    '⹣' => array(
+        'codePoint' => '2E63',
+        'desc' => ') RIGHT PARENTHESIS WITH MIDDLE RING',
+        'similarTo' => ')',
     ),
     '⼂' => array(
         'codePoint' => '2F02',
@@ -2652,6 +2962,11 @@ return array(
         'desc' => ') RIGHT TORTOISE SHELL BRACKET',
         'similarTo' => ')',
     ),
+    '〜' => array(
+        'codePoint' => '301C',
+        'desc' => 'WAVE DASH',
+        'similarTo' => '~',
+    ),
     '〳' => array(
         'codePoint' => '3033',
         'desc' => 'VERTICAL KANA REPEAT MARK UPPER HALF',
@@ -2667,6 +2982,26 @@ return array(
         'desc' => 'KATAKANA LETTER NO',
         'similarTo' => '/',
     ),
+    'ㄒ' => array(
+        'codePoint' => '3112',
+        'desc' => 'BOPOMOFO LETTER X',
+        'similarTo' => 'T',
+    ),
+    'ㄚ' => array(
+        'codePoint' => '311A',
+        'desc' => 'BOPOMOFO LETTER A',
+        'similarTo' => 'Y',
+    ),
+    'ㅇ' => array(
+        'codePoint' => '3147',
+        'desc' => 'HANGUL LETTER IEUNG',
+        'similarTo' => 'o',
+    ),
+    '㇒' => array(
+        'codePoint' => '31D2',
+        'desc' => 'CJK STROKE P',
+        'similarTo' => '/',
+    ),
     '㇓' => array(
         'codePoint' => '31D3',
         'desc' => 'CJK STROKE SP',
@@ -2676,6 +3011,16 @@ return array(
         'codePoint' => '31D4',
         'desc' => 'CJK STROKE D',
         'similarTo' => '\\',
+    ),
+    '丅' => array(
+        'codePoint' => '4E05',
+        'desc' => 'CJK UNIFIED IDEOGRAPH-4E05',
+        'similarTo' => 'T',
+    ),
+    '丫' => array(
+        'codePoint' => '4E2B',
+        'desc' => 'CJK UNIFIED IDEOGRAPH-4E2B',
+        'similarTo' => 'Y',
     ),
     '丶' => array(
         'codePoint' => '4E36',
@@ -2837,6 +3182,46 @@ return array(
         'desc' => 'LISU PUNCTUATION FULL STOP',
         'similarTo' => '=',
     ),
+    'ꔋ' => array(
+        'codePoint' => 'A50B',
+        'desc' => 'VAI SYLLABLE GBEE',
+        'similarTo' => 'T',
+    ),
+    'ꕃ' => array(
+        'codePoint' => 'A543',
+        'desc' => 'VAI SYLLABLE KI',
+        'similarTo' => '6',
+    ),
+    'ꕗ' => array(
+        'codePoint' => 'A557',
+        'desc' => 'VAI SYLLABLE GBA',
+        'similarTo' => 'B',
+    ),
+    'ꕯ' => array(
+        'codePoint' => 'A56F',
+        'desc' => 'VAI SYLLABLE NA',
+        'similarTo' => 'l',
+    ),
+    'ꕶ' => array(
+        'codePoint' => 'A576',
+        'desc' => 'VAI SYLLABLE POO',
+        'similarTo' => 'S',
+    ),
+    'ꖉ' => array(
+        'codePoint' => 'A589',
+        'desc' => 'VAI SYLLABLE ZOO',
+        'similarTo' => '8',
+    ),
+    'ꗋ' => array(
+        'codePoint' => 'A5CB',
+        'desc' => 'VAI SYLLABLE TO',
+        'similarTo' => 'E',
+    ),
+    'ꘌ' => array(
+        'codePoint' => 'A60C',
+        'desc' => 'VAI SYLLABLE LENGTHENER',
+        'similarTo' => '=',
+    ),
     '꘎' => array(
         'codePoint' => 'A60E',
         'desc' => 'VAI FULL STOP',
@@ -2851,6 +3236,11 @@ return array(
         'codePoint' => 'A647',
         'desc' => 'CYRILLIC SMALL LETTER IOTA',
         'similarTo' => 'i',
+    ),
+    'ꛉ' => array(
+        'codePoint' => 'A6C9',
+        'desc' => 'BAMUM LETTER WUE',
+        'similarTo' => 'Z',
     ),
     'ꛟ' => array(
         'codePoint' => 'A6DF',
@@ -2887,15 +3277,35 @@ return array(
         'desc' => 'LATIN CAPITAL LETTER CON',
         'similarTo' => '9',
     ),
+    'ꝯ' => array(
+        'codePoint' => 'A76F',
+        'desc' => 'LATIN SMALL LETTER CON',
+        'similarTo' => '9',
+    ),
     'ꝸ' => array(
         'codePoint' => 'A778',
         'desc' => 'LATIN SMALL LETTER UM',
         'similarTo' => '&',
     ),
+    'ꞁ' => array(
+        'codePoint' => 'A781',
+        'desc' => 'LATIN SMALL LETTER TURNED L',
+        'similarTo' => 'l',
+    ),
     '꞉' => array(
         'codePoint' => 'A789',
         'desc' => 'MODIFIER LETTER COLON',
         'similarTo' => ':',
+    ),
+    '꞊' => array(
+        'codePoint' => 'A78A',
+        'desc' => 'MODIFIER LETTER SHORT EQUALS SIGN',
+        'similarTo' => '=',
+    ),
+    'Ꞌ' => array(
+        'codePoint' => 'A78B',
+        'desc' => 'LATIN CAPITAL LETTER SALTILLO',
+        'similarTo' => '\'',
     ),
     'ꞌ' => array(
         'codePoint' => 'A78C',
@@ -2922,6 +3332,11 @@ return array(
         'desc' => 'LATIN CAPITAL LETTER REVERSED OPEN E',
         'similarTo' => '3',
     ),
+    'Ɪ' => array(
+        'codePoint' => 'A7AE',
+        'desc' => 'LATIN CAPITAL LETTER SMALL CAPITAL I',
+        'similarTo' => 'l',
+    ),
     'Ʝ' => array(
         'codePoint' => 'A7B2',
         'desc' => 'LATIN CAPITAL LETTER J WITH CROSSED-TAIL',
@@ -2936,6 +3351,36 @@ return array(
         'codePoint' => 'A7B4',
         'desc' => 'LATIN CAPITAL LETTER BETA',
         'similarTo' => 'B',
+    ),
+    'ꟺ' => array(
+        'codePoint' => 'A7FA',
+        'desc' => 'LATIN LETTER SMALL CAPITAL TURNED M',
+        'similarTo' => 'w',
+    ),
+    'ꟾ' => array(
+        'codePoint' => 'A7FE',
+        'desc' => 'LATIN EPIGRAPHIC LETTER I LONGA',
+        'similarTo' => 'l',
+    ),
+    '꠰' => array(
+        'codePoint' => 'A830',
+        'desc' => 'NORTH INDIC FRACTION ONE QUARTER',
+        'similarTo' => 'l',
+    ),
+    '꣎' => array(
+        'codePoint' => 'A8CE',
+        'desc' => 'SAURASHTRA DANDA',
+        'similarTo' => 'l',
+    ),
+    '꩝' => array(
+        'codePoint' => 'AA5D',
+        'desc' => 'CHAM PUNCTUATION DANDA',
+        'similarTo' => 'l',
+    ),
+    'ꩽ' => array(
+        'codePoint' => 'AA7D',
+        'desc' => 'MYANMAR SIGN TAI LAING TONE-5',
+        'similarTo' => '-',
     ),
     'ꬲ' => array(
         'codePoint' => 'AB32',
@@ -2977,6 +3422,11 @@ return array(
         'desc' => 'LATIN SMALL LETTER Y WITH SHORT RIGHT LEG',
         'similarTo' => 'y',
     ),
+    'ꭤ' => array(
+        'codePoint' => 'AB64',
+        'desc' => 'LATIN SMALL LETTER INVERTED ALPHA',
+        'similarTo' => 'a',
+    ),
     'ꭵ' => array(
         'codePoint' => 'AB75',
         'desc' => 'CHEROKEE SMALL LETTER V',
@@ -2997,6 +3447,16 @@ return array(
         'desc' => 'CHEROKEE SMALL LETTER NO',
         'similarTo' => 'z',
     ),
+    'ꮞ' => array(
+        'codePoint' => 'AB9E',
+        'desc' => 'CHEROKEE SMALL LETTER SE',
+        'similarTo' => '4',
+    ),
+    'ꮤ' => array(
+        'codePoint' => 'ABA4',
+        'desc' => 'CHEROKEE SMALL LETTER TA',
+        'similarTo' => 'w',
+    ),
     'ꮩ' => array(
         'codePoint' => 'ABA9',
         'desc' => 'CHEROKEE SMALL LETTER DO',
@@ -3011,6 +3471,16 @@ return array(
         'codePoint' => 'ABAF',
         'desc' => 'CHEROKEE SMALL LETTER TLI',
         'similarTo' => 'c',
+    ),
+    'ꮾ' => array(
+        'codePoint' => 'ABBE',
+        'desc' => 'CHEROKEE SMALL LETTER WV',
+        'similarTo' => '6',
+    ),
+    '꯬' => array(
+        'codePoint' => 'ABEC',
+        'desc' => 'MEETEI MAYEK LUM IYEK',
+        'similarTo' => '.',
     ),
     'ﮦ' => array(
         'codePoint' => 'FBA6',
@@ -3062,10 +3532,40 @@ return array(
         'desc' => ') ORNATE RIGHT PARENTHESIS',
         'similarTo' => ')',
     ),
+    '︓' => array(
+        'codePoint' => 'FE13',
+        'desc' => 'PRESENTATION FORM FOR VERTICAL COLON',
+        'similarTo' => ':',
+    ),
+    '︔' => array(
+        'codePoint' => 'FE14',
+        'desc' => 'PRESENTATION FORM FOR VERTICAL SEMICOLON',
+        'similarTo' => ';',
+    ),
+    '︕' => array(
+        'codePoint' => 'FE15',
+        'desc' => 'PRESENTATION FORM FOR VERTICAL EXCLAMATION MARK',
+        'similarTo' => '!',
+    ),
+    '︖' => array(
+        'codePoint' => 'FE16',
+        'desc' => 'PRESENTATION FORM FOR VERTICAL QUESTION MARK',
+        'similarTo' => '?',
+    ),
     '︰' => array(
         'codePoint' => 'FE30',
         'desc' => 'PRESENTATION FORM FOR VERTICAL TWO DOT LEADER',
         'similarTo' => ':',
+    ),
+    '︱' => array(
+        'codePoint' => 'FE31',
+        'desc' => 'PRESENTATION FORM FOR VERTICAL EM DASH',
+        'similarTo' => 'l',
+    ),
+    '︿' => array(
+        'codePoint' => 'FE3F',
+        'desc' => 'PRESENTATION FORM FOR VERTICAL LEFT ANGLE BRACKET',
+        'similarTo' => '^',
     ),
     '﹍' => array(
         'codePoint' => 'FE4D',
@@ -3082,15 +3582,125 @@ return array(
         'desc' => 'WAVY LOW LINE',
         'similarTo' => '_',
     ),
+    '﹐' => array(
+        'codePoint' => 'FE50',
+        'desc' => 'SMALL COMMA',
+        'similarTo' => ',',
+    ),
+    '﹒' => array(
+        'codePoint' => 'FE52',
+        'desc' => 'SMALL FULL STOP',
+        'similarTo' => '.',
+    ),
+    '﹔' => array(
+        'codePoint' => 'FE54',
+        'desc' => 'SMALL SEMICOLON',
+        'similarTo' => ';',
+    ),
+    '﹕' => array(
+        'codePoint' => 'FE55',
+        'desc' => 'SMALL COLON',
+        'similarTo' => ':',
+    ),
+    '﹖' => array(
+        'codePoint' => 'FE56',
+        'desc' => 'SMALL QUESTION MARK',
+        'similarTo' => '?',
+    ),
+    '﹗' => array(
+        'codePoint' => 'FE57',
+        'desc' => 'SMALL EXCLAMATION MARK',
+        'similarTo' => '!',
+    ),
     '﹘' => array(
         'codePoint' => 'FE58',
         'desc' => 'SMALL EM DASH',
         'similarTo' => '-',
     ),
+    '﹙' => array(
+        'codePoint' => 'FE59',
+        'desc' => 'SMALL LEFT PARENTHESIS',
+        'similarTo' => '(',
+    ),
+    '﹚' => array(
+        'codePoint' => 'FE5A',
+        'desc' => ') SMALL RIGHT PARENTHESIS',
+        'similarTo' => ')',
+    ),
+    '﹛' => array(
+        'codePoint' => 'FE5B',
+        'desc' => 'SMALL LEFT CURLY BRACKET',
+        'similarTo' => '{',
+    ),
+    '﹜' => array(
+        'codePoint' => 'FE5C',
+        'desc' => 'SMALL RIGHT CURLY BRACKET',
+        'similarTo' => '}',
+    ),
+    '﹝' => array(
+        'codePoint' => 'FE5D',
+        'desc' => 'SMALL LEFT TORTOISE SHELL BRACKET',
+        'similarTo' => '(',
+    ),
+    '﹞' => array(
+        'codePoint' => 'FE5E',
+        'desc' => ') SMALL RIGHT TORTOISE SHELL BRACKET',
+        'similarTo' => ')',
+    ),
+    '﹟' => array(
+        'codePoint' => 'FE5F',
+        'desc' => 'SMALL NUMBER SIGN',
+        'similarTo' => '#',
+    ),
+    '﹠' => array(
+        'codePoint' => 'FE60',
+        'desc' => 'SMALL AMPERSAND',
+        'similarTo' => '&',
+    ),
+    '﹡' => array(
+        'codePoint' => 'FE61',
+        'desc' => 'SMALL ASTERISK',
+        'similarTo' => '*',
+    ),
+    '﹢' => array(
+        'codePoint' => 'FE62',
+        'desc' => 'SMALL PLUS SIGN',
+        'similarTo' => '+',
+    ),
+    '﹣' => array(
+        'codePoint' => 'FE63',
+        'desc' => 'SMALL HYPHEN-MINUS',
+        'similarTo' => '-',
+    ),
+    '﹤' => array(
+        'codePoint' => 'FE64',
+        'desc' => 'SMALL LESS-THAN SIGN',
+        'similarTo' => '<',
+    ),
+    '﹥' => array(
+        'codePoint' => 'FE65',
+        'desc' => 'SMALL GREATER-THAN SIGN',
+        'similarTo' => '>',
+    ),
+    '﹦' => array(
+        'codePoint' => 'FE66',
+        'desc' => 'SMALL EQUALS SIGN',
+        'similarTo' => '=',
+    ),
     '﹨' => array(
         'codePoint' => 'FE68',
         'desc' => 'SMALL REVERSE SOLIDUS',
         'similarTo' => '\\',
+    ),
+    '﹩' => array(
+        'codePoint' => 'FE69',
+        'desc' => 'SMALL DOLLAR SIGN',
+        'similarTo' => '$',
+    ),
+    '﹫' => array(
+        'codePoint' => 'FE6B',
+        'desc' => 'SMALL COMMERCIAL AT',
+        'similarTo' => '@',
     ),
     'ﺍ' => array(
         'codePoint' => 'FE8D',
@@ -3134,15 +3744,145 @@ return array(
         'desc' => 'FULLWIDTH EXCLAMATION MARK',
         'similarTo' => '!',
     ),
+    '＃' => array(
+        'codePoint' => 'FF03',
+        'desc' => 'FULLWIDTH NUMBER SIGN',
+        'similarTo' => '#',
+    ),
+    '＄' => array(
+        'codePoint' => 'FF04',
+        'desc' => 'FULLWIDTH DOLLAR SIGN',
+        'similarTo' => '$',
+    ),
+    '＆' => array(
+        'codePoint' => 'FF06',
+        'desc' => 'FULLWIDTH AMPERSAND',
+        'similarTo' => '&',
+    ),
     '＇' => array(
         'codePoint' => 'FF07',
         'desc' => 'FULLWIDTH APOSTROPHE',
         'similarTo' => '\'',
     ),
+    '（' => array(
+        'codePoint' => 'FF08',
+        'desc' => 'FULLWIDTH LEFT PARENTHESIS',
+        'similarTo' => '(',
+    ),
+    '）' => array(
+        'codePoint' => 'FF09',
+        'desc' => ') FULLWIDTH RIGHT PARENTHESIS',
+        'similarTo' => ')',
+    ),
+    '＊' => array(
+        'codePoint' => 'FF0A',
+        'desc' => 'FULLWIDTH ASTERISK',
+        'similarTo' => '*',
+    ),
+    '＋' => array(
+        'codePoint' => 'FF0B',
+        'desc' => 'FULLWIDTH PLUS SIGN',
+        'similarTo' => '+',
+    ),
+    '，' => array(
+        'codePoint' => 'FF0C',
+        'desc' => 'FULLWIDTH COMMA',
+        'similarTo' => ',',
+    ),
+    '．' => array(
+        'codePoint' => 'FF0E',
+        'desc' => 'FULLWIDTH FULL STOP',
+        'similarTo' => '.',
+    ),
+    '／' => array(
+        'codePoint' => 'FF0F',
+        'desc' => 'FULLWIDTH SOLIDUS',
+        'similarTo' => '/',
+    ),
+    '０' => array(
+        'codePoint' => 'FF10',
+        'desc' => 'FULLWIDTH DIGIT ZERO',
+        'similarTo' => 'O',
+    ),
+    '１' => array(
+        'codePoint' => 'FF11',
+        'desc' => 'FULLWIDTH DIGIT ONE',
+        'similarTo' => 'l',
+    ),
+    '２' => array(
+        'codePoint' => 'FF12',
+        'desc' => 'FULLWIDTH DIGIT TWO',
+        'similarTo' => '2',
+    ),
+    '３' => array(
+        'codePoint' => 'FF13',
+        'desc' => 'FULLWIDTH DIGIT THREE',
+        'similarTo' => '3',
+    ),
+    '４' => array(
+        'codePoint' => 'FF14',
+        'desc' => 'FULLWIDTH DIGIT FOUR',
+        'similarTo' => '4',
+    ),
+    '５' => array(
+        'codePoint' => 'FF15',
+        'desc' => 'FULLWIDTH DIGIT FIVE',
+        'similarTo' => '5',
+    ),
+    '６' => array(
+        'codePoint' => 'FF16',
+        'desc' => 'FULLWIDTH DIGIT SIX',
+        'similarTo' => '6',
+    ),
+    '７' => array(
+        'codePoint' => 'FF17',
+        'desc' => 'FULLWIDTH DIGIT SEVEN',
+        'similarTo' => '7',
+    ),
+    '８' => array(
+        'codePoint' => 'FF18',
+        'desc' => 'FULLWIDTH DIGIT EIGHT',
+        'similarTo' => '8',
+    ),
+    '９' => array(
+        'codePoint' => 'FF19',
+        'desc' => 'FULLWIDTH DIGIT NINE',
+        'similarTo' => '9',
+    ),
     '：' => array(
         'codePoint' => 'FF1A',
         'desc' => 'FULLWIDTH COLON',
         'similarTo' => ':',
+    ),
+    '；' => array(
+        'codePoint' => 'FF1B',
+        'desc' => 'FULLWIDTH SEMICOLON',
+        'similarTo' => ';',
+    ),
+    '＜' => array(
+        'codePoint' => 'FF1C',
+        'desc' => 'FULLWIDTH LESS-THAN SIGN',
+        'similarTo' => '<',
+    ),
+    '＝' => array(
+        'codePoint' => 'FF1D',
+        'desc' => 'FULLWIDTH EQUALS SIGN',
+        'similarTo' => '=',
+    ),
+    '＞' => array(
+        'codePoint' => 'FF1E',
+        'desc' => 'FULLWIDTH GREATER-THAN SIGN',
+        'similarTo' => '>',
+    ),
+    '？' => array(
+        'codePoint' => 'FF1F',
+        'desc' => 'FULLWIDTH QUESTION MARK',
+        'similarTo' => '?',
+    ),
+    '＠' => array(
+        'codePoint' => 'FF20',
+        'desc' => 'FULLWIDTH COMMERCIAL AT',
+        'similarTo' => '@',
     ),
     'Ａ' => array(
         'codePoint' => 'FF21',
@@ -3159,10 +3899,25 @@ return array(
         'desc' => 'FULLWIDTH LATIN CAPITAL LETTER C',
         'similarTo' => 'C',
     ),
+    'Ｄ' => array(
+        'codePoint' => 'FF24',
+        'desc' => 'FULLWIDTH LATIN CAPITAL LETTER D',
+        'similarTo' => 'D',
+    ),
     'Ｅ' => array(
         'codePoint' => 'FF25',
         'desc' => 'FULLWIDTH LATIN CAPITAL LETTER E',
         'similarTo' => 'E',
+    ),
+    'Ｆ' => array(
+        'codePoint' => 'FF26',
+        'desc' => 'FULLWIDTH LATIN CAPITAL LETTER F',
+        'similarTo' => 'F',
+    ),
+    'Ｇ' => array(
+        'codePoint' => 'FF27',
+        'desc' => 'FULLWIDTH LATIN CAPITAL LETTER G',
+        'similarTo' => 'G',
     ),
     'Ｈ' => array(
         'codePoint' => 'FF28',
@@ -3184,6 +3939,11 @@ return array(
         'desc' => 'FULLWIDTH LATIN CAPITAL LETTER K',
         'similarTo' => 'K',
     ),
+    'Ｌ' => array(
+        'codePoint' => 'FF2C',
+        'desc' => 'FULLWIDTH LATIN CAPITAL LETTER L',
+        'similarTo' => 'L',
+    ),
     'Ｍ' => array(
         'codePoint' => 'FF2D',
         'desc' => 'FULLWIDTH LATIN CAPITAL LETTER M',
@@ -3204,6 +3964,16 @@ return array(
         'desc' => 'FULLWIDTH LATIN CAPITAL LETTER P',
         'similarTo' => 'P',
     ),
+    'Ｑ' => array(
+        'codePoint' => 'FF31',
+        'desc' => 'FULLWIDTH LATIN CAPITAL LETTER Q',
+        'similarTo' => 'Q',
+    ),
+    'Ｒ' => array(
+        'codePoint' => 'FF32',
+        'desc' => 'FULLWIDTH LATIN CAPITAL LETTER R',
+        'similarTo' => 'R',
+    ),
     'Ｓ' => array(
         'codePoint' => 'FF33',
         'desc' => 'FULLWIDTH LATIN CAPITAL LETTER S',
@@ -3213,6 +3983,21 @@ return array(
         'codePoint' => 'FF34',
         'desc' => 'FULLWIDTH LATIN CAPITAL LETTER T',
         'similarTo' => 'T',
+    ),
+    'Ｕ' => array(
+        'codePoint' => 'FF35',
+        'desc' => 'FULLWIDTH LATIN CAPITAL LETTER U',
+        'similarTo' => 'U',
+    ),
+    'Ｖ' => array(
+        'codePoint' => 'FF36',
+        'desc' => 'FULLWIDTH LATIN CAPITAL LETTER V',
+        'similarTo' => 'V',
+    ),
+    'Ｗ' => array(
+        'codePoint' => 'FF37',
+        'desc' => 'FULLWIDTH LATIN CAPITAL LETTER W',
+        'similarTo' => 'W',
     ),
     'Ｘ' => array(
         'codePoint' => 'FF38',
@@ -3232,7 +4017,7 @@ return array(
     '［' => array(
         'codePoint' => 'FF3B',
         'desc' => 'FULLWIDTH LEFT SQUARE BRACKET',
-        'similarTo' => '(',
+        'similarTo' => '[',
     ),
     '＼' => array(
         'codePoint' => 'FF3C',
@@ -3241,8 +4026,18 @@ return array(
     ),
     '］' => array(
         'codePoint' => 'FF3D',
-        'desc' => ') FULLWIDTH RIGHT SQUARE BRACKET',
-        'similarTo' => ')',
+        'desc' => 'FULLWIDTH RIGHT SQUARE BRACKET',
+        'similarTo' => ']',
+    ),
+    '＾' => array(
+        'codePoint' => 'FF3E',
+        'desc' => 'FULLWIDTH CIRCUMFLEX ACCENT',
+        'similarTo' => '^',
+    ),
+    '＿' => array(
+        'codePoint' => 'FF3F',
+        'desc' => 'FULLWIDTH LOW LINE',
+        'similarTo' => '_',
     ),
     '｀' => array(
         'codePoint' => 'FF40',
@@ -3254,15 +4049,30 @@ return array(
         'desc' => 'FULLWIDTH LATIN SMALL LETTER A',
         'similarTo' => 'a',
     ),
+    'ｂ' => array(
+        'codePoint' => 'FF42',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER B',
+        'similarTo' => 'b',
+    ),
     'ｃ' => array(
         'codePoint' => 'FF43',
         'desc' => 'FULLWIDTH LATIN SMALL LETTER C',
         'similarTo' => 'c',
     ),
+    'ｄ' => array(
+        'codePoint' => 'FF44',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER D',
+        'similarTo' => 'd',
+    ),
     'ｅ' => array(
         'codePoint' => 'FF45',
         'desc' => 'FULLWIDTH LATIN SMALL LETTER E',
         'similarTo' => 'e',
+    ),
+    'ｆ' => array(
+        'codePoint' => 'FF46',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER F',
+        'similarTo' => 'f',
     ),
     'ｇ' => array(
         'codePoint' => 'FF47',
@@ -3284,10 +4094,20 @@ return array(
         'desc' => 'FULLWIDTH LATIN SMALL LETTER J',
         'similarTo' => 'j',
     ),
+    'ｋ' => array(
+        'codePoint' => 'FF4B',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER K',
+        'similarTo' => 'k',
+    ),
     'ｌ' => array(
         'codePoint' => 'FF4C',
         'desc' => 'FULLWIDTH LATIN SMALL LETTER L',
         'similarTo' => 'l',
+    ),
+    'ｎ' => array(
+        'codePoint' => 'FF4E',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER N',
+        'similarTo' => 'n',
     ),
     'ｏ' => array(
         'codePoint' => 'FF4F',
@@ -3299,15 +4119,40 @@ return array(
         'desc' => 'FULLWIDTH LATIN SMALL LETTER P',
         'similarTo' => 'p',
     ),
+    'ｑ' => array(
+        'codePoint' => 'FF51',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER Q',
+        'similarTo' => 'q',
+    ),
+    'ｒ' => array(
+        'codePoint' => 'FF52',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER R',
+        'similarTo' => 'r',
+    ),
     'ｓ' => array(
         'codePoint' => 'FF53',
         'desc' => 'FULLWIDTH LATIN SMALL LETTER S',
         'similarTo' => 's',
     ),
+    'ｔ' => array(
+        'codePoint' => 'FF54',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER T',
+        'similarTo' => 't',
+    ),
+    'ｕ' => array(
+        'codePoint' => 'FF55',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER U',
+        'similarTo' => 'u',
+    ),
     'ｖ' => array(
         'codePoint' => 'FF56',
         'desc' => 'FULLWIDTH LATIN SMALL LETTER V',
         'similarTo' => 'v',
+    ),
+    'ｗ' => array(
+        'codePoint' => 'FF57',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER W',
+        'similarTo' => 'w',
     ),
     'ｘ' => array(
         'codePoint' => 'FF58',
@@ -3319,6 +4164,41 @@ return array(
         'desc' => 'FULLWIDTH LATIN SMALL LETTER Y',
         'similarTo' => 'y',
     ),
+    'ｚ' => array(
+        'codePoint' => 'FF5A',
+        'desc' => 'FULLWIDTH LATIN SMALL LETTER Z',
+        'similarTo' => 'z',
+    ),
+    '｛' => array(
+        'codePoint' => 'FF5B',
+        'desc' => 'FULLWIDTH LEFT CURLY BRACKET',
+        'similarTo' => '{',
+    ),
+    '｜' => array(
+        'codePoint' => 'FF5C',
+        'desc' => 'FULLWIDTH VERTICAL LINE',
+        'similarTo' => 'l',
+    ),
+    '｝' => array(
+        'codePoint' => 'FF5D',
+        'desc' => 'FULLWIDTH RIGHT CURLY BRACKET',
+        'similarTo' => '}',
+    ),
+    '～' => array(
+        'codePoint' => 'FF5E',
+        'desc' => 'FULLWIDTH TILDE',
+        'similarTo' => '~',
+    ),
+    'ﾉ' => array(
+        'codePoint' => 'FF89',
+        'desc' => 'HALFWIDTH KATAKANA LETTER NO',
+        'similarTo' => '/',
+    ),
+    'ﾷ' => array(
+        'codePoint' => 'FFB7',
+        'desc' => 'HALFWIDTH HANGUL LETTER IEUNG',
+        'similarTo' => 'o',
+    ),
     '￨' => array(
         'codePoint' => 'FFE8',
         'desc' => 'HALFWIDTH FORMS LIGHT VERTICAL',
@@ -3327,6 +4207,41 @@ return array(
     '�' => array(
         'codePoint' => 'FFFD',
         'desc' => 'Replacement Character',
+    ),
+    '𐅀' => array(
+        'codePoint' => '10140',
+        'desc' => ') GREEK ACROPHONIC ATTIC ONE QUARTER',
+        'similarTo' => ')',
+    ),
+    '𐅁' => array(
+        'codePoint' => '10141',
+        'desc' => 'GREEK ACROPHONIC ATTIC ONE HALF',
+        'similarTo' => '(',
+    ),
+    '𐅛' => array(
+        'codePoint' => '1015B',
+        'desc' => 'GREEK ACROPHONIC EPIDAUREAN TWO',
+        'similarTo' => ':',
+    ),
+    '𐅾' => array(
+        'codePoint' => '1017E',
+        'desc' => 'GREEK THREE OBOLS SIGN',
+        'similarTo' => 'f',
+    ),
+    '𐆋' => array(
+        'codePoint' => '1018B',
+        'desc' => 'GREEK ONE QUARTER SIGN',
+        'similarTo' => 'd',
+    ),
+    '𐆐' => array(
+        'codePoint' => '10190',
+        'desc' => 'ROMAN SEXTANS SIGN',
+        'similarTo' => '=',
+    ),
+    '𐆑' => array(
+        'codePoint' => '10191',
+        'desc' => 'ROMAN UNCIA SIGN',
+        'similarTo' => '-',
     ),
     '𐊂' => array(
         'codePoint' => '10282',
@@ -3448,6 +4363,11 @@ return array(
         'desc' => 'OLD ITALIC LETTER I',
         'similarTo' => 'l',
     ),
+    '𐌏' => array(
+        'codePoint' => '1030F',
+        'desc' => 'OLD ITALIC LETTER O',
+        'similarTo' => 'O',
+    ),
     '𐌑' => array(
         'codePoint' => '10311',
         'desc' => 'OLD ITALIC LETTER SHE',
@@ -3468,6 +4388,11 @@ return array(
         'desc' => 'OLD ITALIC LETTER EF',
         'similarTo' => '8',
     ),
+    '𐌜' => array(
+        'codePoint' => '1031C',
+        'desc' => 'OLD ITALIC LETTER CHE',
+        'similarTo' => 'b',
+    ),
     '𐌟' => array(
         'codePoint' => '1031F',
         'desc' => 'OLD ITALIC LETTER ESS',
@@ -3482,6 +4407,11 @@ return array(
         'codePoint' => '10322',
         'desc' => 'OLD ITALIC NUMERAL TEN',
         'similarTo' => 'X',
+    ),
+    '𐌭' => array(
+        'codePoint' => '1032D',
+        'desc' => 'OLD ITALIC LETTER YE',
+        'similarTo' => '<',
     ),
     '𐐄' => array(
         'codePoint' => '10404',
@@ -3548,6 +4478,16 @@ return array(
         'desc' => 'OSAGE SMALL LETTER U',
         'similarTo' => 'u',
     ),
+    '𐔇' => array(
+        'codePoint' => '10507',
+        'desc' => 'ELBASAN LETTER EI',
+        'similarTo' => 'Z',
+    ),
+    '𐔎' => array(
+        'codePoint' => '1050E',
+        'desc' => 'ELBASAN LETTER JE',
+        'similarTo' => 'l',
+    ),
     '𐔓' => array(
         'codePoint' => '10513',
         'desc' => 'ELBASAN LETTER NE',
@@ -3563,9 +4503,9 @@ return array(
         'desc' => 'ELBASAN LETTER QE',
         'similarTo' => 'K',
     ),
-    '𐔜' => array(
-        'codePoint' => '1051C',
-        'desc' => 'ELBASAN LETTER SHE',
+    '𐔛' => array(
+        'codePoint' => '1051B',
+        'desc' => 'ELBASAN LETTER SE',
         'similarTo' => 'C',
     ),
     '𐔝' => array(
@@ -3588,15 +4528,185 @@ return array(
         'desc' => 'ELBASAN LETTER KHE',
         'similarTo' => 'X',
     ),
+    '𐤦' => array(
+        'codePoint' => '10926',
+        'desc' => 'LYDIAN LETTER I',
+        'similarTo' => 'l',
+    ),
+    '𐤬' => array(
+        'codePoint' => '1092C',
+        'desc' => 'LYDIAN LETTER O',
+        'similarTo' => 'o',
+    ),
     '𐩐' => array(
         'codePoint' => '10A50',
         'desc' => 'KHAROSHTHI PUNCTUATION DOT',
         'similarTo' => '.',
     ),
+    '𐫵' => array(
+        'codePoint' => '10AF5',
+        'desc' => 'MANICHAEAN PUNCTUATION TWO DOTS',
+        'similarTo' => ':',
+    ),
+    '𐰓' => array(
+        'codePoint' => '10C13',
+        'desc' => 'OLD TURKIC LETTER ORKHON AED',
+        'similarTo' => 'X',
+    ),
+    '𐰗' => array(
+        'codePoint' => '10C17',
+        'desc' => 'OLD TURKIC LETTER YENISEI AY',
+        'similarTo' => 'O',
+    ),
+    '𐰟' => array(
+        'codePoint' => '10C1F',
+        'desc' => 'OLD TURKIC LETTER YENISEI AL',
+        'similarTo' => 'V',
+    ),
+    '𐰠' => array(
+        'codePoint' => '10C20',
+        'desc' => 'OLD TURKIC LETTER ORKHON AEL',
+        'similarTo' => 'Y',
+    ),
+    '𐰡' => array(
+        'codePoint' => '10C21',
+        'desc' => 'OLD TURKIC LETTER ORKHON ELT',
+        'similarTo' => 'M',
+    ),
+    '𐰾' => array(
+        'codePoint' => '10C3E',
+        'desc' => 'OLD TURKIC LETTER ORKHON AES',
+        'similarTo' => 'l',
+    ),
+    '𐲂' => array(
+        'codePoint' => '10C82',
+        'desc' => 'OLD HUNGARIAN CAPITAL LETTER EB',
+        'similarTo' => 'X',
+    ),
+    '𐲥' => array(
+        'codePoint' => '10CA5',
+        'desc' => 'OLD HUNGARIAN CAPITAL LETTER ESZ',
+        'similarTo' => 'l',
+    ),
+    '𐳂' => array(
+        'codePoint' => '10CC2',
+        'desc' => 'OLD HUNGARIAN SMALL LETTER EB',
+        'similarTo' => 'x',
+    ),
+    '𐳺' => array(
+        'codePoint' => '10CFA',
+        'desc' => 'OLD HUNGARIAN NUMBER ONE',
+        'similarTo' => 'l',
+    ),
+    '𐳼' => array(
+        'codePoint' => '10CFC',
+        'desc' => 'OLD HUNGARIAN NUMBER TEN',
+        'similarTo' => 'X',
+    ),
+    '𐴇' => array(
+        'codePoint' => '10D07',
+        'desc' => 'HANIFI ROHINGYA LETTER HA',
+        'similarTo' => 'o',
+    ),
+    '𑀂' => array(
+        'codePoint' => '11002',
+        'desc' => 'BRAHMI SIGN VISARGA',
+        'similarTo' => ':',
+    ),
+    '𑁇' => array(
+        'codePoint' => '11047',
+        'desc' => 'BRAHMI DANDA',
+        'similarTo' => 'l',
+    ),
+    '𑁓' => array(
+        'codePoint' => '11053',
+        'desc' => 'BRAHMI NUMBER TWO',
+        'similarTo' => '=',
+    ),
+    '𑁕' => array(
+        'codePoint' => '11055',
+        'desc' => 'BRAHMI NUMBER FOUR',
+        'similarTo' => '+',
+    ),
+    '𑂂' => array(
+        'codePoint' => '11082',
+        'desc' => 'KAITHI SIGN VISARGA',
+        'similarTo' => ':',
+    ),
+    '𑃀' => array(
+        'codePoint' => '110C0',
+        'desc' => 'KAITHI DANDA',
+        'similarTo' => 'l',
+    ),
+    '𑄤' => array(
+        'codePoint' => '11124',
+        'desc' => 'CHAKMA LETTER WAA',
+        'similarTo' => 'o',
+    ),
+    '𑅁' => array(
+        'codePoint' => '11141',
+        'desc' => 'CHAKMA DANDA',
+        'similarTo' => 'l',
+    ),
+    '𑆂' => array(
+        'codePoint' => '11182',
+        'desc' => 'SHARADA SIGN VISARGA',
+        'similarTo' => ':',
+    ),
+    '𑇅' => array(
+        'codePoint' => '111C5',
+        'desc' => 'SHARADA DANDA',
+        'similarTo' => 'l',
+    ),
+    '𑈺' => array(
+        'codePoint' => '1123A',
+        'desc' => 'KHOJKI WORD SEPARATOR',
+        'similarTo' => ':',
+    ),
+    '𑌂' => array(
+        'codePoint' => '11302',
+        'desc' => 'GRANTHA SIGN ANUSVARA',
+        'similarTo' => 'o',
+    ),
+    '𑏔' => array(
+        'codePoint' => '113D4',
+        'desc' => 'TULU-TIGALARI DANDA',
+        'similarTo' => 'l',
+    ),
+    '𑑅' => array(
+        'codePoint' => '11445',
+        'desc' => 'NEWA SIGN VISARGA',
+        'similarTo' => '8',
+    ),
+    '𑑋' => array(
+        'codePoint' => '1144B',
+        'desc' => 'NEWA DANDA',
+        'similarTo' => 'l',
+    ),
     '𑓐' => array(
         'codePoint' => '114D0',
         'desc' => 'TIRHUTA DIGIT ZERO',
         'similarTo' => 'o',
+    ),
+    '𑖾' => array(
+        'codePoint' => '115BE',
+        'desc' => 'SIDDHAM SIGN VISARGA',
+        'similarTo' => ':',
+    ),
+    '𑗅' => array(
+        'codePoint' => '115C5',
+        'desc' => 'SIDDHAM SEPARATOR BAR',
+        'similarTo' => 'l',
+    ),
+    '𑙁' => array(
+        'codePoint' => '11641',
+        'desc' => 'MODI DANDA',
+        'similarTo' => 'l',
+    ),
+    '𑚬' => array(
+        'codePoint' => '116AC',
+        'desc' => 'TAKRI SIGN VISARGA',
+        'similarTo' => ':',
     ),
     '𑜆' => array(
         'codePoint' => '11706',
@@ -3617,6 +4727,11 @@ return array(
         'codePoint' => '1170F',
         'desc' => 'AHOM LETTER SA',
         'similarTo' => 'w',
+    ),
+    '𑠸' => array(
+        'codePoint' => '11838',
+        'desc' => 'DOGRA SIGN VISARGA',
+        'similarTo' => ':',
     ),
     '𑢠' => array(
         'codePoint' => '118A0',
@@ -3711,7 +4826,7 @@ return array(
     '𑣄' => array(
         'codePoint' => '118C4',
         'desc' => 'WARANG CITI SMALL LETTER YA',
-        'similarTo' => 'z',
+        'similarTo' => 'y',
     ),
     '𑣆' => array(
         'codePoint' => '118C6',
@@ -3793,6 +4908,21 @@ return array(
         'desc' => 'WARANG CITI NUMBER NINETY',
         'similarTo' => 'C',
     ),
+    '𑪼' => array(
+        'codePoint' => '11ABC',
+        'desc' => 'CANADIAN SYLLABICS SPE',
+        'similarTo' => 'Z',
+    ),
+    '𑪾' => array(
+        'codePoint' => '11ABE',
+        'desc' => 'CANADIAN SYLLABICS SPO',
+        'similarTo' => 'N',
+    ),
+    '𑱁' => array(
+        'codePoint' => '11C41',
+        'desc' => 'BHAIKSUKI DANDA',
+        'similarTo' => 'l',
+    ),
     '𑷙' => array(
         'codePoint' => '11DD9',
         'desc' => 'TOLONG SIKI SIGN SELA',
@@ -3812,6 +4942,61 @@ return array(
         'codePoint' => '11DE1',
         'desc' => 'TOLONG SIKI DIGIT ONE',
         'similarTo' => 'l',
+    ),
+    '𔗁' => array(
+        'codePoint' => '145C1',
+        'desc' => 'ANATOLIAN HIEROGLYPH A397',
+        'similarTo' => '_',
+    ),
+    '𖡩' => array(
+        'codePoint' => '16869',
+        'desc' => 'BAMUM LETTER PHASE-B SHET NJAQ',
+        'similarTo' => '+',
+    ),
+    '𖧁' => array(
+        'codePoint' => '169C1',
+        'desc' => 'BAMUM LETTER PHASE-E NZUQ',
+        'similarTo' => '9',
+    ),
+    '𖧾' => array(
+        'codePoint' => '169FE',
+        'desc' => 'BAMUM LETTER PHASE-E KI',
+        'similarTo' => '8',
+    ),
+    '𖨙' => array(
+        'codePoint' => '16A19',
+        'desc' => 'BAMUM LETTER PHASE-F NU',
+        'similarTo' => 'r',
+    ),
+    '𖫖' => array(
+        'codePoint' => '16AD6',
+        'desc' => 'BASSA VAH LETTER GAH',
+        'similarTo' => 'S',
+    ),
+    '𖫩' => array(
+        'codePoint' => '16AE9',
+        'desc' => 'BASSA VAH LETTER OO',
+        'similarTo' => 'O',
+    ),
+    '𖫬' => array(
+        'codePoint' => '16AEC',
+        'desc' => 'BASSA VAH LETTER E',
+        'similarTo' => '<',
+    ),
+    '𖵣' => array(
+        'codePoint' => '16D63',
+        'desc' => 'KIRAT RAI VOWEL SIGN AA',
+        'similarTo' => 'l',
+    ),
+    '𖺂' => array(
+        'codePoint' => '16E82',
+        'desc' => 'MEDEFAIDRIN DIGIT TWO',
+        'similarTo' => '4',
+    ),
+    '𖺊' => array(
+        'codePoint' => '16E8A',
+        'desc' => 'MEDEFAIDRIN NUMBER TEN',
+        'similarTo' => '7',
     ),
     '𖺪' => array(
         'codePoint' => '16EAA',
@@ -3887,6 +5072,11 @@ return array(
         'codePoint' => '16F52',
         'desc' => 'MIAO SIGN REFORMED VOICING',
         'similarTo' => '\'',
+    ),
+    '𖽓' => array(
+        'codePoint' => '16F53',
+        'desc' => 'MIAO SIGN REFORMED ASPIRATION',
+        'similarTo' => ',',
     ),
     '𜳖' => array(
         'codePoint' => '1CCD6',
@@ -4068,20 +5258,55 @@ return array(
         'desc' => 'OUTLINED DIGIT NINE',
         'similarTo' => '9',
     ),
+    '𜻼' => array(
+        'codePoint' => '1CEFC',
+        'desc' => 'ANGLE OPENING UP',
+        'similarTo' => 'V',
+    ),
+    '𝄀' => array(
+        'codePoint' => '1D100',
+        'desc' => 'MUSICAL SYMBOL SINGLE BARLINE',
+        'similarTo' => 'l',
+    ),
+    '𝄈' => array(
+        'codePoint' => '1D108',
+        'desc' => 'MUSICAL SYMBOL REPEAT DOTS',
+        'similarTo' => ':',
+    ),
     '𝄔' => array(
         'codePoint' => '1D114',
         'desc' => 'MUSICAL SYMBOL BRACE',
         'similarTo' => '{',
+    ),
+    '𝄴' => array(
+        'codePoint' => '1D134',
+        'desc' => 'MUSICAL SYMBOL COMMON TIME',
+        'similarTo' => 'c',
     ),
     '𝅭' => array(
         'codePoint' => '1D16D',
         'desc' => 'MUSICAL SYMBOL COMBINING AUGMENTATION DOT',
         'similarTo' => '.',
     ),
+    '𝇾' => array(
+        'codePoint' => '1D1FE',
+        'desc' => 'MUSICAL SYMBOL DIGIT SEVEN WITH LOW STROKE',
+        'similarTo' => '7',
+    ),
     '𝈆' => array(
         'codePoint' => '1D206',
         'desc' => 'GREEK VOCAL NOTATION SYMBOL-7',
         'similarTo' => '3',
+    ),
+    '𝈇' => array(
+        'codePoint' => '1D207',
+        'desc' => 'GREEK VOCAL NOTATION SYMBOL-8',
+        'similarTo' => 'b',
+    ),
+    '𝈌' => array(
+        'codePoint' => '1D20C',
+        'desc' => 'GREEK VOCAL NOTATION SYMBOL-13',
+        'similarTo' => 'W',
     ),
     '𝈍' => array(
         'codePoint' => '1D20D',
@@ -4132,6 +5357,16 @@ return array(
         'codePoint' => '1D23B',
         'desc' => 'GREEK INSTRUMENTAL NOTATION SYMBOL-48',
         'similarTo' => '\\',
+    ),
+    '𝍳' => array(
+        'codePoint' => '1D373',
+        'desc' => 'IDEOGRAPHIC TALLY MARK TWO',
+        'similarTo' => 'T',
+    ),
+    '𝍷' => array(
+        'codePoint' => '1D377',
+        'desc' => 'TALLY MARK ONE',
+        'similarTo' => 'l',
     ),
     '𝐀' => array(
         'codePoint' => '1D400',
@@ -7333,6 +8568,11 @@ return array(
         'desc' => 'MATHEMATICAL ITALIC SMALL DOTLESS I',
         'similarTo' => 'i',
     ),
+    '𝚥' => array(
+        'codePoint' => '1D6A5',
+        'desc' => 'MATHEMATICAL ITALIC SMALL DOTLESS J',
+        'similarTo' => 'j',
+    ),
     '𝚨' => array(
         'codePoint' => '1D6A8',
         'desc' => 'MATHEMATICAL BOLD CAPITAL ALPHA',
@@ -8163,6 +9403,51 @@ return array(
         'desc' => 'MATHEMATICAL MONOSPACE DIGIT NINE',
         'similarTo' => '9',
     ),
+    '𝽚' => array(
+        'codePoint' => '1DF5A',
+        'desc' => 'LATIN SMALL LETTER HALF A',
+        'similarTo' => 'a',
+    ),
+    '𝽪' => array(
+        'codePoint' => '1DF6A',
+        'desc' => 'LATIN CAPITAL LETTER PHONOTYPIC ROUNDTOP A',
+        'similarTo' => 'A',
+    ),
+    '𝽽' => array(
+        'codePoint' => '1DF7D',
+        'desc' => 'LATIN SMALL LETTER U WITH NOTCH AT BOTTOM',
+        'similarTo' => 'w',
+    ),
+    '𝾁' => array(
+        'codePoint' => '1DF81',
+        'desc' => 'LATIN CAPITAL LETTER E WITH BENT TOPBAR',
+        'similarTo' => 'E',
+    ),
+    '𞅀' => array(
+        'codePoint' => '1E140',
+        'desc' => 'NYIAKENG PUACHUE HMONG DIGIT ZERO',
+        'similarTo' => 'O',
+    ),
+    '𞅁' => array(
+        'codePoint' => '1E141',
+        'desc' => 'NYIAKENG PUACHUE HMONG DIGIT ONE',
+        'similarTo' => 'l',
+    ),
+    '𞅅' => array(
+        'codePoint' => '1E145',
+        'desc' => 'NYIAKENG PUACHUE HMONG DIGIT FIVE',
+        'similarTo' => 'V',
+    ),
+    '𞋰' => array(
+        'codePoint' => '1E2F0',
+        'desc' => 'WANCHO DIGIT ZERO',
+        'similarTo' => 'O',
+    ),
+    '𞋲' => array(
+        'codePoint' => '1E2F2',
+        'desc' => 'WANCHO DIGIT TWO',
+        'similarTo' => '9',
+    ),
     '𞛩' => array(
         'codePoint' => '1E6E9',
         'desc' => 'TAI YO LETTER IA',
@@ -8178,6 +9463,21 @@ return array(
         'desc' => 'MENDE KIKAKUI DIGIT FIVE',
         'similarTo' => '8',
     ),
+    '𞥋' => array(
+        'codePoint' => '1E94B',
+        'desc' => 'ADLAM NASALIZATION MARK',
+        'similarTo' => '\'',
+    ),
+    '𞲮' => array(
+        'codePoint' => '1ECAE',
+        'desc' => 'INDIC SIYAQ FRACTION ONE HALF',
+        'similarTo' => '.',
+    ),
+    '𞴁' => array(
+        'codePoint' => '1ED01',
+        'desc' => 'OTTOMAN SIYAQ NUMBER ONE',
+        'similarTo' => 'l',
+    ),
     '𞸀' => array(
         'codePoint' => '1EE00',
         'desc' => 'ARABIC MATHEMATICAL ALEF',
@@ -8186,11 +9486,6 @@ return array(
     '𞸤' => array(
         'codePoint' => '1EE24',
         'desc' => 'ARABIC MATHEMATICAL INITIAL HEH',
-        'similarTo' => 'o',
-    ),
-    '𞹤' => array(
-        'codePoint' => '1EE64',
-        'desc' => 'ARABIC MATHEMATICAL STRETCHED HEH',
         'similarTo' => 'o',
     ),
     '𞺀' => array(
@@ -8202,6 +9497,21 @@ return array(
         'codePoint' => '1EE84',
         'desc' => 'ARABIC MATHEMATICAL LOOPED HEH',
         'similarTo' => 'o',
+    ),
+    '🙲' => array(
+        'codePoint' => '1F672',
+        'desc' => 'LIGATURE OPEN ET ORNAMENT',
+        'similarTo' => '&',
+    ),
+    '🙴' => array(
+        'codePoint' => '1F674',
+        'desc' => 'HEAVY AMPERSAND ORNAMENT',
+        'similarTo' => '&',
+    ),
+    '🙵' => array(
+        'codePoint' => '1F675',
+        'desc' => 'SWASH AMPERSAND ORNAMENT',
+        'similarTo' => '&',
     ),
     '🝌' => array(
         'codePoint' => '1F74C',

@@ -4,7 +4,7 @@
  * @package   bdk/backtrace
  * @author    Brad Kent <bkfake-github@yahoo.com>
  * @license   http://opensource.org/licenses/MIT MIT
- * @copyright 2020-2025 Brad Kent
+ * @copyright 2020-2026 Brad Kent
  * @since     v2.2
  * @link      http://www.github.com/bkdotcom/Backtrace
  */

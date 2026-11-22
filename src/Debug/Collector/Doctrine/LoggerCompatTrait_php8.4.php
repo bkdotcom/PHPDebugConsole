@@ -4,7 +4,7 @@
  * @package   bdk/debug
  * @author    Brad Kent <bkfake-github@yahoo.com>
  * @license   http://opensource.org/licenses/MIT MIT
- * @copyright 2024-2025 Brad Kent
+ * @copyright 2024-2026 Brad Kent
  * @since     3.3
  */
 

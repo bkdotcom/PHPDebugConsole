@@ -99,7 +99,7 @@ trait ArrayUtilHelperTrait
             if (\array_key_exists($key, $array2) === false) {
                 $incl = true;
             } elseif (self::isMergeable($value) && self::isMergeable($array2[$key])) {
-                $value = self::diffDeep($value, $array2[$key]);
+                $value = ArrayUtil::diffDeep($value, $array2[$key]);
                 $incl = !empty($value);
             } elseif (\is_int($key)) {
                 // integer key... keep value if not in array2 (or if in array2, but with string key / not a list)
@@ -201,7 +201,7 @@ trait ArrayUtilHelperTrait
                     return;
                 }
                 // both values are arrays... merge em
-                $arrayDef[$key] = static::mergeDeep($arrayDef[$key], $value);
+                $arrayDef[$key] = ArrayUtil::mergeDeep($arrayDef[$key], $value);
             }
         );
         return $arrayDef;

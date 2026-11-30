@@ -51,8 +51,15 @@ class MethodParams
         ),
     );
 
+    private $phpDocParamDefault = array(
+        'desc' => '',
+        'isVariadic' => false,
+        'type' => null,
+    );
+
+
     /** @var array<string,array> */
-    private $phpDocParamsByName = array();
+    private $phpDocParams = array();
 
     /** @var PhpDoc */
     protected $phpDoc;
@@ -104,14 +111,14 @@ class MethodParams
     public function getParams(Abstraction $abs, ReflectionMethod $refMethod, array $phpDoc = array())
     {
         $this->abs = $abs;
-        $this->setPhpDocParamsByName($phpDoc);
+        $this->phpDocParams = $phpDoc['param'];
         $params = $this->getParamsReflection($refMethod);
         /*
             Iterate over params only defined via phpDoc
         */
-        $phpDocCount = \count($this->phpDocParamsByName);
-        for ($i = \count($params); $i < $phpDocCount; $i++) {
-            $phpDocParam = $phpDoc['param'][$i];
+        $phpDocOnlyParams = \array_diff_key($phpDoc['param'], $params);
+        foreach ($phpDocOnlyParams as $phpDocParam) {
+            $phpDocParam = \array_merge($this->phpDocParamDefault, $phpDocParam);
             $params[] = $this->buildValues(array(
                 'defaultValue' => $this->phpDoc->paramValue($phpDocParam, $this->abs['className']),
                 'desc' => $phpDocParam['desc'],
@@ -122,7 +129,7 @@ class MethodParams
             ));
         }
         $this->abs = null;
-        return $params;
+        return \array_values($params);
     }
 
     /**
@@ -158,7 +165,7 @@ class MethodParams
      *
      * @param ReflectionMethod $refMethod ReflectionMethod instance
      *
-     * @return array
+     * @return array<string,array>
      */
     private function getParamsReflection(ReflectionMethod $refMethod)
     {
@@ -170,7 +177,9 @@ class MethodParams
         return $this->abstracter->debug->utility->callSuppressed(function () use ($refMethod) {
             $params = array();
             foreach ($refMethod->getParameters() as $refParameter) {
-                $params[] = $this->getParamReflection($refParameter);
+                $paramInfo = $this->getParamReflection($refParameter);
+                $name = $paramInfo['name'];
+                $params[$name] = $paramInfo;
             }
             return $params;
         });
@@ -232,33 +241,10 @@ class MethodParams
     private function phpDocParam($name)
     {
         return \array_merge(
-            array(
-                'desc' => '',
-                'isVariadic' => false,
-                'type' => null,
-            ),
-            isset($this->phpDocParamsByName[$name])
-                ? $this->phpDocParamsByName[$name]
+            $this->phpDocParamDefault,
+            isset($this->phpDocParams[$name])
+                ? $this->phpDocParams[$name]
                 : array()
         );
-    }
-
-    /**
-     * Set $this->setPhpDocParamsByName
-     *
-     * @param array $phpDoc Method's parsed PhpDoc
-     *
-     * @return void
-     */
-    private function setPhpDocParamsByName(array $phpDoc)
-    {
-        $phpDocParams = isset($phpDoc['param'])
-            ? $phpDoc['param']
-            : array();
-        $phpDocParamsByName = array();
-        foreach ($phpDocParams as $info) {
-            $phpDocParamsByName[$info['name']] = $info;
-        }
-        $this->phpDocParamsByName = $phpDocParamsByName;
     }
 }

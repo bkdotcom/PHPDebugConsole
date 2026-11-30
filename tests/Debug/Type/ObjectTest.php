@@ -30,7 +30,6 @@ use ReflectionObject;
  * @covers \bdk\Debug\Abstraction\Object\Properties
  * @covers \bdk\Debug\Abstraction\Object\PropertiesDom
  * @covers \bdk\Debug\Abstraction\Object\PropertiesInstance
- * @covers \bdk\Debug\Abstraction\Object\PropertiesPhpDoc
  * @covers \bdk\Debug\Abstraction\Object\Subscriber
  * @covers \bdk\Debug\Abstraction\Type
  * @covers \bdk\Debug\Dump\AbstractValue

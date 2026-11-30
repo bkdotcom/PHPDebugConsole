@@ -63,7 +63,8 @@ class ShortcodesTest extends DebugTestFramework
         $phpDoc['since'] = [
             array('desc' => '', 'version' => 2.9),
         ];
-        $params = \preg_replace('/\{\s*(.*?)\s*\}/s', '$1', $phpDoc['param'][0]['desc']);
+        $desc = \bdk\Utility\ArrayUtil::pathGet($phpDoc, 'param.__reset__.desc');
+        $params = \preg_replace('/\{\s*(.*?)\s*\}/s', '$1', $desc);
         $params = \preg_replace('/@type\s+/', '', $params);
 
         self::assertSame(array(

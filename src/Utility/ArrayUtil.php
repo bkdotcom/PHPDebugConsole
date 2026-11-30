@@ -177,7 +177,7 @@ class ArrayUtil
      *   - returned array will be keyed based on the first array
      *
      * @param callable $callback A callable to run for each element
-     * @param array    $...array An array to run thru the callable
+     * @param array    ...$array An array to run thru the callable
      *
      * @return array
      */

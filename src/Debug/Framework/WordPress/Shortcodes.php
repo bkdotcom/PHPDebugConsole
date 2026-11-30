@@ -177,7 +177,8 @@ class Shortcodes extends AbstractComponent implements SubscriberInterface
                 array('desc' => '', 'version' => 2.9),
             ];
         }
-        $params = \preg_replace('/\{\s*(.*?)\s*\}/s', '$1', $phpDoc['param'][0]['desc']);
+        $desc = $this->debug->arrayUtil->pathGet($phpDoc, 'param.__reset__.desc');
+        $params = \preg_replace('/\{\s*(.*?)\s*\}/s', '$1', $desc);
         $params = \preg_replace('/@type\s+/', '', $params);
         return $phpDoc['return']['desc'] . "\n\n"
             . $params . "\n\n"

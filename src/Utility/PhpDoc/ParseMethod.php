@@ -11,7 +11,7 @@
 namespace bdk\Utility\PhpDoc;
 
 /**
- * Parse 'method' tag  (magic methods)
+ * Parse 'method' tag (magic methods)
  *
  * @psalm-import-type TagInfo from \bdk\Utility\PhpDoc
  */

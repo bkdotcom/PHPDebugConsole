@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
  *
  * @covers \bdk\Utility\PhpDoc
  * @covers \bdk\Utility\PhpDoc\Helper
+ * @covers \bdk\Utility\PhpDoc\MethodHelper
  * @covers \bdk\Utility\PhpDoc\ParseMethod
  * @covers \bdk\Utility\PhpDoc\ParseParam
  * @covers \bdk\Utility\PhpDoc\Parsers
@@ -180,6 +181,7 @@ EOD;
                 '\bdk\Test\Utility\Fixture\PhpDocImplements::someMethod()',
                 array(
                     'desc' => 'Tests that self resolves to fully qualified SomeInterface',
+                    'param' => array(),
                     'return' => array(
                         'desc' => '',
                         'type' => 'bdk\Test\Debug\Fixture\SomeInterface',
@@ -191,6 +193,7 @@ EOD;
                 '\bdk\Test\Utility\Fixture\PhpDocImplements::someMethod2()',
                 array(
                     'desc' => '',
+                    'param' => array(),
                     'return' => array(
                         'desc' => '',
                         'type' => 'Ding\\Dang',
@@ -202,6 +205,7 @@ EOD;
                 '\bdk\Test\Utility\Fixture\PhpDocExtends::someMethod3()',
                 array(
                     'desc' => 'PhpDocExtends desc / PhpDocImplements desc',
+                    'param' => array(),
                     'return' => array(
                         'desc' => '',
                         'type' => null,
@@ -213,6 +217,7 @@ EOD;
                 '\bdk\Test\Utility\Fixture\PhpDocExtends::someMethod4()',
                 array(
                     'desc' => '',
+                    'param' => array(),
                     'return' => array(
                         'desc' => '',
                         'type' => 'foo\\bar\\baz',
@@ -224,6 +229,7 @@ EOD;
                 '\bdk\Test\Utility\Fixture\PhpDocExtends::someMethod5()',
                 array(
                     'desc' => '',
+                    'param' => array(),
                     'return' => array(
                         'desc' => '',
                         'type' => 'bdk\\Test\\Debug\\Fixture\\TestObj',
@@ -235,6 +241,7 @@ EOD;
                 '\bdk\Test\Utility\Fixture\PhpDocNoParent::someMethod()',
                 array(
                     'desc' => '',
+                    'param' => array(),
                     'return' => array(
                         'desc' => '',
                         'type' => null,
@@ -250,7 +257,7 @@ EOD;
                 array(
                     'desc' => '',
                     'param' => array(
-                        array(
+                        'obj' => array(
                             'desc' => 'plain ol object',
                             'isVariadic' => false,
                             'name' => 'obj',
@@ -371,7 +378,7 @@ EOD;
                 array(
                     'desc' => '',
                     'param' => array(
-                        array(
+                        'comment' => array(
                             'desc' => '',
                             'isVariadic' => false,
                             'name' => 'comment',
@@ -419,7 +426,7 @@ EOD;
                 array(
                     'desc' => "Indented\nIndented 2",
                     'param' => array(
-                        array(
+                        'number' => array(
                             'desc' => "Some number\ndoes things",
                             'isVariadic' => false,
                             'name' => 'number',
@@ -466,7 +473,7 @@ EOD;
                 array(
                     'desc' => '',
                     'param' => array(
-                        array(
+                        'var' => array(
                             'desc' => 'blah blah',
                             'isVariadic' => false,
                             'name' => 'var',

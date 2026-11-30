@@ -85,7 +85,7 @@ class Con𝘧usableIdenti𝘧iers extends \bdk\Test\Debug\Fix𝐭ure\Con𝘧usab
      *
      * <b onmouseover="alert('xss')">[𝖽]esc</b>ription
      *
-     * @param string $[𝕡]aram Test <b onmouseover="alert('xss')">[⍴]aram</b>
+     * @param string $𝕡aram Test <b onmouseover="alert('xss')">[⍴]aram</b>
      *
      * @return bool
      *

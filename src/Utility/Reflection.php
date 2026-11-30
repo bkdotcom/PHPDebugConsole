@@ -109,8 +109,10 @@ class Reflection
             // disambiguation with constant of same name
             $method .= '()';
         }
-        /** @var ReflectionMethod $refMethod */
         $refMethod = self::getReflector($method);
+        if (!($refMethod instanceof ReflectionMethod)) {
+            return array();
+        }
         $defaultArgs = array();
         foreach ($refMethod->getParameters() as $refParameter) {
             $name = $refParameter->getName();

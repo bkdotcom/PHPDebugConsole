@@ -33,8 +33,8 @@ class MySqliProxyListener extends AbstractProxyListener
         parent::__construct($debug, array(
             'channelKey' => 'mysqli',
             'channelOptions' => array(
-                'channelName' => 'MySqli',
                 'channelIcon' => ':database:',
+                'channelName' => 'MySqli',
             ),
         ));
         $this->initTrait();

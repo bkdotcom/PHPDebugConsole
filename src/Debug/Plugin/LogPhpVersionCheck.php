@@ -76,7 +76,7 @@ class LogPhpVersionCheck
         $cache = $this->debug->getCache();
         $cacheKey = 'phpVersion_' . static::$phpVersion . '_LogEntries';
         if ($cache->has($cacheKey)) {
-            // return $cache->get($cacheKey);
+            return $cache->get($cacheKey);
         }
         $versionCheck = new PhpVersionCheck();
         $this->versionInfo = $versionCheck->check(static::$phpVersion);

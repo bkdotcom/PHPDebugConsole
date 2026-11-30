@@ -11,10 +11,12 @@
 namespace bdk\Utility;
 
 use bdk\Utility\PhpDoc\Helper;
+use bdk\Utility\PhpDoc\MethodHelper;
 use bdk\Utility\PhpDoc\Parsers;
 use bdk\Utility\PhpDoc\Type;
 use bdk\Utility\Reflection;
 use ReflectionMethod;
+use ReflectionParameter;
 use Reflector;
 
 /**
@@ -59,11 +61,17 @@ class PhpDoc
     /** @var Helper */
     protected $helper;
 
+    /** @var MethodHelper */
+    protected $method;
+
     /** @var Parsers */
     protected $parsers;
 
+    /** @var array Working copy of parsed phpDoc / used during inheritance */
+    private $parsedWorking = array();
+
     /** @var Reflector|null */
-    protected $reflector;
+    private $reflector;
 
     /**
      * Constructor
@@ -75,6 +83,7 @@ class PhpDoc
         $this->helper = new Helper($cfg);
         $this->parsers = new Parsers($this->helper);
         $this->type = new Type();
+        $this->method = new MethodHelper($this, $this->helper);
     }
 
     /**
@@ -153,65 +162,18 @@ class PhpDoc
             'desc' => '',
             'summary' => '',
         );
-        if ($this->reflector instanceof ReflectionMethod || !empty($parsed['param'])) {
+        if ($this->reflector instanceof ReflectionParameter) {
+            $default['param'] = array(
+                $this->reflector->getName() => array(),
+            );
+        } elseif ($this->reflector instanceof ReflectionMethod || !empty($parsed['param'])) {
+            $default['param'] = array();
             $default['return'] = array(
                 'desc' => '',
                 'type' => null,
             );
         }
         return $default;
-    }
-
-    /**
-     * Get all ancestor reflectors that phpDoc may inherit from
-     *
-     * @param Reflector $reflector Reflector instance
-     *
-     * @return array
-     */
-    private function getInheritanceChain(Reflector $reflector)
-    {
-        $what = Reflection::getReflectorType($reflector);
-
-        $reflectionClass = \method_exists($reflector, 'getDeclaringClass')
-            ? $reflector->getDeclaringClass()
-            : $reflector;
-        $reflectionInterfaces = \array_values($reflectionClass->getInterfaces());
-
-        $reflectionClasses = [];
-        while ($reflectionClass = $reflectionClass->getParentClass()) {
-            $reflectionClasses[] = $reflectionClass;
-        }
-        $reflectionClasses = \array_merge($reflectionClasses, $reflectionInterfaces);
-        return $what === 'class'
-            ? $reflectionClasses
-            : $this->getInheritanceChainMpc($what, $reflector->getName(), $reflectionClasses);
-    }
-
-    /**
-     * Get inheritance chain for method, property, or constants
-     *
-     * @param string $what              Reflector name
-     * @param string $name              Name of constant/property/method/etc
-     * @param array  $reflectionClasses ReflectionClasses
-     *
-     * @return array
-     */
-    private function getInheritanceChainMpc($what, $name, array $reflectionClasses)
-    {
-        $chain = [];
-        $hasWhat = $what === 'classConstant'
-            ? 'hasConstant'
-            : 'has' . \ucfirst($what);
-        $getWhat = $what === 'classConstant'
-            ? 'getReflectionConstant'
-            : 'get' . \ucfirst($what);
-        foreach ($reflectionClasses as $refClass) {
-            if ($refClass->{$hasWhat}($name)) {
-                $chain[] = $refClass->{$getWhat}($name);
-            }
-        }
-        return $chain;
     }
 
     /**
@@ -228,20 +190,26 @@ class PhpDoc
         if (!$this->reflector) {
             return $parsed;
         }
-        $reflectors = $this->getInheritanceChain($this->reflector);
+        $finalReflector = $this->reflector;
+        $reflectors = $this->helper->getInheritanceChain($this->reflector);
         foreach ($reflectors as $reflector) {
+            $this->parsedWorking = $parsed;
             $inherited = $this->getParsed($reflector, $this->fullyQualifyType, false, false);
+            if ($reflector instanceof ReflectionMethod) {
+                $parsed = $this->method->inheritMethod($reflector, $finalReflector, $inherited, $parsed);
+            }
             $parsed['desc'] = \str_ireplace('{@inheritDoc}', $inherited['desc'], $parsed['desc']);
-            $parsed = \array_filter($parsed, [__CLASS__, 'isNotEmpty']);
-            $inherited = \array_filter($inherited, [__CLASS__, 'isNotEmpty']);
+            $parsed = \array_filter($parsed, [$this->helper, 'isNotEmpty']);
+            $inherited = \array_filter($inherited, [$this->helper, 'isNotEmpty']);
             // don't inherit template tags
             unset($inherited['template']);
             if (isset($parsed['package']) && isset($inherited['package']) && $parsed['package'] !== $inherited['package']) {
                 unset($inherited['subpackage']);
             }
-            $parsed = $this->inheritMagic($parsed, \array_intersect_key($inherited, \array_flip($this->magicTags)));
+            $parsed = $this->inheritMergeMagic($parsed, \array_intersect_key($inherited, \array_flip($this->magicTags)));
             $parsed = \array_merge($this->getDefaultValues($parsed), $inherited, $parsed);
         }
+        $this->parsedWorking = null;
         return $parsed;
     }
 
@@ -255,7 +223,7 @@ class PhpDoc
      *
      * @psalm-return Parsed
      */
-    private function inheritMagic(array $parsed, array $inheritedMagic)
+    private function inheritMergeMagic(array $parsed, array $inheritedMagic)
     {
         foreach ($inheritedMagic as $tagName => $info) {
             if (!isset($parsed[$tagName])) {
@@ -273,22 +241,6 @@ class PhpDoc
             }
         }
         return $parsed;
-    }
-
-    /**
-     * Test for "emptiness"
-     *
-     * An array containing only empty values is also considered empty
-     *
-     * @param string|array $value Value to test
-     *
-     * @return bool
-     */
-    private static function isNotEmpty($value)
-    {
-        return \is_array($value)
-            ? \array_filter($value, __METHOD__) !== array()
-            : \strlen((string) $value) > 0;
     }
 
     /**
@@ -319,6 +271,12 @@ class PhpDoc
         });
         $parsed = \array_merge($parsed, $this->parseTags($strTags));
         $parsed = \array_merge($this->getDefaultValues($parsed), $parsed);
+        if ($reflector instanceof ReflectionMethod) {
+            $parsed = $this->method->postParse($reflector, $parsed, $fullyQualifyType);
+            $this->reflector = $reflector;
+        } elseif (!empty($parsed['param'])) {
+            $parsed = $this->method->postParseWithoutReflector($parsed);
+        }
         if ($inherit) {
             $parsed = $this->inherit($parsed);
         }
@@ -326,29 +284,6 @@ class PhpDoc
         return $sanitize
             ? $this->helper->sanitize($parsed)
             : $parsed;
-    }
-
-    /**
-     * Split phpDoc comment into description/summary & tags
-     *
-     * @param string $comment phpDoc Comment content
-     *
-     * @return list<string>
-     */
-    private function separateComment($comment)
-    {
-        $matches = [];
-        $strTags = '';
-        if (\preg_match('/^@/m', $comment, $matches, PREG_OFFSET_CAPTURE)) {
-            // we have tags
-            $pos = $matches[0][1];
-            $strTags = \substr($comment, $pos);
-            // remove tags from comment
-            $comment = $pos > 0
-                ? \substr($comment, 0, $pos - 1)
-                : '';
-        }
-        return [$comment, $strTags];
     }
 
     /**
@@ -387,7 +322,7 @@ class PhpDoc
     }
 
     /**
-     * Get info passed to parsers
+     * Get/build info passed to parsers
      *
      * @param string $tagName Tag name/type
      * @param string $tagStr  Tag values (ie "[Type] [name] [<description>]")
@@ -412,7 +347,7 @@ class PhpDoc
     }
 
     /**
-     * Parse tag from regex
+     * Parse tag via regex
      *
      * @param array  $parser Parser info (regex & parts)
      * @param string $tagStr Raw tag body
@@ -465,5 +400,28 @@ class PhpDoc
             $return[ $match['tag'] ][] = $value;
         }
         return $return;
+    }
+
+    /**
+     * Split phpDoc comment into description/summary & tags
+     *
+     * @param string $comment phpDoc Comment content
+     *
+     * @return list<string>
+     */
+    private function separateComment($comment)
+    {
+        $matches = [];
+        $strTags = '';
+        if (\preg_match('/^@/m', $comment, $matches, PREG_OFFSET_CAPTURE)) {
+            // we have tags
+            $pos = $matches[0][1];
+            $strTags = \substr($comment, $pos);
+            // remove tags from comment
+            $comment = $pos > 0
+                ? \substr($comment, 0, $pos - 1)
+                : '';
+        }
+        return [$comment, $strTags];
     }
 }

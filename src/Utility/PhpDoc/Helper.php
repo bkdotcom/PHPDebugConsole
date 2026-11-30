@@ -11,6 +11,8 @@
 namespace bdk\Utility\PhpDoc;
 
 use bdk\Utility\ArrayUtil;
+use bdk\Utility\Reflection;
+use Reflector;
 
 /**
  * PhpDoc parsing helper methods
@@ -32,6 +34,48 @@ class Helper
         $this->cfg = \array_merge(array(
             'sanitizer' => ['bdk\Utility\HtmlSanitize', 'sanitize'],
         ), $cfg);
+    }
+
+    /**
+     * Get all ancestor reflectors that phpDoc may inherit from
+     *
+     * @param Reflector $reflector Reflector instance
+     *
+     * @return array
+     */
+    public function getInheritanceChain(Reflector $reflector)
+    {
+        $what = Reflection::getReflectorType($reflector);
+
+        $reflectionClass = \method_exists($reflector, 'getDeclaringClass')
+            ? $reflector->getDeclaringClass()
+            : $reflector;
+        $reflectionInterfaces = \array_values($reflectionClass->getInterfaces());
+
+        $reflectionClasses = [];
+        while ($reflectionClass = $reflectionClass->getParentClass()) {
+            $reflectionClasses[] = $reflectionClass;
+        }
+        $reflectionClasses = \array_merge($reflectionClasses, $reflectionInterfaces);
+        return $what === 'class'
+            ? $reflectionClasses
+            : $this->getInheritanceChainMpc($what, $reflector->getName(), $reflectionClasses);
+    }
+
+    /**
+     * Test for "emptiness"
+     *
+     * An array containing only empty values is also considered empty
+     *
+     * @param string|array $value Value to test
+     *
+     * @return bool
+     */
+    public static function isNotEmpty($value)
+    {
+        return \is_array($value)
+            ? \array_filter($value, __METHOD__) !== array()
+            : \strlen((string) $value) > 0;
     }
 
     /**
@@ -114,5 +158,31 @@ class Helper
             $lines[$i] = \substr($lines[$i], $trimLen);
         }
         return \implode("\n", $lines);
+    }
+
+    /**
+     * Get inheritance chain for method, property, or constants
+     *
+     * @param string $what              Reflector name
+     * @param string $name              Name of constant/property/method/etc
+     * @param array  $reflectionClasses ReflectionClasses
+     *
+     * @return array
+     */
+    private function getInheritanceChainMpc($what, $name, array $reflectionClasses)
+    {
+        $chain = [];
+        $hasWhat = $what === 'classConstant'
+            ? 'hasConstant'
+            : 'has' . \ucfirst($what);
+        $getWhat = $what === 'classConstant'
+            ? 'getReflectionConstant'
+            : 'get' . \ucfirst($what);
+        foreach ($reflectionClasses as $refClass) {
+            if ($refClass->{$hasWhat}($name)) {
+                $chain[] = $refClass->{$getWhat}($name);
+            }
+        }
+        return $chain;
     }
 }

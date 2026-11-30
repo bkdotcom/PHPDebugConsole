@@ -26,7 +26,6 @@ jobs:
         ports:
           - 3306:3306
         options: >-
-          --default-authentication-plugin=mysql_native_password
           --health-cmd="mysqladmin ping"
           --health-interval=10s
           --health-timeout=5s
@@ -34,6 +33,9 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v6
+    - name: Configure MySQL auth plugin
+      run: |
+        mysql -h 127.0.0.1 -u${{ env.MYSQL_USERNAME }} -p${{ env.MYSQL_PASSWORD }} -e "ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY '${{ env.MYSQL_PASSWORD }}'; FLUSH PRIVILEGES;"
     - name: Install PHP
       uses: shivammathur/setup-php@v2 # https://github.com/marketplace/actions/setup-php-action
       with:

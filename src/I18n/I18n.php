@@ -12,6 +12,7 @@ namespace bdk;
 
 use bdk\I18n\FileLoader;
 use bdk\I18n\UserLocales;
+use Locale;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
@@ -281,8 +282,8 @@ class I18n
         $displayName = null;
         if (isset($messages['locale.displayName'])) {
             $displayName = $messages['locale.displayName'];
-        } elseif (\class_exists('Locale')) {
-            $displayName = \Locale::getDisplayName($locale, $locale);
+        } elseif (\class_exists('Locale', false)) {
+            $displayName = Locale::getDisplayName($locale, $locale);
         }
         return $displayName ?: $locale;
     }

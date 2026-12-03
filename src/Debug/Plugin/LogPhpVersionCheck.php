@@ -20,7 +20,8 @@ use IntlListFormatter;
  */
 class LogPhpVersionCheck
 {
-    private Debug $debug;
+    /** @var Debug */
+    private $debug;
 
     /** @var array<string,mixed> */
     private $detectFilesFalseMeta = array(

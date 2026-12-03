@@ -100,11 +100,11 @@ class SoapClientTest extends DebugTestFramework
         $logEntries = $this->getLogEntries();
         $count = \count($logEntries);
         $logEntry = $logEntries[$count - 2];
-        $this->assertSame(array(
+        $this->assertLogEntry(array(
             'method' => 'warn',
             'args' => array(
                 'SoapFault',
-                'SOAP-ERROR: Parsing WSDL: Couldn\'t load from \'' . $this->wsdl . '404\' : failed to load external entity "' . $this->wsdl . '404"',
+                'SOAP-ERROR: Parsing WSDL: Couldn\'t load from \'' . $this->wsdl . '404\' : failed to load %S"' . $this->wsdl . '404"%S',
             ),
             'meta' => array(
                 'channel' => 'general.soap',

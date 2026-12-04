@@ -164,6 +164,9 @@ class HttpClientTest extends DebugTestFramework
             'handler' => MockHandler::createWithMiddleware($queue),
             'verify' => false,
         ]);
+        if (!($client instanceof HttpClient)) {
+            $this->markTestSkipped('This version of Guzzle client does not implement ClientInterface');
+        }
         $options = \array_merge(array(
             'inclRequestBody' => true,
             'inclResponseBody' => true,

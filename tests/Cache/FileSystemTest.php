@@ -231,6 +231,15 @@ class FileSystemTest extends TestCase
         $this->assertNull($this->cache->get('key3'));
     }
 
+    public function testClearFailure()
+    {
+        // glob should fail
+        \bdk\Utility\Reflection::propSet($this->cache, 'directory', '/' . \str_repeat('a', PHP_MAXPATHLEN) . '/tooLong');
+        $result = $this->cache->clear();
+        $this->assertFalse($result);
+        \bdk\Utility\Reflection::propSet($this->cache, 'directory', $this->cacheDir);
+    }
+
     /**
      * Test has operation
      */
@@ -314,6 +323,19 @@ class FileSystemTest extends TestCase
         $this->assertSame('multi_value3', $this->cache->get('multi_key3'));
     }
 
+    public function testSetMultipleFailure()
+    {
+        \bdk\Utility\Reflection::propSet($this->cache, 'directory', $this->cacheDir . '/bogus');
+        $values = [
+            'multi_key1' => 'multi_value1',
+            'multi_key2' => 'multi_value2',
+            'multi_key3' => 'multi_value3',
+        ];
+        $response = $this->cache->setMultiple($values);
+        self::assertFalse($response);
+        \bdk\Utility\Reflection::propSet($this->cache, 'directory', $this->cacheDir);
+    }
+
     /**
      * Test setMultiple with TTL
      */
@@ -348,6 +370,17 @@ class FileSystemTest extends TestCase
         $this->assertNull($this->cache->get('del_multi1'));
         $this->assertNull($this->cache->get('del_multi2'));
         $this->assertSame('value3', $this->cache->get('del_multi3'));
+    }
+
+    /**
+     * Test deleteMultiple operation
+     */
+    public function testDeleteMultipleFailure()
+    {
+        \mkdir($this->cacheDir . '/a_dir');
+        $result = $this->cache->deleteMultiple(['a_dir']);
+        \rmdir($this->cacheDir . '/a_dir');
+        $this->assertFalse($result);
     }
 
     /**

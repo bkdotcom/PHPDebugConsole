@@ -21,19 +21,19 @@ class PhpVersionCheck
 
     private static $urlVersion = 'https://www.php.net/releases/?json&version={version}&max=1000';
 
-    private $activeVersions = array();
+    private static $activeVersions = array();
 
-    private $versionInfo = array();
+    private static $versionInfo = array();
 
-    private $versionParsed = array();
-
-    /** @var string */
-    private $versionMin = null;
+    private static $versionParsed = array();
 
     /** @var string */
-    private $versionMax = null;
+    private static $versionMin = null;
 
-    private $dateSupportEnd = array(
+    /** @var string */
+    private static $versionMax = null;
+
+    private static $dateSupportEnd = array(
         '5.4' => '2015-09-03',
         '5.5' => '2016-07-10',
         '5.6' => '2018-12-31',
@@ -60,32 +60,32 @@ class PhpVersionCheck
      *
      * @return array
      */
-    public function check($version = null)
+    public static function check($version = null)
     {
         if ($version === null) {
             $version = PHP_VERSION;
         }
 
-        $this->activeVersions = $this->getActive();
-        $this->versionParsed = $this->parseVersion($version);
-        $this->versionInfo = array(
+        self::$activeVersions = self::getActive();
+        self::$versionParsed = static::parseVersion($version);
+        self::$versionInfo = array(
             'newerVersions' => array(),
             'queriedVersion' => \array_merge(
-                $this->buildVersionInfo(array(
+                self::buildVersionInfo(array(
                     'date' => null,
-                    'majorMinor' => $this->versionParsed['majorMinor'],
-                    'version' => $this->versionParsed['version'],
+                    'majorMinor' => self::$versionParsed['majorMinor'],
+                    'version' => self::$versionParsed['version'],
                 )),
                 array(
                     'availablePatches' => array(),
-                    'versionParsed' => $this->versionParsed,
+                    'versionParsed' => self::$versionParsed,
                 )
             ),
         );
-        $this->versionMin = $this->versionParsed['version'];
-        $this->versionMax = \end($this->activeVersions)['version'];
+        self::$versionMin = self::$versionParsed['version'];
+        self::$versionMax = \end(self::$activeVersions)['version'];
 
-        return $this->walkVersions();
+        return self::walkVersions();
     }
 
     /**
@@ -97,15 +97,15 @@ class PhpVersionCheck
      */
     public static function parseVersion($version)
     {
-        $exploded = \array_replace(['0', '0', '0', null], \explode('.', $version));
+        $exploded = \array_replace(['0', '0', '0', null], \explode('.', $version, 3));
         list($major, $minor, $patch, $extra) = $exploded;
-        $regex = '/^(?<patch>\d+)(?<extra>.+)$/';
+        $regex = '/^(?<patch>\d+)(?<extra>[\D]+.+)$/';
         if (\preg_match($regex, $patch, $matches)) {
             $patch = $matches['patch'];
             $extra = $matches['extra'];
         }
         return array(
-            'extra' => $extra, // ie. -dev, -alpha1, -beta1, -RC1
+            'extra' => $extra ? \ltrim($extra, '-') : null, // ie. -dev, -alpha1, -beta1, -RC1
             'major' => (int) $major,
             'majorMinor' => $major . '.' . $minor,
             'minor' => (int) $minor,
@@ -121,17 +121,17 @@ class PhpVersionCheck
      *
      * @return array
      */
-    private function buildVersionInfo(array $info)
+    private static function buildVersionInfo(array $info)
     {
         $majorMinor = $info['majorMinor'];
-        $supportEnd = isset($this->dateSupportEnd[$majorMinor])
-            ? $this->dateSupportEnd[$majorMinor]
+        $supportEnd = isset(self::$dateSupportEnd[$majorMinor])
+            ? self::$dateSupportEnd[$majorMinor]
             : null;
         return array(
             'date' => $info['date']
                 ? (new DateTime($info['date']))->format('Y-m-d')
                 : null,
-            'supported' => isset($this->activeVersions[$majorMinor]),
+            'supported' => isset(self::$activeVersions[$majorMinor]),
             'supportEnd' => $supportEnd,
             'timeSpan' => $supportEnd
                 ? \strtotime($supportEnd) - \strtotime('now')
@@ -145,7 +145,7 @@ class PhpVersionCheck
      *
      * @return array
      */
-    private function getActive()
+    private static function getActive()
     {
         $json = \file_get_contents(self::$urlActive);
         $data = \json_decode($json, true);
@@ -169,31 +169,32 @@ class PhpVersionCheck
      *
      * @return void
      */
-    private function testVersion(array $info)
+    private static function testVersion(array $info)
     {
         $version = $info['version'];
-        if (empty($this->dateSupportEnd[$info['majorMinor']])) {
+        if (empty(self::$dateSupportEnd[$info['majorMinor']])) {
             $dateTimeRelease = new DateTime($info['date']);
             $dateTimeSupportEnd = (new DateTime($dateTimeRelease->format('Y') . '-12-31'))->modify('+4 year');
-            $this->dateSupportEnd[$info['majorMinor']] = $dateTimeSupportEnd->format('Y-m-d');
+            static::$dateSupportEnd[$info['majorMinor']] = $dateTimeSupportEnd->format('Y-m-d');
         }
-        if ($version === $this->versionMin) {
-            $this->versionInfo['queriedVersion'] = \array_merge(
-                $this->buildVersionInfo($info),
+        if ($version === self::$versionMin) {
+            self::$versionInfo['queriedVersion'] = \array_merge(
+                self::buildVersionInfo($info),
                 array(
                     'availablePatches' => array(),
-                    'versionParsed' => $this->versionParsed,
+                    'versionParsed' => self::$versionParsed,
                 )
             );
-            \ksort($this->versionInfo['queriedVersion']);
-        } elseif ($this->versionInfo['queriedVersion']['date'] !== null && $info['majorMinor'] === $this->versionParsed['majorMinor']) {
+            \ksort(self::$versionInfo['queriedVersion']);
+        } elseif (self::$versionInfo['queriedVersion']['date'] !== null && $info['majorMinor'] === self::$versionParsed['majorMinor']) {
             // we found our version and this is a newer patch release
-            $this->versionInfo['queriedVersion']['availablePatches'][$version] = array(
+            $isSecurityRelease = isset($info['tags']) && \in_array('security', $info['tags'], true);
+            self::$versionInfo['queriedVersion']['availablePatches'][$version] = array(
                 'date' => (new DateTime($info['date']))->format('Y-m-d'),
-                'security' => \in_array('security', $info['tags'], true),
+                'security' => $isSecurityRelease,
             );
-        } elseif (\strnatcmp($info['majorMinor'], $this->versionParsed['majorMinor']) > 0) {
-            $this->versionInfo['newerVersions'][$info['majorMinor']] = $this->buildVersionInfo($info);
+        } elseif (\strnatcmp($info['majorMinor'], self::$versionParsed['majorMinor']) > 0) {
+            self::$versionInfo['newerVersions'][$info['majorMinor']] = self::buildVersionInfo($info);
         }
     }
 
@@ -202,10 +203,10 @@ class PhpVersionCheck
      *
      * @return array
      */
-    private function walkVersions()
+    private static function walkVersions()
     {
-        $majorMin = $this->versionParsed['major'];
-        list($majorMax) = \explode('.', $this->versionMax);
+        $majorMin = self::$versionParsed['major'];
+        list($majorMax) = \explode('.', self::$versionMax);
         for ($major = $majorMin; $major <= $majorMax; $major++) {
             if ((int) $major === 6) {
                 continue;
@@ -217,12 +218,13 @@ class PhpVersionCheck
             $data = \json_decode($json, true);
             \ksort($data, SORT_NATURAL);
             foreach ($data as $version => $info) {
-                $versionParsed = $this->parseVersion($version);
+                $versionParsed = self::parseVersion($version);
                 $info['version'] = $version;
                 $info['majorMinor'] = $versionParsed['majorMinor'];
-                $this->testVersion($info);
+                self::testVersion($info);
             }
         }
-        return $this->versionInfo;
+        \ksort(self::$versionInfo);
+        return self::$versionInfo;
     }
 }

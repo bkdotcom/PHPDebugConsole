@@ -9,6 +9,7 @@ use bdk\PhpUnitPolyfill\ExpectExceptionTrait;
 use PHPUnit\Framework\TestCase;
 
 /**
+ * @covers \bdk\Cache\AbstractBase
  * @covers \bdk\Cache\FileSystem
  * @covers \bdk\Cache\NullCache
  */

@@ -26,7 +26,7 @@
   },
   "8.4.27": {
     "announcement": true,
-    "tags": ["security"],
+    "tags": ["security_tag_removed_for_unit_tests"],
     "date": "21 Oct 2026",
     "source": [
       {

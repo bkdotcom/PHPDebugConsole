@@ -41,7 +41,7 @@ class MessageCardTest extends AbstractTestCaseWith
         self::assertTrue(true);
     }
 
-    public function providerAssertType()
+    public static function providerAssertType()
     {
         $method = __CLASS__ . '::testAssertType()';
         return [

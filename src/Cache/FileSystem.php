@@ -60,7 +60,13 @@ class FileSystem extends AbstractBase
             'value' => $value,
         );
 
+        \set_error_handler(static function () {
+            // ignore errors from file_put_contents
+        });
+
         $result = \file_put_contents($filePath, \serialize($data), LOCK_EX);
+
+        \restore_error_handler();
 
         return $result !== false;
     }
@@ -71,9 +77,14 @@ class FileSystem extends AbstractBase
     public function delete($key)
     {
         $filePath = $this->getFilePath($key);
-        return \file_exists($filePath)
+        \set_error_handler(static function () {
+            // ignore errors from file_put_contents
+        });
+        $result = \file_exists($filePath)
             ? \unlink($filePath)
             : true;
+        \restore_error_handler();
+        return $result;
     }
 
     /**
@@ -81,6 +92,10 @@ class FileSystem extends AbstractBase
      */
     public function clear()
     {
+        \set_error_handler(static function () {
+            // ignore errors produced by glob, is_file, & unlink
+        });
+
         $files = \glob($this->directory . DIRECTORY_SEPARATOR . '*');
 
         if ($files === false) {
@@ -93,6 +108,8 @@ class FileSystem extends AbstractBase
                 $success = \unlink($file) && $success;
             }
         }
+
+        \restore_error_handler();
 
         return $success;
     }

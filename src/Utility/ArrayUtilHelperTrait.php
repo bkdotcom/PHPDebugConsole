@@ -141,6 +141,25 @@ trait ArrayUtilHelperTrait
     }
 
     /**
+     * Get the conjunction for formatting a list
+     *
+     * @param string $type  and|or|units
+     * @param string $width wide|short|narrow
+     *
+     * @return string
+     */
+    private static function formatListConjunction($type, $width)
+    {
+        $widthIndex = \array_search($width, ['narrow', 'short', 'wide'], true);
+        $conjunctions = array(
+            'and' => ['', ' & ', ' and '],
+            'or' => ['', ' or ', ' or '],
+            'units' => ['', '', ''],
+        );
+        return $conjunctions[$type][$widthIndex];
+    }
+
+    /**
      * Check that value is an array (but not a "callable")
      *
      * @param mixed $value Value to test

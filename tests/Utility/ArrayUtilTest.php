@@ -99,6 +99,80 @@ class ArrayUtilTest extends TestCase
     }
 
     /**
+     * @dataProvider providerFormatList
+     */
+    public function testFormatLisst($list, $conjunction, $width, $expect)
+    {
+        self::assertSame($expect, ArrayUtil::formatList($list, 'en', $conjunction, $width));
+    }
+
+    public static function providerFormatList()
+    {
+        return array(
+            'empty' => array(
+                [],
+                'and',
+                'wide',
+                '',
+            ),
+            'one' => array(
+                ['foo'],
+                'and',
+                'wide',
+                'foo',
+            ),
+            'twoAndWide' => array(
+                ['foo','bar'],
+                'and',
+                'wide',
+                'foo and bar',
+            ),
+            'threePlusAndWide' => array(
+                ['foo','bar','baz'],
+                'and',
+                'wide',
+                'foo, bar, and baz',
+            ),
+            'twoAndShort' => array(
+                ['foo','bar'],
+                'and',
+                'short',
+                'foo & bar',
+            ),
+            'threePlusAndShort' => array(
+                ['foo','bar','baz'],
+                'and',
+                'short',
+                'foo, bar, & baz',
+            ),
+            'twoAndNarrow' => array(
+                ['foo','bar'],
+                'and',
+                'narrow',
+                'foo, bar',
+            ),
+            'threePlusAndNarrow' => array(
+                ['foo','bar','baz'],
+                'and',
+                'narrow',
+                'foo, bar, baz',
+            ),
+            'twoOrWide' => array(
+                ['foo','bar'],
+                'or',
+                'wide',
+                'foo or bar',
+            ),
+            'threePlusOrWide' => array(
+                ['foo','bar','baz'],
+                'or',
+                'wide',
+                'foo, bar, or baz',
+            ),
+        );
+    }
+
+    /**
      * @dataProvider providerIsList
      */
     public function testIsList($value, $inclEmpty, $expect)

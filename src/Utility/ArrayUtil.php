@@ -13,6 +13,7 @@ namespace bdk\Utility;
 use ArrayAccess;
 use bdk\Utility\ArrayUtilHelperTrait;
 use bdk\Utility\Php;
+use IntlListFormatter;
 use InvalidArgumentException;
 use UnexpectedValueException;
 
@@ -135,6 +136,40 @@ class ArrayUtil
             $array = \array_values($array);
         }
         return $array;
+    }
+
+    /**
+     * Format list using IntlListFormatter (if available)
+     *
+     * @param array  $list   list to format
+     * @param string $locale (en) Locale to be used if IntlListFormatter is available
+     * @param string $type   (and)|or|units
+     * @param string $width  (wide)|short|narrow
+     *
+     * @return string
+     */
+    public static function formatList(array $list, $locale = 'en', $type = 'and', $width = 'wide')
+    {
+        if (\class_exists('IntlListFormatter', false)) {
+            $types = ['and', 'or', 'units']; // 0,1,2
+            $widths = ['wide', 'short', 'narrow']; // 0,1,2
+            $typeValue = \array_search($width, $types, true);
+            $widthValue = \array_search($width, $widths, true);
+            $formatter = new IntlListFormatter($locale, $typeValue, $widthValue);
+            return $formatter->format($list);
+        }
+        if (\count($list) === 0) {
+            return '';
+        }
+        if (\count($list) === 1 || $width === 'narrow') {
+            return \implode(', ', $list);
+        }
+        $conjunction = self::formatListConjunction($type, $width);
+        if (\count($list) === 2) {
+            return \implode($conjunction, $list);
+        }
+        $last = \array_pop($list);
+        return \implode(', ', $list) . ', ' . \ltrim($conjunction) . $last;
     }
 
     /**

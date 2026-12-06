@@ -13,10 +13,9 @@ namespace bdk\Debug\Plugin;
 use bdk\Debug;
 use bdk\Utility\PhpVersionCheck;
 use DateTime;
-use IntlListFormatter;
 
 /**
- * Log PHP info, Error Reporting and $_SERVER vals
+ * Check if PHP version is up to date
  */
 class LogPhpVersionCheck
 {
@@ -81,7 +80,9 @@ class LogPhpVersionCheck
         }
         $versionCheck = new PhpVersionCheck();
         $this->versionInfo = $versionCheck->check(static::$phpVersion);
-        $this->dateTimeSupportEnd = new DateTime($this->versionInfo['queriedVersion']['supportEnd']);
+        $this->dateTimeSupportEnd = $this->versionInfo['queriedVersion']['supportEnd']
+            ? new DateTime($this->versionInfo['queriedVersion']['supportEnd'])
+            : null;
 
         $this->logEntries = [];
         $this->checkUnknown();
@@ -108,6 +109,7 @@ class LogPhpVersionCheck
                 [$this->debug->i18n->trans('php.version.not-found', array(
                     'version' => $queriedVersion['version'],
                 ))],
+                $this->detectFilesFalseMeta,
             );
         }
     }
@@ -128,10 +130,10 @@ class LogPhpVersionCheck
         $msg = $this->versionInfo['queriedVersion']['supported']
             ? $this->debug->i18n->trans('php.version.newer-available', array(
                 'count' => \count($newerSupportedVersions),
-                'versions' => $this->formatList(\array_keys($newerSupportedVersions)),
+                'versions' => $this->debug->arrayUtil->formatList(\array_keys($newerSupportedVersions), $this->debug->i18n->getLocale()),
             ))
             : $this->debug->i18n->trans('php.version.upgrade-to-supported', array(
-                'versions' => $this->formatList(\array_keys($newerSupportedVersions), 'or'),
+                'versions' => $this->debug->arrayUtil->formatList(\array_keys($newerSupportedVersions), $this->debug->i18n->getLocale(), 'or'),
             ));
         $this->logEntries[] = [
             'info',
@@ -147,7 +149,7 @@ class LogPhpVersionCheck
     private function checkSupported()
     {
         $queriedVersion = $this->versionInfo['queriedVersion'];
-        if ($queriedVersion['supported']) {
+        if ($queriedVersion['supported'] || !$this->dateTimeSupportEnd) {
             return;
         }
         $this->logEntries[] = [
@@ -169,7 +171,7 @@ class LogPhpVersionCheck
         $year = 3600 * 24 * 365;
         $timeSpan = $this->versionInfo['queriedVersion']['timeSpan'];
 
-        if ($timeSpan < 0 || $timeSpan > $year) {
+        if ($timeSpan === null || $timeSpan < 0 || $timeSpan > $year) {
             return;
         }
         $this->logEntries[] = [
@@ -218,62 +220,5 @@ class LogPhpVersionCheck
             'info',
             [$this->debug->i18n->trans('php.version.patches-available', $values)],
         ];
-    }
-
-    /**
-     * Format list using IntlListFormatter (if available)
-     *
-     * @param array  $list  list to format
-     * @param string $type  and|or|units
-     * @param string $width wide|short|narrow
-     *
-     * @return string
-     */
-    private function formatList(array $list, $type = 'and', $width = 'wide')
-    {
-        if (\class_exists('IntlListFormatter', false)) {
-            // @phpcs:ignore SlevomatCodingStandard.Arrays.AlphabeticallySortedByKeys.IncorrectKeyOrder
-            $constMap = array(
-                'and' => 0,
-                'or' => 1,
-                'units' => 2,
-                'wide' => 0,
-                'short' => 1,
-                'narrow' => 2,
-            );
-            $formatter = new IntlListFormatter($this->debug->i18n->getLocale(), $constMap[$type], $constMap[$width]);
-            return $formatter->format($list);
-        }
-        if (\count($list) === 0) {
-            return '';
-        }
-        if (\count($list) === 1 || $width === 'narrow') {
-            return \implode(', ', $list);
-        }
-        $conjunction = $this->formatListConjunction($type, $width);
-        if (\count($list) === 2) {
-            return \implode($conjunction, $list);
-        }
-        $last = \array_pop($list);
-        return \implode(', ', $list) . ', ' . $conjunction . $last;
-    }
-
-    /**
-     * Get the conjunction for formatting a list
-     *
-     * @param string $type  and|or|units
-     * @param string $width wide|short|narrow
-     *
-     * @return string
-     */
-    private function formatListConjunction($type, $width)
-    {
-        $index = \array_search($type, ['and', 'or', 'units'], true);
-        $conjunctions = array(
-            'narrow' => ['','',''],
-            'short' => [' & ', ' or ', ''],
-            'wide' => [' and ', ' or ', ''],
-        );
-        return $conjunctions[$width][$index];
     }
 }

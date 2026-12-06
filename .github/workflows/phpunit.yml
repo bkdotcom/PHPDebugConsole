@@ -49,6 +49,8 @@ jobs:
         php -r 'echo "curl version: " . curl_version()["version"] . "\n";'
         php -r 'echo "mysqli version: " . phpversion("mysqli") . "\n";'
         php -r 'echo "oauth version: " . phpversion("oauth") . "\n";'
+    - name: Lint PHP files
+      run: git ls-files -z -- 'src/*.php' | xargs -0 -n1 -P "$(getconf _NPROCESSORS_ONLN)" php -l
     - name: Validate composer.json and composer.lock
       run: composer validate --strict
     - name: Cache composer packages

@@ -17,15 +17,25 @@ jobs:
       MYSQL_USERNAME: root
       MYSQL_PASSWORD: root
       COVERAGE_VER: '8.3'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ${{ env.MYSQL_PASSWORD }}
+          MYSQL_DATABASE: ${{ env.MYSQL_DATABASE }}
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
     steps:
-    - name: Set up MySQL
-      run: |
-        # Start MySQL service
-        sudo /etc/init.d/mysql start --default-auth=mysql_native_password
-        mysql -e 'CREATE DATABASE ${{ env.MYSQL_DATABASE }};' -u${{ env.MYSQL_USERNAME }} -p${{ env.MYSQL_PASSWORD }}
-        echo "MySQL version: $(mysqld --version)"
     - name: Checkout
       uses: actions/checkout@v6
+    - name: Configure MySQL auth plugin
+      run: |
+        mysql -h 127.0.0.1 -u${{ env.MYSQL_USERNAME }} -p${{ env.MYSQL_PASSWORD }} -e "ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY '${{ env.MYSQL_PASSWORD }}'; FLUSH PRIVILEGES;"
     - name: Install PHP
       uses: shivammathur/setup-php@v2 # https://github.com/marketplace/actions/setup-php-action
       with:
@@ -37,6 +47,10 @@ jobs:
       run: |
         php -v
         php -r 'echo "curl version: " . curl_version()["version"] . "\n";'
+        php -r 'echo "mysqli version: " . phpversion("mysqli") . "\n";'
+        php -r 'echo "oauth version: " . phpversion("oauth") . "\n";'
+    - name: Lint PHP files
+      run: git ls-files -z -- 'src/*.php' | xargs -0 -n1 -P "$(getconf _NPROCESSORS_ONLN)" php -l
     - name: Validate composer.json and composer.lock
       run: composer validate --strict
     - name: Cache composer packages
@@ -44,9 +58,9 @@ jobs:
       id: composer-cache
       with:
         path: vendor
-        key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
+        key: ${{ runner.os }}-php-${{ matrix.php-version }}-${{ hashFiles('**/composer.json') }}
         restore-keys: |
-          ${{ runner.os }}-php-
+          ${{ runner.os }}-php-${{ matrix.php-version }}-
     - name: Install dependencies
       run: |
         composer --version

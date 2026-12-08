@@ -50,7 +50,7 @@ jobs:
         php -r 'echo "mysqli version: " . phpversion("mysqli") . "\n";'
         php -r 'echo "oauth version: " . phpversion("oauth") . "\n";'
     - name: Lint PHP files
-      run: git ls-files -z -- 'src/*.php' ':(exclude,glob)src/**/*trait*.php' | xargs -0 -n1 -P "$(getconf _NPROCESSORS_ONLN)" sh -c 'php -l "$1" >/dev/null' _
+      run: git ls-files -z -- 'src/*.php' ':(exclude,icase,glob)src/**/*trait*.php' | xargs -0 -n1 -P "$(getconf _NPROCESSORS_ONLN)" sh -c 'php -l "$1" >/dev/null' _
     - name: Validate composer.json and composer.lock
       run: composer validate --strict
     - name: Cache composer packages

@@ -505,6 +505,31 @@ class DebugTestFramework extends DOMTestCase
         self::assertTrue($isAbsType);
     }
 
+    protected static function assertLogEntry($expect, $actual = null, $i = null)
+    {
+        if (\is_string($expect)) {
+            // assume json
+            $expect = \json_decode($expect, true);
+            if ($expect === null) {
+                throw new \Exception('json error: ' . \json_last_error() . ': ' . \json_last_error_msg());
+            }
+        }
+        if ($actual === null) {
+            $actual = self::getLogEntries();
+            $actual = \end($actual);
+        }
+        $actual = Helper::deObjectifyData($actual);
+        $expectStr = \preg_replace('/=>\s*\n\s*array /', '=> array', \var_export($expect, true));
+        $actualStr = \preg_replace('/=>\s*\n\s*array /', '=> array', \var_export($actual, true));
+        try {
+            self::assertStringMatchesFormatNormalized($expectStr, $actualStr, 'LogEntry ' . ($i !== null ? $i . ' ' : '') . 'does not match', false);
+        } catch (\Exception $e) {
+            // echo 'actual = ' . self::normalizeString($actualStr) . "\n";
+            // echo 'expect = ' . self::normalizeString($expectStr) . "\n";
+            throw $e;
+        }
+    }
+
     protected static function assertLogEntries($expect, $actual = null)
     {
         if (\is_string($expect)) {
@@ -524,16 +549,7 @@ class DebugTestFramework extends DOMTestCase
             'count actual (' . \count($actual) . ') does not match count expected (' . \count($expect) . ') : ' . \preg_replace('/=>\s*\n\s*array /', '=> array', \var_export($actual, true))
         );
         foreach ($expect as $i => $expectArr) {
-            $actualArr = $actual[$i];
-            $expectStr = \preg_replace('/=>\s*\n\s*array /', '=> array', \var_export($expectArr, true));
-            $actualStr = \preg_replace('/=>\s*\n\s*array /', '=> array', \var_export($actualArr, true));
-            try {
-                self::assertStringMatchesFormatNormalized($expectStr, $actualStr, 'LogEntry ' . $i . ' does not match', false);
-            } catch (\Exception $e) {
-                // echo 'actual = ' . self::normalizeString($actualStr) . "\n";
-                // echo 'expect = ' . self::normalizeString($expectStr) . "\n";
-                throw $e;
-            }
+            self::assertLogEntry($expectArr, $actual[$i], $i);
         }
     }
 

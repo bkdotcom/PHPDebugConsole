@@ -98,11 +98,11 @@ class SoapClientTest extends DebugTestFramework
         $logEntries = $this->getLogEntries();
         $count = \count($logEntries);
         $logEntry = $logEntries[$count - 2];
-        $this->assertSame(array(
+        $this->assertLogEntry(array(
             'method' => 'warn',
             'args' => array(
                 'SoapFault',
-                'SOAP-ERROR: Parsing WSDL: Couldn\'t load from \'' . $this->wsdl . '404\' : failed to load external entity "' . $this->wsdl . '404"',
+                'SOAP-ERROR: Parsing WSDL: Couldn\'t load from \'' . $this->wsdl . '404\' : failed to load %S"' . $this->wsdl . '404"%S',
             ),
             'meta' => array(
                 'channel' => 'general.Soap',
@@ -199,15 +199,10 @@ class SoapClientTest extends DebugTestFramework
                 'args' => array(
                     'response headers',
                     \implode("%A\n", array(
+                        // response headers vary by PHP version.. just check for the ones we know will be there
                         'HTTP/1.1 200 OK',
-                        // . 'Content-Length: %d' . "\r\n"
-                        'Host: 127.0.0.1:8080',
-                        // 'Date: %s',
-                        'Connection: close',
                         'Content-Type: text/xml; charset="utf-8"',
                         '',
-                        // . 'Set-Cookie: SessionId=%s;path=/;expires=%s GMT;Version=1; secure; HttpOnly' . "\r\n"
-                        // . 'Server: SQLData-Server/%s Microsoft-HTTPAPI/2.0' . "\r\n"
                     )),
                 ),
                 'meta' => array(
@@ -413,13 +408,8 @@ class SoapClientTest extends DebugTestFramework
                 'args' => array(
                     'response headers',
                     \implode("%A\n", array(
+                        // response headers vary by PHP version.. just check for the ones we know will be there
                         'HTTP/1.1 200 OK',
-                        'Host: 127.0.0.1:8080',
-                        // . 'Content-Length: 664' . "\r\n"
-                        // . 'Set-Cookie: SessionId=%s;path=/;expires=%s GMT;Version=1; secure; HttpOnly' . "\r\n"
-                        // . 'Server: SQLData-Server/%s Microsoft-HTTPAPI/2.0' . "\r\n"
-                        // 'Date: %s',
-                        'Connection: close',
                         'Content-Type: text/xml; charset="utf-8"',
                         '',
                     )),

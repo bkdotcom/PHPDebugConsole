@@ -153,7 +153,7 @@ class ArrayUtil
         if (\class_exists('IntlListFormatter', false)) {
             $types = ['and', 'or', 'units']; // 0,1,2
             $widths = ['wide', 'short', 'narrow']; // 0,1,2
-            $typeValue = \array_search($width, $types, true);
+            $typeValue = \array_search($type, $types, true);
             $widthValue = \array_search($width, $widths, true);
             $formatter = new IntlListFormatter($locale, $typeValue, $widthValue);
             return $formatter->format($list);

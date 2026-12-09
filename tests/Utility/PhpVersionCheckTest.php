@@ -34,12 +34,24 @@ class PhpVersionCheckTest extends TestCase
         }
         */
         if (\is_int($expect['queriedVersion']['timeSpan'])) {
-            self::assertTrue($result['queriedVersion']['timeSpan'] >= $expect['queriedVersion']['timeSpan'] - 2 && $result['queriedVersion']['timeSpan'] <= $expect['queriedVersion']['timeSpan'], 'queriedVersion timeSpan out of expected range');
+            $inRange = $result['queriedVersion']['timeSpan'] >= $expect['queriedVersion']['timeSpan'] - 2 && $result['queriedVersion']['timeSpan'] <= $expect['queriedVersion']['timeSpan'];
+            self::assertTrue(
+                $inRange,
+                'queriedVersion timeSpan out of expected range.  '
+                . 'expected: ' . $expect['queriedVersion']['timeSpan'] . ', '
+                . 'actual: ' . $result['queriedVersion']['timeSpan']
+            );
             unset($result['queriedVersion']['timeSpan'], $expect['queriedVersion']['timeSpan']);
         }
         foreach ($expect['newerVersions'] as $version => $info) {
             if (\is_int($info['timeSpan'])) {
-                self::assertTrue($result['newerVersions'][$version]['timeSpan'] >= $info['timeSpan'] - 2 && $result['newerVersions'][$version]['timeSpan'] <= $info['timeSpan'], 'newerversion ' . $version . ' timeSpan out of expected range');
+                $inRange = $result['newerVersions'][$version]['timeSpan'] >= $info['timeSpan'] - 2 && $result['newerVersions'][$version]['timeSpan'] <= $info['timeSpan'];
+                self::assertTrue(
+                    $inRange,
+                    'newerversion ' . $version . ' timeSpan out of expected range.  '
+                    . 'expected: ' . $info['timeSpan'] . ', '
+                    . 'actual: ' . $result['newerVersions'][$version]['timeSpan']
+                );
                 unset($result['newerVersions'][$version]['timeSpan'], $expect['newerVersions'][$version]['timeSpan']);
             }
         }

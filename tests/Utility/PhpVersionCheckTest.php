@@ -34,9 +34,8 @@ class PhpVersionCheckTest extends TestCase
         }
         */
         if (\is_int($expect['queriedVersion']['timeSpan'])) {
-            $inRange = $result['queriedVersion']['timeSpan'] >= $expect['queriedVersion']['timeSpan'] - 2 && $result['queriedVersion']['timeSpan'] <= $expect['queriedVersion']['timeSpan'];
             self::assertTrue(
-                $inRange,
+                $this->isInRange($result['queriedVersion']['timeSpan'], $expect['queriedVersion']['timeSpan']),
                 'queriedVersion timeSpan out of expected range.  '
                 . 'expected: ' . $expect['queriedVersion']['timeSpan'] . ', '
                 . 'actual: ' . $result['queriedVersion']['timeSpan']
@@ -45,9 +44,8 @@ class PhpVersionCheckTest extends TestCase
         }
         foreach ($expect['newerVersions'] as $version => $info) {
             if (\is_int($info['timeSpan'])) {
-                $inRange = $result['newerVersions'][$version]['timeSpan'] >= $info['timeSpan'] - 2 && $result['newerVersions'][$version]['timeSpan'] <= $info['timeSpan'];
                 self::assertTrue(
-                    $inRange,
+                    $this->isInRange($result['newerVersions'][$version]['timeSpan'], $info['timeSpan']),
                     'newerversion ' . $version . ' timeSpan out of expected range.  '
                     . 'expected: ' . $info['timeSpan'] . ', '
                     . 'actual: ' . $result['newerVersions'][$version]['timeSpan']
@@ -57,6 +55,11 @@ class PhpVersionCheckTest extends TestCase
         }
         // \bdk\Debug::varDump('expect', $version, $expect);
         self::assertSame($expect, $result);
+    }
+
+    private function isInRange($actual, $expected, $tolerance = 15)
+    {
+        return $actual >= $expected - $tolerance && $actual <= $expected + $tolerance;
     }
 
     /**

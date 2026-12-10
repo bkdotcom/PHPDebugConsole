@@ -24,7 +24,7 @@ class DateFormatterTest extends TestCase
 
     public static function providerFormat()
     {
-        $dateTime = new \DateTimeImmutable('2026-12-09 14:30:00.123456', new \DateTimeZone('America/New_York'));
+        $dateTime = new \DateTime('2026-12-09 14:30:00.123456', new \DateTimeZone('America/New_York'));
         $timestamp = $dateTime->getTimestamp();
         $tz = 'America/Chicago';
         return array(

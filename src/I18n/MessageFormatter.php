@@ -10,7 +10,9 @@
 
 namespace bdk\I18n;
 
+use bdk\I18n\DateFormatter;
 use bdk\I18n\NumberFormatter;
+use bdk\I18n\TimeFormatter;
 use DomainException;
 
 /*
@@ -57,6 +59,7 @@ use DomainException;
  * It only supports the following message formats:
  *  * number formatting
  *  * plural formatting for english ('one' and 'other' selectors)
+ *  * date and time formatting (english only)
  *  * select format
  *  * simple parameters
  *
@@ -297,9 +300,15 @@ class MessageFormatter
             case 'plural':
                 return $this->parseTokenPlural($value, $token);
 
+            case 'date':
+                $format = isset($token[2]) ? $token[2] : 'medium';
+                return DateFormatter::format($value, $format);
+
+            case 'time':
+                $format = isset($token[2]) ? $token[2] : 'medium';
+                return TimeFormatter::format($value, $format);
+
             default:
-                // 'date':  DateFormatter
-                // 'time':
                 // 'spellout':
                 // 'ordinal':
                 // 'duration':

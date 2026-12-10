@@ -169,6 +169,9 @@ class MessageFormatterTest extends TestCase
     {
         $subject = 'Answer to the Ultimate Question of Life, the Universe, and Everything';
 
+        $dt = new \DateTime('2020-01-01 12:34:56', new \DateTimeZone('America/New_York'));
+        $tzDefault = new \DateTimeZone(\date_default_timezone_get());
+
         return [
             'basic' => [
                 '{subject} is {n}',
@@ -373,6 +376,38 @@ class MessageFormatterTest extends TestCase
                 ['part' => 'giblets'],
                 false,
                 'Message pattern is invalid.',
+            ],
+
+            'date.noFormat' => [
+                '{datetime, date}',
+                ['datetime' => $dt],
+                'Jan 1, 2020',
+            ],
+            'date.format' => [
+                '{datetime, date, short}',
+                ['datetime' => $dt],
+                '1/1/20',
+            ],
+            'date.specify' => [
+                '{datetime, date, yyyy-MM-dd}',
+                ['datetime' => $dt],
+                '2020-01-01',
+            ],
+
+            'time.noFormat' => [
+                '{datetime, time}',
+                ['datetime' => $dt],
+                $dt->setTimeZone($tzDefault)->format('g:i:s A'),
+            ],
+            'time.format' => [
+                '{datetime, time, short}',
+                ['datetime' => $dt],
+                $dt->setTimeZone($tzDefault)->format('g:i A'),
+            ],
+            'time.specify' => [
+                '{datetime, date, HH:mm:ss}',
+                ['datetime' => $dt],
+                $dt->setTimeZone($tzDefault)->format('H:i:s'),
             ],
         ];
     }

@@ -40,6 +40,8 @@ class LogPhpVersionCheckTest extends DebugTestFramework
             $this->getLogEntries(null, 'alerts'),
             $this->getLogEntries()
         );
+        // \bdk\Debug::varDump('expectedLogEntries', $expectedLogEntries);
+        // \bdk\Debug::varDump('actualLogEntries', $actualLogEntries);
         $this->assertLogEntries($expectedLogEntries, $actualLogEntries);
     }
 

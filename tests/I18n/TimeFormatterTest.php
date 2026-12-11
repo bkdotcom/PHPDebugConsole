@@ -24,10 +24,10 @@ class TimeFormatterTest extends TestCase
 
     public static function providerFormat()
     {
-        $dateTime = new \DateTimeImmutable('2026-12-09 14:30:00.123456', new \DateTimeZone('America/New_York'));
+        $dateTime = new \DateTime('2026-12-09 14:30:00.123456', new \DateTimeZone('America/New_York'));
         $timestamp = $dateTime->getTimestamp();
         $tz = 'America/Chicago';
-        $tzDefault = new \DateTimeZone(date_default_timezone_get());
+        $tzDefault = new \DateTimeZone(\date_default_timezone_get());
         return array(
             'ts.short' => [$timestamp, 'short', $tz, '1:30 PM'],
             'ts.medium' => [$timestamp, 'medium', $tz, '1:30:00 PM'],

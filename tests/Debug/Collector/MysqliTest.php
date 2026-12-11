@@ -77,6 +77,7 @@ EOD;
                 $e->getFile(),
                 $e->getLine()
             ) . "\n";
+            echo $e->getTraceAsString() . "\n";
         }
 
         \restore_error_handler();

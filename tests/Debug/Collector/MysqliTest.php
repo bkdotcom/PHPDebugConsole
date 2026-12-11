@@ -59,6 +59,7 @@ EOD;
         \set_error_handler(static function ($errType, $errMsg, $file, $line) use (&$error) {
             $error = true;
             echo \sprintf('Error %s - %s:%s', $errMsg, $file, $line) . "\n";
+            \bdk\Debug::varDump('backtrace', \debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
         });
         try {
             self::$client = new MySqli(

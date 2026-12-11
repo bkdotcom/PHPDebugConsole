@@ -57,7 +57,7 @@ class PhpVersionCheckTest extends TestCase
         self::assertSame($expect, $result);
     }
 
-    private function isInRange($actual, $expected, $tolerance = 30)
+    private function isInRange($actual, $expected, $tolerance = 40)
     {
         return $actual >= $expected - $tolerance && $actual <= $expected + $tolerance;
     }

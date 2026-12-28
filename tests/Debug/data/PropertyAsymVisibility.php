@@ -7,6 +7,7 @@
 use bdk\Debug\Abstraction\Abstracter;
 use bdk\Debug\Abstraction\Type;
 use bdk\Test\Debug\Fixture\PropertyAsymVisibility;
+use bdk\Utility\Reflection;
 
 return array(
     'attributes' => array(),
@@ -18,6 +19,7 @@ return array(
     'definition' => array(
         'extensionName' => null,
         'fileName' => TEST_DIR . '/Debug/Fixture/PropertyAsymVisibility.php',
+        'id' => Reflection::classId('bdk\\Test\\Debug\\Fixture\\PropertyAsymVisibility'),
         'startLine' => 8,
     ),
     'extends' => array(),

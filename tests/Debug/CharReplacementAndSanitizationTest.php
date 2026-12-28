@@ -39,6 +39,7 @@ class CharReplacementAndSanitizationTest extends DebugTestFramework
                     'entry' => static function (LogEntry $logEntry) {
                         $actual = Helper::deObjectifyData($logEntry['args'][0]->getValues(), true, false, true);
                         $expect = require __DIR__ . '/data/ConfusableIdentifiers.php';
+                        $expect['definition']['id'] = $actual['definition']['id'];
                         // \bdk\Debug::varDump('expect', $expect);
                         // \bdk\Debug::varDump('actual', $actual);
                         self::assertSame($expect, $actual);

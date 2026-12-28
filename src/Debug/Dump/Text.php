@@ -115,7 +115,7 @@ class Text extends Base
             $args[0] = \rtrim($args[0]) . ' ';
         }
 
-        $args = $this->buildArgStringArgs($args);
+        $args = $this->buildArgStringArgs($args, $meta);
         return $glueAfterFirst
             ? \implode($glue, $args)
             : $args[0] . \implode($glue, \array_slice($args, 1));
@@ -125,17 +125,20 @@ class Text extends Base
      * Return array of dumped arguments
      *
      * @param array $args arguments
+     * @param array $meta meta values
      *
      * @return array
      */
-    private function buildArgStringArgs(array $args)
+    private function buildArgStringArgs(array $args, array $meta)
     {
-        return \array_map(function ($arg, $i) {
+        return \array_map(function ($arg, $i) use ($meta) {
             list($type, $typeMore) = $this->debug->abstracter->type->getType($arg);
             $isNumericString = $type === Type::TYPE_STRING
                 && \in_array($typeMore, [Type::TYPE_STRING_NUMERIC, Type::TYPE_TIMESTAMP], true);
             $dumped = $this->valDumper->dump($arg, array(
-                'addQuotes' => $i !== 0 || $isNumericString || $type !== Type::TYPE_STRING,
+                'addQuotes' => isset($meta['addQuotes'])
+                    ? $meta['addQuotes']
+                    : $i !== 0 || $isNumericString || $type !== Type::TYPE_STRING,
                 // 'sanitize' => $i === 0
                     // ? $meta['sanitizeFirst']
                     // : $meta['sanitize'],
@@ -154,7 +157,7 @@ class Text extends Base
      * @param array       $args     arguments
      * @param string|null $metaGlue glue specified in meta values
      *
-     * @return [string, bool] glue, glueAfterFirst
+     * @return list{string,bool} glue, glueAfterFirst
      */
     private function getArgGlue(array $args, $metaGlue)
     {

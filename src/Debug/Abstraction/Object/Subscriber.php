@@ -18,6 +18,7 @@ use bdk\Debug\Abstraction\Object\Abstraction as ObjectAbstraction;
 use bdk\Debug\Abstraction\Object\PropertiesDom;
 use bdk\Debug\Abstraction\Type;
 use bdk\PubSub\SubscriberInterface;
+use bdk\Utility\Reflection;
 use Exception;
 use mysqli;
 use ReflectionFunction;
@@ -201,9 +202,10 @@ class Subscriber implements SubscriberInterface
         $this->abstractObject->methods->add($abs);
         $ref = new ReflectionFunction($abs->getSubject());
         $abs['definition'] = array(
-            'extensionName' => $ref->getExtensionName(),
-            'fileName' => $ref->getFileName(),
-            'startLine' => $ref->getStartLine(),
+            'extensionName' => $ref->getExtensionName() ?: null,
+            'fileName' => $ref->getFileName() ?: null,
+            'id' => Reflection::classId($ref),
+            'startLine' => $ref->getStartLine() ?: null,
         );
         $this->abstractObject->properties->addDebugProperties($abs);
     }

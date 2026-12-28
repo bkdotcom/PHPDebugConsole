@@ -3,8 +3,8 @@
 Contributors: bkdotcom
 Tags: debug logging developer
 License: MIT
-Tested up to: 6.8
-Stable tag: 3.5
+Tested up to: 7.2
+Stable tag: 3.6
 
 Log, Debug, Inspect ("Debug Bar" on steroids)
 
@@ -45,6 +45,11 @@ Other output options
 Use automatic installer.
 
 == Changelog ==
+
+= 3.6 =
+- PHP Version reporting
+- caching
+- internal updates
 
 = 3.5 =
 - Initial release

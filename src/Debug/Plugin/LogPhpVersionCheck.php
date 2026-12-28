@@ -11,6 +11,7 @@
 namespace bdk\Debug\Plugin;
 
 use bdk\Debug;
+use bdk\Debug\Plugin\LogPhp;
 use bdk\Utility\PhpVersionCheck;
 use DateTime;
 
@@ -19,6 +20,9 @@ use DateTime;
  */
 class LogPhpVersionCheck
 {
+    /** @var int timestamp when cache expires */
+    private $cacheExpires;
+
     /** @var Debug */
     private $debug;
 
@@ -33,12 +37,6 @@ class LogPhpVersionCheck
 
     /** @var array<string,mixed> */
     private $versionInfo = array();
-
-    /** @var string */
-    private static $phpVersion = PHP_VERSION; // allows for testing with different versions
-
-    /** @var DateTime|null */
-    private $dateTimeSupportEnd;
 
     /**
      * Constructor
@@ -57,60 +55,18 @@ class LogPhpVersionCheck
      */
     public function log()
     {
-        $logEntries = $this->getVersionLogEntries();
-        foreach ($logEntries as $entry) {
+        $this->setVersionLogEntries();
+        foreach ($this->logEntries as $entry) {
             $entry = \array_replace(['log', [], []], $entry);
             $meta = $this->debug->meta($entry[2]);
             $args = \array_merge($entry[1], [$meta]);
+            foreach ($args as $i => $arg) {
+                if (\is_string($arg) && \strpos($arg, '{relTime}') !== false) {
+                    $tsDiff = $this->cacheExpires - \time();
+                    $args[$i] = \str_replace('{relTime}', $this->relTime($tsDiff), $arg);
+                }
+            }
             \call_user_func_array([$this->debug, $entry[0]], $args);
-        }
-    }
-
-    /**
-     * Return logEntries
-     *
-     * @return list<array{0:string,1:list<mixed>,2:array<string,mixed>}>
-     */
-    private function getVersionLogEntries()
-    {
-        $cache = $this->debug->getCache();
-        $cacheKey = 'phpVersion_' . static::$phpVersion . '_LogEntries';
-        if ($cache->has($cacheKey)) {
-            return $cache->get($cacheKey);
-        }
-        $versionCheck = new PhpVersionCheck();
-        $this->versionInfo = $versionCheck->check(static::$phpVersion);
-        $this->dateTimeSupportEnd = $this->versionInfo['queriedVersion']['supportEnd']
-            ? new DateTime($this->versionInfo['queriedVersion']['supportEnd'])
-            : null;
-
-        $this->logEntries = [];
-        $this->checkUnknown();
-        $this->checkSupported();
-        $this->checkSupportEndingSoon();
-        $this->checkPatches();
-        $this->checkNewerVersions();
-
-        $cache->set($cacheKey, $this->logEntries, 3600 * 24 * 7);
-        return $this->logEntries;
-    }
-
-    /**
-     * Check if version is found in official php version history
-     *
-     * @return void
-     */
-    private function checkUnknown()
-    {
-        $queriedVersion = $this->versionInfo['queriedVersion'];
-        if ($queriedVersion['date'] === null) {
-            $this->logEntries[] = array(
-                'warn',
-                [$this->debug->i18n->trans('php.version.not-found', array(
-                    'version' => $queriedVersion['version'],
-                ))],
-                $this->detectFilesFalseMeta,
-            );
         }
     }
 
@@ -138,48 +94,6 @@ class LogPhpVersionCheck
         $this->logEntries[] = [
             'info',
             [$msg],
-        ];
-    }
-
-    /**
-     * Check if the PHP version is supported
-     *
-     * @return void
-     */
-    private function checkSupported()
-    {
-        $queriedVersion = $this->versionInfo['queriedVersion'];
-        if ($queriedVersion['supported'] || !$this->dateTimeSupportEnd) {
-            return;
-        }
-        $this->logEntries[] = [
-            'alert',
-            [$this->debug->i18n->trans('php.version.support-ended', array(
-                'majorMinor' => $queriedVersion['versionParsed']['majorMinor'],
-                'supportEnd' => $this->dateTimeSupportEnd,
-            ))],
-        ];
-    }
-
-    /**
-     * Check if PHP support ending soon
-     *
-     * @return void
-     */
-    private function checkSupportEndingSoon()
-    {
-        $year = 3600 * 24 * 365;
-        $timeSpan = $this->versionInfo['queriedVersion']['timeSpan'];
-
-        if ($timeSpan === null || $timeSpan < 0 || $timeSpan > $year) {
-            return;
-        }
-        $this->logEntries[] = [
-            'info',
-            [$this->debug->i18n->trans('php.version.support-ending-soon', array(
-                'majorMinor' => $this->versionInfo['queriedVersion']['versionParsed']['majorMinor'],
-                'supportEnd' => $this->dateTimeSupportEnd,
-            ))],
         ];
     }
 
@@ -220,5 +134,147 @@ class LogPhpVersionCheck
             'info',
             [$this->debug->i18n->trans('php.version.patches-available', $values)],
         ];
+    }
+
+    /**
+     * Check if the PHP version is supported
+     *
+     * @return void
+     */
+    private function checkSupported()
+    {
+        $queriedVersion = $this->versionInfo['queriedVersion'];
+        if ($queriedVersion['supported'] || !$queriedVersion['supportEnd']) {
+            return;
+        }
+        $this->logEntries[] = [
+            'alert',
+            [$this->debug->i18n->trans('php.version.support-ended', array(
+                'majorMinor' => $queriedVersion['versionParsed']['majorMinor'],
+                'supportEnd' => new DateTime($queriedVersion['supportEnd']),
+            ))],
+        ];
+    }
+
+    /**
+     * Check if PHP support ending soon
+     *
+     * @return void
+     */
+    private function checkSupportEndingSoon()
+    {
+        $queriedVersion = $this->versionInfo['queriedVersion'];
+        $year = 3600 * 24 * 365;
+        $timeSpan = $queriedVersion['timeSpan'];
+
+        if ($timeSpan === null || $timeSpan < 0 || $timeSpan > $year) {
+            return;
+        }
+        $this->logEntries[] = [
+            'info',
+            [$this->debug->i18n->trans('php.version.support-ending-soon', array(
+                'majorMinor' => $queriedVersion['versionParsed']['majorMinor'],
+                'supportEnd' => new DateTime($queriedVersion['supportEnd']),
+            ))],
+        ];
+    }
+
+    /**
+     * Check if version is found in official php version history
+     *
+     * @return void
+     */
+    private function checkUnknown()
+    {
+        $queriedVersion = $this->versionInfo['queriedVersion'];
+        if ($queriedVersion['date'] === null) {
+            $this->logEntries[] = array(
+                'warn',
+                [$this->debug->i18n->trans('php.version.not-found', array(
+                    'version' => $queriedVersion['version'],
+                ))],
+                $this->detectFilesFalseMeta,
+            );
+        }
+    }
+
+    /**
+     * Check if most current version
+     *
+     * @return void
+     */
+    private function checkUpToDate()
+    {
+        $isUpToDate = empty($this->versionInfo['queriedVersion']['availablePatches'])
+            && empty($this->versionInfo['newerVersions']);
+        $isKnown = $this->versionInfo['queriedVersion']['date'] !== null;
+        if ($isUpToDate && $isKnown) {
+            $this->logEntries[] = [
+                'info',
+                [
+                    $this->debug->i18n->trans('php.version.up-to-date'),
+                    $this->debug->i18n->trans('php.version.next-check'),
+                ],
+                array(
+                    'addQuotes' => false,
+                    'glue' => '  ',
+                ),
+            ];
+        }
+    }
+
+    /**
+     * Get relative time in minutes, hours, or days
+     *
+     * @param int $seconds Time interval (in seconds)
+     *
+     * @return string
+     */
+    private function relTime($seconds)
+    {
+        $minutes = \round($seconds / 60);
+        if ($minutes < 60) {
+            return $this->debug->i18n->trans('relTime.minutes', array('minutes' => $minutes));
+        }
+        $hours = \round($seconds / 3600);
+        if ($hours < 24) {
+            return $this->debug->i18n->trans('relTime.hours', array('hours' => $hours));
+        }
+        $days = \round($seconds / 3600 / 24);
+        return $this->debug->i18n->trans('relTime.days', array('days' => $days));
+    }
+
+    /**
+     * Return logEntries
+     *
+     * @return void
+     */
+    private function setVersionLogEntries()
+    {
+        $cache = $this->debug->getCache();
+        $cacheKey = 'phpVersion_' . LogPhp::$phpVersion . '_LogEntries_' . $this->debug->i18n->getLocale();
+        if ($cache->has($cacheKey)) {
+            $cached = $cache->get($cacheKey);
+            $this->cacheExpires = $cached['cacheExpires'];
+            $this->logEntries = $cached['logEntries'];
+            return;
+        }
+        $versionCheck = new PhpVersionCheck();
+        $this->versionInfo = $versionCheck->check(LogPhp::$phpVersion);
+
+        $ttl = 3600 * 24 * 7;
+        $this->cacheExpires = \time() + $ttl;
+        $this->logEntries = [];
+        $this->checkUnknown();
+        $this->checkUpToDate();
+        $this->checkSupported();
+        $this->checkSupportEndingSoon();
+        $this->checkPatches();
+        $this->checkNewerVersions();
+
+        $cache->set($cacheKey, array(
+            'cacheExpires' => $this->cacheExpires,
+            'logEntries' => $this->logEntries,
+        ), $ttl);
     }
 }

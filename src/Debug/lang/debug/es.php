@@ -194,16 +194,22 @@ return array(
     'php.server-api' => 'API del servidor',
     'php.thread-safe' => 'Seguro para hilos',
     'php.version.newer-available' => 'Nuevas versiones de PHP {count, plural, =1{disponible} other{disponibles}}: {versions}',
+    'php.version.next-check' => 'Próxima comprobación: {relTime}',
     'php.version.not-found' => 'Versión {version} no encontrada en el historial de versiones de PHP',
     'php.version.patches-available' => '{version} está disponible (publicada el {releaseDate, date, medium}).',
     'php.version.patches-available-security' => 'Actualice a {version} (publicada el {releaseDate, date, medium}) para recibir {securityCount, plural, =1{una corrección de seguridad} other{# correcciones de seguridad}}.',
     'php.version.support-ended' => 'El soporte de PHP para {majorMinor} finalizó el {supportEnd, date, medium}.  Es hora de actualizar.',
     'php.version.support-ending-soon' => 'El soporte de PHP para {majorMinor} finalizará el {supportEnd, date, medium}',
+    'php.version.up-to-date' => 'PHP está actualizado.',
     'php.version.upgrade-to-supported' => 'Considere actualizar a una versión compatible de PHP: {versions}',
 
     'plugin.missing-class' => 'definición de array de plugin sin valor "class"',
     'plugin.not-exist' => 'no existe tal plugin',
     'psr3.invalid-level' => 'Nivel inválido: {level}',
+
+    'relTime.days' => '{days, plural, one {# día} other {# días}}',
+    'relTime.hours' => '{hours, plural, one {# hora} other {# horas}}',
+    'relTime.minutes' => '{minutes, plural, one {# minuto} other {# minutos}}',
 
     'request' => 'Solicitud',
     'request.body' => 'cuerpo de la solicitud',

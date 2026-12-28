@@ -12,10 +12,10 @@ class TimeFormatter extends AbstractDateTimeFormatter
 {
     /** @var array<string,string> */
     private static $predefinedFormats = array(
-        'short'  => 'h:mm a',         // 2:30 PM
-        'medium' => 'h:mm:ss a',      // 2:30:00 PM
-        'long'   => 'h:mm:ss a z',    // 2:30:00 PM CST
         'full'   => 'h:mm:ss a zzzz', // 2:30:00 PM Central Standard Time
+        'long'   => 'h:mm:ss a z',    // 2:30:00 PM CST
+        'medium' => 'h:mm:ss a',      // 2:30:00 PM
+        'short'  => 'h:mm a',         // 2:30 PM
     );
 
     /**

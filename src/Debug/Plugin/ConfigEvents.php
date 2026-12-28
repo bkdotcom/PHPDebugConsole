@@ -138,9 +138,10 @@ class ConfigEvents implements SubscriberInterface
             ? $server['PWD']
             : \dirname($server['SCRIPT_FILENAME'] ?: $server['PHP_SELF'] ?: $server['SCRIPT_NAME']);
         $path = \realpath($path);
+        $pathHash = \md5($path);
         return \sys_get_temp_dir() . DIRECTORY_SEPARATOR
             . 'PHPDebugConsoleCache' . DIRECTORY_SEPARATOR
-            . \trim(\str_replace(DIRECTORY_SEPARATOR, '_', $path), '_');
+            . $pathHash;
     }
 
     /**

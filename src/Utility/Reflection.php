@@ -207,6 +207,44 @@ class Reflection
     }
 
     /**
+     * Get class "id"
+     *
+     * Think of this like `spl_object_id()`, but for a class..  Used to validate cached class definition
+     *
+     * Not necessarily unique, but will change if class definition changes
+     *
+     * @param class-string|ReflectionClass $reflector Classname or Class reflector instance
+     *
+     * @return string
+     */
+    public static function classId($reflector)
+    {
+        if (\is_string($reflector)) {
+            $reflector = new ReflectionClass($reflector);
+        }
+
+        $file = $reflector->getFileName();
+        if ($file !== false && \is_file($file)) {
+            return \hash_file('sha256', $file);
+        }
+
+        if ($reflector->isUserDefined()) {
+            // must be a class created via eval().. let's return a random string
+            return \bin2hex(\random_bytes(16));
+        }
+
+        $extension = $reflector->getExtension();
+        $version = null;
+        if ($extension !== null) {
+            $version = $extension->getVersion();
+        }
+        $version = $version !== null && $version !== ''
+            ? $version
+            : PHP_VERSION;
+        return \hash('sha256', $reflector->getName() . ':' . $version);
+    }
+
+    /**
      * Get inaccessible property value via reflection
      *
      * @param object|class-string $obj  Object instance or classname

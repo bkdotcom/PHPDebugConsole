@@ -67,9 +67,16 @@ class SerializeLogTest extends DebugTestFramework
             \ksort($dataExpect['log'][1][1][0]['object']);
             $dataExpect['log'][1][1][0]['string (timestamp)'] = (string) \strtotime('2026-01-01 12:34:56 UTC');
         }
+        if (\version_compare($version, '3.6', '<')) {
+            $dataExpect['classDefinitions']['Simple']['methods']['foo']['return']['type']['allowsNull'] = null;
+            unset($dataExpect['classDefinitions']['Simple']['definition']['id']);
+        }
 
-        // \bdk\Debug::varDump('expect', $dataExpect);
-        // \bdk\Debug::varDump('actual', $this->helper->deObjectifyData($data, false));
+        if ($version === '3.6') {
+            // \bdk\Debug::varDump('version', $version);
+            // \bdk\Debug::varDump('expect', $dataExpect);
+            // \bdk\Debug::varDump('actual', $this->helper->deObjectifyData($data, false));
+        }
 
         self::assertSame($dataExpect, $this->helper->deObjectifyData($data, false));
     }

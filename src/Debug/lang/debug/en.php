@@ -194,16 +194,22 @@ return array(
     'php.server-api' => 'Server API',
     'php.thread-safe' => 'Thread Safe',
     'php.version.newer-available' => 'Newer PHP {count, plural, =1{version is} other{versions are}} available: {versions}',
+    'php.version.next-check' => 'Next check: {relTime}',
     'php.version.not-found' => 'Version {version} not found in PHP version history',
     'php.version.patches-available' => '{version} is available (released {releaseDate, date, medium}).',
     'php.version.patches-available-security' => 'Update to {version} (released {releaseDate, date, medium}) to receive {securityCount, plural, =1{one security patch} other{# security patches}}.',
     'php.version.support-ended' => 'PHP support for {majorMinor} ended {supportEnd, date, medium}.  Time to upgrade.',
     'php.version.support-ending-soon' => 'PHP support for {majorMinor} will end on {supportEnd, date, medium}',
+    'php.version.up-to-date' => 'Php is up to date.',
     'php.version.upgrade-to-supported' => 'Consider upgrading to a supported PHP version: {versions}',
 
     'plugin.missing-class' => 'plugin array definition missing "class" value',
     'plugin.not-exist' => 'no such plugin',
     'psr3.invalid-level' => 'Invalid level: {level}',
+
+    'relTime.days' => '{days, plural, one {# day} other {# days}}',
+    'relTime.hours' => '{hours, plural, one {# hour} other {# hours}}',
+    'relTime.minutes' => '{minutes, plural, one {# minute} other {# minutes}}',
 
     'request' => 'Request',
     'request.body' => 'request body',
@@ -223,6 +229,7 @@ return array(
     'response.incorrect.contentType' => 'It appears {contentTypeDetected} is being sent with the wrong Content-Type',
     'response.output.started' => 'Output started at {file}::{line}',
     'response.without.contentType' => 'It appears {contentTypeDetected} is being sent without a Content-Type header',
+
     'runtime.duration' => 'Built in {duration}',
     'runtime.logged-operations' => 'Logged operations',
     'runtime.memory.overhead' => 'Includes debug overhead',

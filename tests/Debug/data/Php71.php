@@ -10,8 +10,9 @@ return array(
     'constants' => array(),
     // 'debugMethod' => 'log',
     'definition' => array(
-        'extensionName' => false,
+        'extensionName' => null,
         'fileName' => TEST_DIR . '/Debug/Fixture/Php71.php',
+        'id' => \hash_file('sha256', TEST_DIR . '/Debug/Fixture/Php71.php'),
         'startLine' => 10,
     ),
     'extends' => array(),

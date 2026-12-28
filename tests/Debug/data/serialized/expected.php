@@ -21,11 +21,11 @@ return array (
             'cfgFlags' => 29360127,
             'className' => '' . "\0" . 'default' . "\0" . '',
             'constants' => array(),
-            // 'debugMethod' => '',
             'definition' => array(
-                'extensionName' => false,
-                'fileName' => false,
-                'startLine' => false,
+                'extensionName' => null,
+                'fileName' => null,
+                'id' => null,
+                'startLine' => null,
             ),
             'extends' => array(),
             'implements' => array(),
@@ -69,6 +69,7 @@ return array (
             'debug' => \bdk\Debug\Abstraction\Abstracter::ABSTRACTION,
             'definition' => array(
                 'fileName' => '/Users/bkent/Library/CloudStorage/Dropbox/git/bkdotcom/PHPDebugConsole/examples/serialize.php',
+                'id' => '5cf215869c2a5ed6906156b567d7c070f437f987df2a0ff6862ba8092b9a04c8',
                 'startLine' => 18,
             ),
             'implements' => array(
@@ -77,8 +78,7 @@ return array (
             'inheritsFrom' => '' . "\0" . 'default' . "\0" . '',
             'methods' => array(
                 '__toString' => array(
-                    'attributes' => array(
-                    ),
+                    'attributes' => array(),
                     'declaredLast' => 'Simple',
                     'declaredOrig' => 'Simple',
                     'declaredPrev' => null,
@@ -94,7 +94,11 @@ return array (
                     ),
                     'return' => array(
                         'desc' => '',
-                        'type' => 'string',
+                        'type' => array(
+                            'allowsNull' => false,
+                            'php' => 'string',
+                            'phpDoc' => null,
+                        ),
                     ),
                     'returnValue' => null,
                     'staticVars' => array(),
@@ -112,8 +116,7 @@ return array (
                     'isStatic' => false,
                     'params' => array(
                         0 => array(
-                            'attributes' => array(
-                            ),
+                            'attributes' => array(),
                             'defaultValue' => \bdk\Debug\Abstraction\Abstracter::UNDEFINED,
                             'desc' => 'the string you want to foo',
                             'isOptional' => false,
@@ -121,7 +124,11 @@ return array (
                             'isPromoted' => false,
                             'isVariadic' => false,
                             'name' => 'bar',
-                            'type' => 'string',
+                            'type' => array(
+                                'allowsNull' => false,
+                                'php' => null,
+                                'phpDoc' => 'string',
+                            ),
                         ),
                     ),
                     'phpDoc' => array(
@@ -130,7 +137,11 @@ return array (
                     ),
                     'return' => array(
                         'desc' => 'the fooed string',
-                        'type' => 'string',
+                        'type' => array(
+                            'allowsNull' => false,
+                            'php' => null,
+                            'phpDoc' => 'string',
+                        ),
                     ),
                     'staticVars' => array(),
                     'visibility' => 'private',
@@ -155,7 +166,11 @@ return array (
                         'desc' => '',
                         'summary' => '',
                     ),
-                    'type' => null,
+                    'type' => array(
+                        'allowsNull' => true,
+                        'php' => null,
+                        'phpDoc' => null,
+                    ),
                     'value' => 'I\'m a private property',
                     'valueFrom' => 'value',
                     'visibility' => array(
@@ -199,7 +214,6 @@ return array (
                     'null' => null,
                     'object' => array(
                         'debug' => \bdk\Debug\Abstraction\Abstracter::ABSTRACTION,
-                        // 'debugMethod' => 'log',
                         'inheritsFrom' => 'Simple',
                         'methods' => array(
                             '__toString' => array(
@@ -260,7 +274,6 @@ return array (
                                 'key' => 'population',
                             ),
                         ),
-                        // 'haveObjectRow' => false,
                         'sortable' => true,
                     ),
                     'rows' => array(

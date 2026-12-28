@@ -63,8 +63,9 @@ return array(
     ),
     // 'debugMethod' => 'log',
     'definition' => array(
-        'extensionName' => false,
+        'extensionName' => null,
         'fileName' => TEST_DIR . '/Debug/Fixture/ConfusableIdentifiers.php',
+        'id' => null,
         'startLine' => 35,
     ),
     'extends' => array(

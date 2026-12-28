@@ -22,6 +22,8 @@ class Plugin
             'errorReporting' => true,
             'files' => false,
             'phpInfo' => true,
+            'phpVersion' => true,
+            'phpVersionCheck' => true,
             'serverVals' => true,
             'session' => false,
         ),

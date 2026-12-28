@@ -2,6 +2,7 @@
 
 namespace bdk\Proxy;
 
+use bdk\Utility\Reflection as ReflectionUtil;
 use Reflection;
 use ReflectionClass;
 use ReflectionException;
@@ -83,6 +84,7 @@ class ClassDefFactory
         }
         $reflection = new ReflectionClass($className);
         $classDef = array(
+            'hash' => ReflectionUtil::classId($reflection),
             'interfaces' => $reflection->getInterfaceNames(),
             'isInterface' => $reflection->isInterface(),
             'methods' => $this->getMethodDefinitions($reflection),

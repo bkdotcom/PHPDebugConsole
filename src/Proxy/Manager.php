@@ -3,6 +3,9 @@
 namespace bdk\Proxy;
 
 use bdk\Cache\FileSystem as FileSystemCache;
+use bdk\Proxy\ClassDefFactory;
+use bdk\Proxy\ProxiedClassBuilder;
+use bdk\Utility\Reflection as ReflectionUtil;
 use InvalidArgumentException;
 use Psr\SimpleCache\CacheInterface;
 use ReflectionClass;
@@ -60,6 +63,70 @@ class Manager
     }
 
     /**
+     * Builds and loads proxy class for given subject class name.
+     *
+     * @param class-string $subjectClassName Fully qualified class or interface name
+     *
+     * @return void
+     */
+    public function autoloadProxyClass($subjectClassName)
+    {
+        $proxyClassName = self::getProxyShortName($subjectClassName);
+
+        if (\class_exists($proxyClassName, false)) {
+            // already defined (in memory)
+            return;
+        }
+
+        $classDeclaration = null;
+
+        if ($this->cache) {
+            $classDeclaration = $this->cache->get($proxyClassName);
+        }
+
+        if ($classDeclaration && \preg_match('/^\/\/ id: (\S+)/', $classDeclaration, $matches)) {
+            $cachedId = $matches[1];
+            $currentId = ReflectionUtil::classId($subjectClassName);
+            if ($cachedId !== $currentId) {
+                $classDeclaration = null;
+            }
+        }
+
+        if (!$classDeclaration) {
+            $classDef = $this->getClassDef($subjectClassName);
+            $classDeclaration = $this->proxiedClassBuilder->build($classDef);
+            if ($this->cache) {
+                $this->cache->set($proxyClassName, $classDeclaration);
+            }
+        }
+
+        // @phpcs:ignore Squiz.PHP.Eval.Discouraged
+        eval($classDeclaration);
+    }
+
+    /**
+     * Creates an object that proxies the given class
+     *
+     * Note that the created proxy will not have a subject set,
+     * so it will not be functional until a subject is assigned to it.
+     *
+     * @param class-string $className The class or interface name to be proxied.
+     *
+     * @return object The created proxy instance.
+     *
+     * @throws InvalidArgumentException If the provided class name is not a string
+     */
+    public function buildFromClassName($className)
+    {
+        if (!\is_string($className)) {
+            throw new InvalidArgumentException('Class name must be a string');
+        }
+        $this->autoloadProxyClass($className);
+        $proxyClassName = self::getProxyShortName($className);
+        return $this->instantiateProxy($proxyClassName);
+    }
+
+    /**
      * Creates an object that proxies the given subject.
      *
      * @param object $subject The object to be proxied.
@@ -104,62 +171,6 @@ class Manager
             throw new InvalidArgumentException('Cache must implement Psr\SimpleCache\CacheInterface');
         }
         $this->cache = $cache;
-    }
-
-    /**
-     * Creates an object the proxies the given class
-     *
-     * Note that the created proxy will not have a subject set,
-     * so it will not be functional until a subject is assigned to it.
-     *
-     * @param class-string $className The class or interface name to be proxied.
-     *
-     * @return object The created proxy instance.
-     *
-     * @throws InvalidArgumentException If the provided class name is not a string
-     */
-    public function buildFromClassName($className)
-    {
-        if (!\is_string($className)) {
-            throw new InvalidArgumentException('Class name must be a string');
-        }
-        $this->autoloadProxyClass($className);
-        $proxyClassName = self::getProxyShortName($className);
-        return $this->instantiateProxy($proxyClassName);
-    }
-
-    /**
-     * Builds and loads proxy class for given subject class name.
-     *
-     * @param class-string $subjectClassName Fully qualified class or interface name
-     *
-     * @return void
-     */
-    public function autoloadProxyClass($subjectClassName)
-    {
-        $proxyClassName = self::getProxyShortName($subjectClassName);
-
-        if (\class_exists($proxyClassName, false)) {
-            // already defined (in memory)
-            return;
-        }
-
-        $classDeclaration = null;
-
-        if ($this->cache) {
-            $classDeclaration = $this->cache->get($proxyClassName);
-        }
-
-        if (!$classDeclaration) {
-            $classDef = $this->getClassDef($subjectClassName);
-            $classDeclaration = $this->proxiedClassBuilder->build($classDef);
-            if ($this->cache) {
-                $this->cache->set($proxyClassName, $classDeclaration);
-            }
-        }
-
-        // @phpcs:ignore Squiz.PHP.Eval.Discouraged
-        eval($classDeclaration);
     }
 
     /**

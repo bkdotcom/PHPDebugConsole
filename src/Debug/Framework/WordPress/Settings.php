@@ -49,6 +49,9 @@ class Settings extends AbstractComponent implements AssetProviderInterface, Subs
             table.form-table tr.indent th label {
                 padding-left: 2em;
             }
+            label.disabled {
+                opacity: 0.70;
+            }
             '],
             'script' => [__DIR__ . '/Settings/settings.js'],
         );
@@ -138,7 +141,15 @@ class Settings extends AbstractComponent implements AssetProviderInterface, Subs
         $sanitized = FormProcessor::getValues($this->controls, $post);
         $sanitized = $sanitized[self::GROUP_NAME];
         $sanitized['emailMin'] = $sanitized['waitThrottle'];
-        $sanitized['logEnvInfo'] = \array_fill_keys($this->debug->arrayUtil->pathGet($sanitized, ['logEnvInfo'], []), true);
+
+        $logEnvInfo = array();
+        $logEnvInfoCheckedKeys = $this->debug->arrayUtil->pathGet($sanitized, ['logEnvInfo'], []);
+        foreach ($this->controls['logEnvInfo']['options'] as $optionInfo) {
+            $name = $optionInfo['value'];
+            $logEnvInfo[$name] = \in_array($name, $logEnvInfoCheckedKeys, true);
+        }
+        $sanitized['logEnvInfo'] = $logEnvInfo;
+
         $sanitized['passwordHash'] = $this->getPasswordHash($sanitized);
         $sanitized['plugins']['routeDiscord']['throttleMin'] = $sanitized['waitThrottle'];
         $sanitized['plugins']['routeSlack']['throttleMin'] = $sanitized['waitThrottle'];

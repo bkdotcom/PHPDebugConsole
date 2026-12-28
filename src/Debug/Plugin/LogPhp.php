@@ -18,11 +18,14 @@ use bdk\PubSub\Event;
 use bdk\PubSub\SubscriberInterface;
 
 /**
- * Log PHP info, Error Reporting and $_SERVER vals
+ * Log PHP version info, Error Reporting and $_SERVER vals
  */
 class LogPhp implements SubscriberInterface
 {
     use AssertSettingTrait;
+
+    /** @var string */
+    public static $phpVersion = PHP_VERSION; // allows for testing with different versions
 
     /** @var array<string,mixed> */
     protected $cfg = array(
@@ -134,7 +137,7 @@ class LogPhp implements SubscriberInterface
         if (!$this->debug->getCfg('logEnvInfo.phpVersion', Debug::CONFIG_DEBUG)) {
             return;
         }
-        $this->debug->log('PHP ' . $this->debug->i18n->trans('word.version'), PHP_VERSION);
+        $this->debug->log('PHP ' . $this->debug->i18n->trans('word.version'), static::$phpVersion);
         if ($this->debug->getCfg('logEnvInfo.phpVersionCheck', Debug::CONFIG_DEBUG)) {
             $phpVersionCheck = new LogPhpVersionCheck($this->debug);
             $phpVersionCheck->log();

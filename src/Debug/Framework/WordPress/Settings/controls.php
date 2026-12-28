@@ -78,6 +78,8 @@ return array(
             'errorReporting' => \_x('Issues with error reporting', 'settings.control.logEnvInfo.option.errorReporting', 'debug-console-php'),
             'files' => \_x('Files included', 'settings.control.logEnvInfo.option.files', 'debug-console-php'),
             'phpInfo' => \_x('Php information', 'settings.control.logEnvInfo.option.phpInfo', 'debug-console-php'),
+            'phpVersion' => \_x('Php Version', 'settings.control.logEnvInfo.option.phpVersion', 'debug-console-php'),
+            'phpVersionCheck' => \_x('Php Version Check', 'settings.control.logEnvInfo.option.phpVersionCheck', 'debug-console-php'),
             'serverVals' => \_x('$_SERVER values', 'settings.control.logEnvInfo.option.serverVals', 'debug-console-php'),
         ),
         'type' => 'checkbox',

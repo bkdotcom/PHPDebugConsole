@@ -15,6 +15,7 @@ use bdk\Utility\PhpDoc\MethodHelper;
 use bdk\Utility\PhpDoc\Parsers;
 use bdk\Utility\PhpDoc\Type;
 use bdk\Utility\Reflection;
+use ReflectionFunction;
 use ReflectionMethod;
 use ReflectionParameter;
 use Reflector;
@@ -187,7 +188,7 @@ class PhpDoc
      */
     private function inherit(array $parsed)
     {
-        if (!$this->reflector) {
+        if (!$this->reflector || $this->reflector instanceof ReflectionFunction) {
             return $parsed;
         }
         $finalReflector = $this->reflector;

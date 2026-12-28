@@ -16,7 +16,7 @@ return array(
     'constants' => array(),
     // 'debugMethod' => 'log',
     'definition' => array(
-        'extensionName' => false,
+        'extensionName' => null,
         'fileName' => TEST_DIR . '/Debug/Fixture/PropertyAsymVisibility.php',
         'startLine' => 8,
     ),

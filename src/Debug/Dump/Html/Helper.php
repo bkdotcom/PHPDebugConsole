@@ -170,7 +170,9 @@ class Helper
             $isNumericString = $type === Type::TYPE_STRING
                 && \in_array($typeMore, [Type::TYPE_STRING_NUMERIC, Type::TYPE_TIMESTAMP], true);
             return $this->dumper->valDumper->dump($arg, array(
-                'addQuotes' => $i !== 0 || $isNumericString || $type !== Type::TYPE_STRING,
+                'addQuotes' => isset($meta['addQuotes'])
+                    ? $meta['addQuotes']
+                    : $i !== 0 || $isNumericString || $type !== Type::TYPE_STRING,
                 'sanitize' => $i === 0
                     ? $meta['sanitizeFirst']
                     : $meta['sanitize'],
@@ -187,7 +189,7 @@ class Helper
      * @param array       $args     arguments
      * @param string|null $metaGlue glue specified in meta values
      *
-     * @return [string, bool] glue, glueAfterFirst
+     * @return list{string,bool} glue, glueAfterFirst
      */
     private function getArgGlue(array $args, $metaGlue)
     {

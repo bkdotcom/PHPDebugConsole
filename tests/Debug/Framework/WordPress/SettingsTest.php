@@ -398,7 +398,14 @@ class SettingsTest extends DebugTestFramework
             'enableEmailer' => false,
             'emailTo' => null,
             'emailMin' => 60,
-            'logEnvInfo' => array(),
+            'logEnvInfo' => array(
+                'errorReporting' => false,
+                'files' => false,
+                'phpInfo' => false,
+                'phpVersion' => false,
+                'phpVersionCheck' => false,
+                'serverVals' => false,
+            ),
             // 'passwordHash' => 'xxxxxxxx',
         ), $return);
     }

@@ -178,8 +178,9 @@ EOD;
                         self::assertSame('Closure', $values['className']);
                         $line = __LINE__ - 10;
                         self::assertSame(array(
-                            'extensionName' => false,
+                            'extensionName' => null,
                             'fileName' => __FILE__,
+                            'id' => \hash_file('sha256', __FILE__),
                             'startLine' => $line,
                         ), $values['definition']);
                         \array_walk($values['properties'], static function ($propInfo, $propName) use ($line) {
@@ -1535,16 +1536,18 @@ EOD;
                         // 'className' => "\x00default\x00",
                         'className' => 'class@anonymous|' . \md5($reflector->getName()),
                         'definition' => array(
-                            'extensionName' => false,
+                            'extensionName' => null,
                             'fileName' => $filepath,
+                            'id' => \hash_file('sha256', $reflector->getFileName()),
                             'startLine' => 12,
                         ),
                     ), $abs->getInheritedValues());
+
                     self::assertArraySubset(array(
                         'className' => 'class@anonymous',
                         /*
                         'definition' => array(
-                            'extensionName' => false,
+                            'extensionName' => null,
                             'fileName' => $filepath,
                             'startLine' => 9,
                         ),
@@ -1583,8 +1586,9 @@ EOD;
                     self::assertArraySubset(array(
                         'className' => 'bdk\Test\Debug\Fixture\AnonBase@anonymous|' . \md5($reflector->getName()),
                         'definition' => array(
-                            'extensionName' => false,
+                            'extensionName' => null,
                             'fileName' => $filepath,
+                            'id' => \hash_file('sha256', $reflector->getFileName()),
                             'startLine' => 69,
                         ),
                     ), $abs->getInheritedValues());
@@ -1593,7 +1597,7 @@ EOD;
                         'className' => 'bdk\\Test\\Debug\\Fixture\\AnonBase@anonymous',
                         /*
                         'definition' => array(
-                            'extensionName' => false,
+                            'extensionName' => null,
                             'fileName' => $filepath,
                             'startLine' => 54,
                         ),
@@ -1695,8 +1699,9 @@ EOD;
                     self::assertArraySubset(array(
                         'className' => 'bdk\Test\Debug\Fixture\AnonBase@anonymous|' . \md5($reflector->getName()),
                         'definition' => array(
-                            'extensionName' => false,
+                            'extensionName' => null,
                             'fileName' => $filepath,
+                            'id' => \hash_file('sha256', $reflector->getFileName()),
                             'startLine' => 80,
                         ),
                     ), $abs->getInheritedValues());
@@ -1704,7 +1709,7 @@ EOD;
                         'className' => 'bdk\\Test\\Debug\\Fixture\\AnonBase@anonymous',
                         /*
                         'definition' => array(
-                            'extensionName' => false,
+                            'extensionName' => null,
                             'fileName' => $filepath,
                             'startLine' => 65,
                         ),

@@ -48,7 +48,7 @@ class Substitution
     }
 
     /**
-     * Handle the not-well documented substitutions
+     * Handle the not-well-documented substitutions
      *
      * @param array $args    arguments
      * @param array $options options

@@ -295,7 +295,8 @@ class Backtrace
         $info['classCalled'] = $info['classContext'];
         $classDeclared = null;
         if ($info['classContext'] !== $info['class']) {
-            $reflector = new \ReflectionMethod($info['classContext'], $info['function']);
+            $function = \preg_replace('/^([^\(]*).*$/', '$1', $info['function']);
+            $reflector = new \ReflectionMethod($info['classContext'], $function);
             $classDeclared = $reflector->getDeclaringClass()->getName();
         }
         if ($classDeclared === $info['classContext']) {

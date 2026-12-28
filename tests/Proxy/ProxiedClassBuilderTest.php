@@ -23,7 +23,9 @@ class ProxiedClassBuilderTest extends TestCase
         $builder = new ProxiedClassBuilder();
         $definition = $manager->getClassDef('bdk\\Test\\Proxy\\Fixture\\WidgetInterface');
         $code = $builder->build($definition);
-        $codeExpected = 'use bdk\Proxy\ProxyTrait;
+        $codeExpected = '// id: ' . \bdk\Utility\Reflection::classId('bdk\\Test\\Proxy\\Fixture\\WidgetInterface') . '
+
+use bdk\Proxy\ProxyTrait;
 
 class bdk_Test_Proxy_Fixture_WidgetInterfaceProxy implements bdk\Test\Proxy\Fixture\WidgetInterface
 {
@@ -81,7 +83,8 @@ EOD;
         $builder = new ProxiedClassBuilder();
         $definition = $factory->getClassDef('bdk\\Test\\Proxy\\Fixture\\FinalNoImplement');
         $code = $builder->build($definition);
-        $codeExpected = <<<'EOD'
+        $codeExpected = '// id: ' . \bdk\Utility\Reflection::classId('bdk\\Test\\Proxy\\Fixture\\FinalNoImplement') . '
+
 use bdk\Proxy\ProxyTrait;
 
 final class bdk_Test_Proxy_Fixture_FinalNoImplementProxy
@@ -90,10 +93,9 @@ final class bdk_Test_Proxy_Fixture_FinalNoImplementProxy
 
     public function count()
     {
-        return $this->proxyCall('count', func_get_args());
+        return $this->proxyCall(\'count\', func_get_args());
     }
-}
-EOD;
+}';
 
         $this->assertSame($codeExpected, $code);
     }
@@ -104,7 +106,9 @@ EOD;
         $builder = new ProxiedClassBuilder();
         $definition = $manager->getClassDef('bdk\\Test\\Proxy\\Fixture\\FinalImplements');
         $code = $builder->build($definition);
-        $codeExpected = 'use bdk\Proxy\ProxyTrait;
+        $codeExpected = '// id: ' . \bdk\Utility\Reflection::classId('bdk\\Test\\Proxy\\Fixture\\FinalImplements') . '
+
+use bdk\Proxy\ProxyTrait;
 
 final class bdk_Test_Proxy_Fixture_FinalImplementsProxy implements bdk\Test\Proxy\Fixture\WidgetInterface
 {
@@ -137,9 +141,11 @@ final class bdk_Test_Proxy_Fixture_FinalImplementsProxy implements bdk\Test\Prox
         }
         $factory = new ClassDefFactory();
         $builder = new ProxiedClassBuilder();
-        $definition = $factory->getClassDef('bdk\\Test\\Proxy\\Fixture\\VariadicAndReference');
+        $classname = 'bdk\\Test\\Proxy\\Fixture\\VariadicAndReference';
+        $definition = $factory->getClassDef($classname);
         $code = $builder->build($definition);
-        $codeExpected = <<<'EOD'
+        $codeExpected = '// id: ' . \bdk\Utility\Reflection::classId($classname) . '
+
 use bdk\Proxy\ProxyTrait;
 
 class bdk_Test_Proxy_Fixture_VariadicAndReferenceProxy extends bdk\Test\Proxy\Fixture\VariadicAndReference
@@ -148,22 +154,22 @@ class bdk_Test_Proxy_Fixture_VariadicAndReferenceProxy extends bdk\Test\Proxy\Fi
 
     public static function byRef(&$paramByRef)
     {
-        return self::proxyCallStatic('byRef', [&$paramByRef]);
+        return self::proxyCallStatic(\'byRef\', [&$paramByRef]);
     }
 
     public function variadic(...$params)
     {
-        return $this->proxyCall('variadic', [...$params]);
+        return $this->proxyCall(\'variadic\', [...$params]);
     }
 
     public function variadicByRef(&...$params)
     {
-        return $this->proxyCall('variadicByRef', [...$params]);
+        return $this->proxyCall(\'variadicByRef\', [...$params]);
     }
-}
-EOD;
+}';
         if (PHP_VERSION_ID < 70400) {
-            $codeExpected = <<<'EOD'
+            $codeExpected = '// id: ' . \bdk\Utility\Reflection::classId($classname) . '
+
 use bdk\Proxy\ProxyTrait;
 
 class bdk_Test_Proxy_Fixture_VariadicAndReferenceProxy extends bdk\Test\Proxy\Fixture\VariadicAndReference
@@ -172,7 +178,7 @@ class bdk_Test_Proxy_Fixture_VariadicAndReferenceProxy extends bdk\Test\Proxy\Fi
 
     public static function byRef(&$paramByRef)
     {
-        return self::proxyCallStatic('byRef', [&$paramByRef]);
+        return self::proxyCallStatic(\'byRef\', [&$paramByRef]);
     }
 
     public function variadic(...$params)
@@ -181,7 +187,7 @@ class bdk_Test_Proxy_Fixture_VariadicAndReferenceProxy extends bdk\Test\Proxy\Fi
         foreach ($params as &$value) {
             $proxyParamsTemp[] = &$value;
         }
-        return $this->proxyCall('variadic', $proxyParamsTemp);
+        return $this->proxyCall(\'variadic\', $proxyParamsTemp);
     }
 
     public function variadicByRef(&...$params)
@@ -190,11 +196,9 @@ class bdk_Test_Proxy_Fixture_VariadicAndReferenceProxy extends bdk\Test\Proxy\Fi
         foreach ($params as &$value) {
             $proxyParamsTemp[] = &$value;
         }
-        return $this->proxyCall('variadicByRef', $proxyParamsTemp);
+        return $this->proxyCall(\'variadicByRef\', $proxyParamsTemp);
     }
-}
-EOD;
-
+}';
         }
 
         $this->assertSame($codeExpected, $code);
@@ -211,9 +215,11 @@ EOD;
         }
         $factory = new ClassDefFactory();
         $builder = new ProxiedClassBuilder();
-        $definition = $factory->getClassDef('bdk\\Test\\Proxy\\Fixture\\TypesDisjunctiveNormalForm');
+        $classname = 'bdk\\Test\\Proxy\\Fixture\\TypesDisjunctiveNormalForm';
+        $definition = $factory->getClassDef($classname);
         $code = $builder->build($definition);
-        $codeExpected = <<<'EOD'
+        $codeExpected = '// id: ' . \bdk\Utility\Reflection::classId($classname) . '
+
 use bdk\Proxy\ProxyTrait;
 
 class bdk_Test_Proxy_Fixture_TypesDisjunctiveNormalFormProxy extends bdk\Test\Proxy\Fixture\TypesDisjunctiveNormalForm
@@ -222,10 +228,9 @@ class bdk_Test_Proxy_Fixture_TypesDisjunctiveNormalFormProxy extends bdk\Test\Pr
 
     public function test((Stringable&Countable)|string|int|null $param): bdk\Test\Proxy\Fixture\WidgetInterface|(Stringable&Countable)|null
     {
-        return $this->proxyCall('test', func_get_args());
+        return $this->proxyCall(\'test\', func_get_args());
     }
-}
-EOD;
+}';
 
         $this->assertSame($codeExpected, $code);
     }
@@ -240,9 +245,11 @@ EOD;
         }
         $factory = new ClassDefFactory();
         $builder = new ProxiedClassBuilder();
-        $definition = $factory->getClassDef('bdk\\Test\\Proxy\\Fixture\\TypesIntersection');
+        $classname = 'bdk\\Test\\Proxy\\Fixture\\TypesIntersection';
+        $definition = $factory->getClassDef($classname);
         $code = $builder->build($definition);
-        $codeExpected = <<<'EOD'
+        $codeExpected = '// id: ' . \bdk\Utility\Reflection::classId($classname) . '
+
 use bdk\Proxy\ProxyTrait;
 
 class bdk_Test_Proxy_Fixture_TypesIntersectionProxy extends bdk\Test\Proxy\Fixture\TypesIntersection
@@ -251,10 +258,9 @@ class bdk_Test_Proxy_Fixture_TypesIntersectionProxy extends bdk\Test\Proxy\Fixtu
 
     public function test(Stringable&Countable $param): Stringable&Countable
     {
-        return $this->proxyCall('test', func_get_args());
+        return $this->proxyCall(\'test\', func_get_args());
     }
-}
-EOD;
+}';
 
         $this->assertSame($codeExpected, $code);
     }
@@ -269,9 +275,11 @@ EOD;
         }
         $factory = new ClassDefFactory();
         $builder = new ProxiedClassBuilder();
-        $definition = $factory->getClassDef('bdk\\Test\\Proxy\\Fixture\\TypesUnion');
+        $classname = 'bdk\\Test\\Proxy\\Fixture\\TypesUnion';
+        $definition = $factory->getClassDef($classname);
         $code = $builder->build($definition);
-        $codeExpected = <<<'EOD'
+        $codeExpected = '// id: ' . \bdk\Utility\Reflection::classId($classname) . '
+
 use bdk\Proxy\ProxyTrait;
 
 class bdk_Test_Proxy_Fixture_TypesUnionProxy extends bdk\Test\Proxy\Fixture\TypesUnion
@@ -280,10 +288,9 @@ class bdk_Test_Proxy_Fixture_TypesUnionProxy extends bdk\Test\Proxy\Fixture\Type
 
     public function test(string|int|null $param): string|int|null
     {
-        return $this->proxyCall('test', func_get_args());
+        return $this->proxyCall(\'test\', func_get_args());
     }
-}
-EOD;
+}';
 
         $this->assertSame($codeExpected, $code);
     }

@@ -247,8 +247,10 @@ class ClassDefFactoryTest extends TestCase
     public function testGetClassDefForClass(): void
     {
         $factory = new ClassDefFactory();
-        $definition = $factory->getClassDef('bdk\\Test\\Proxy\\Fixture\\Widget');
+        $classname = 'bdk\\Test\\Proxy\\Fixture\\Widget';
+        $definition = $factory->getClassDef($classname);
         $expectedDefinition = array(
+            'hash' => \bdk\Utility\Reflection::classId($classname),
             'interfaces' => ['bdk\Test\Proxy\Fixture\WidgetInterface'],
             'isInterface' => false,
             'methods' => [

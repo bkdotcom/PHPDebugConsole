@@ -19,6 +19,7 @@ use bdk\Debug\Abstraction\Object\HelperPhpDoc as PhpDoc;
 use bdk\Debug\Abstraction\Object\Methods;
 use bdk\Debug\Abstraction\Object\Properties;
 use bdk\PubSub\ValueStore;
+use bdk\Utility\Reflection as ReflectionUtil;
 use ReflectionClass;
 
 /**
@@ -59,9 +60,10 @@ class Definition
         'className' => "\x00default\x00",
         'constants' => array(),
         'definition' => array(
-            'extensionName' => false,
-            'fileName' => false,
-            'startLine' => false,
+            'extensionName' => null,
+            'fileName' => null,
+            'id' => null,
+            'startLine' => null,
         ),
         'extends' => array(),
         'implements' => array(),
@@ -140,23 +142,24 @@ class Definition
         }
 
         $cacheKey = $this->helper->getCacheKey($values['className']);
-        $valueStore = $this->getAbstractionFromCache($cacheKey);
+
+        if ($values['className'] !== self::$values['className']) {
+            // not default
+            $valueStore = $this->getAbstractionFromCache($cacheKey, $values['reflector']);
+        }
+
         if ($valueStore) {
             // store in data to keep track of which definitions are used in current request
             $this->debug->data->set($dataPath, $valueStore);
             return $valueStore;
         }
 
-        $valueStoreDefault = $this->getValueStoreDefault();
         if (\array_filter([$obj === self::$values['className'], $values['isMaxDepth'], $values['isExcluded']])) {
             // getting "default", maxDepth, or excluded
-            return $valueStoreDefault;
+            return $this->getValueStoreDefault();
         }
 
-        $abs = new ObjectAbstraction($valueStoreDefault, $this->getValuesInit($values));
-        $abs->setSubject($obj);
-        $this->debug->data->set($dataPath, $abs); // set early to allow recursive references to work
-        $this->doAbstraction($abs);
+        $abs = $this->doAbstraction($obj, $values);
 
         if ($abs['isAnonymous'] === false) {
             $abs['caching'] = true; // affects Abstraction's __serialize behavior (__serialize removes this value)
@@ -228,10 +231,11 @@ class Definition
         $reflector = $abs['reflector'];
         $abs['definition'] = array(
             // note that for a Closure object, this likely isn't the info we want...
-            //   AbstractObjectProperties::addClosure will will set the instance definition info
-            'extensionName' => $reflector->getExtensionName(),
-            'fileName' => $reflector->getFileName(),
-            'startLine' => $reflector->getStartLine(),
+            //   `Object\Subscriber::onStartClosure()` will will set the instance definition info
+            'extensionName' => $reflector->getExtensionName() ?: null,
+            'fileName' => $reflector->getFileName() ?: null,
+            'id' => ReflectionUtil::classId($reflector) ?: null,
+            'startLine' => $reflector->getStartLine() ?: null,
         );
     }
 
@@ -290,12 +294,19 @@ class Definition
      * Collect runtime info
      * attributes, constants, properties, methods, etc
      *
-     * @param ObjectAbstraction $abs Object abstraction instance
+     * @param object|class-string $obj    Subject
+     * @param array               $values Bootstrap values
      *
-     * @return void
+     * @return ObjectAbstraction
      */
-    protected function doAbstraction(ObjectAbstraction $abs)
+    protected function doAbstraction($obj, array $values)
     {
+        $dataPath = ['classDefinitions', $values['className']];
+
+        $abs = new ObjectAbstraction($this->getValueStoreDefault(), $this->getValuesInit($values));
+        $abs->setSubject($obj);
+        $this->debug->data->set($dataPath, $abs); // set early to allow recursive references to work
+
         $this->addAttributes($abs);
         $this->addDefinition($abs);
         $this->addExtends($abs);
@@ -313,19 +324,26 @@ class Definition
         }
 
         $abs->clean();
+
+        return $abs;
     }
 
     /**
      * Pull class definition from persistent cache
      *
-     * @param string $cacheKey Cache key for definition
+     * @param string          $cacheKey  Cache key for definition
+     * @param ReflectionClass $reflector ReflectionClass instance (for cache validation)
      *
      * @return ObjectAbstraction|null
      */
-    protected function getAbstractionFromCache($cacheKey)
+    protected function getAbstractionFromCache($cacheKey, ReflectionClass $reflector)
     {
         $valueStore = $this->debug->getCache('objectAbstractions')->get($cacheKey);
         if (!$valueStore) {
+            return null;
+        }
+        if ($valueStore['definition']['id'] !== ReflectionUtil::classId($reflector)) {
+            // class has changed - don't use cache
             return null;
         }
         // pulled from cache

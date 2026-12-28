@@ -13,14 +13,14 @@ use DateTimeZone;
 abstract class AbstractDateTimeFormatter
 {
     /** @var array<string,string> */
-    private static $icuToPhpMap = array(
+    private static $icuToPhpMap = array( // @phpcs:ignore SlevomatCodingStandard.Arrays.AlphabeticallySortedByKeys
         // Year
         'yyyy' => 'Y', 'yyy' => 'Y', 'y' => 'Y', // 2026
         'yy' => 'y',                             // 26
         // Month (L = standalone month in ICU)
         'MMMM' => 'F', 'LLLL' => 'F',   // September
         'MMM' => 'M', 'LLL' => 'M',     // Sep
-        'MM' => 'm', 'LL'=> 'm',        // 09
+        'MM' => 'm', 'LL' => 'm',        // 09
         'M' => 'n', 'L' => 'n',         // 9
         // Day of month
         'dd' => 'd',                    // 09
@@ -61,7 +61,7 @@ abstract class AbstractDateTimeFormatter
      * @param string                    $icuPattern ICU date/time format pattern
      * @param DateTimeZone|string|null  $timezone   Timezone for the formatted date
      *
-     * @return void
+     * @return string
      */
     public static function format($dateTime, $icuPattern, $timezone = null)
     {
@@ -93,7 +93,7 @@ abstract class AbstractDateTimeFormatter
      * 1. Single quotes (') escape literal text: In ICU, 'at' outputs the literal word at, and '' outputs a literal single quote '. In PHP date(), every literal letter must be escaped with a backslash (\a\t).
      * 2. Repeated letters form a single token: ICU groups identical consecutive letters (yyyy, MMM, dd), whereas PHP uses single characters (Y, M, d).
      *
-     * @param string $icuPattern
+     * @param string $icuPattern ICU datetime pattern
      *
      * @return string
      */
@@ -106,42 +106,66 @@ abstract class AbstractDateTimeFormatter
 
         for ($i = 0; $i < $length; $i++) {
             $char = $icuPattern[$i];
-
-            // Handle ICU single-quote escaping
-            if ($char === "'") {
-                if ($icuPattern[$i + 1] === "'") {
-                    // Two consecutive single quotes represent a literal single quote
-                    $phpFormat .= "'";
-                    $i++;
-                    continue;
-                }
-                $inQuotes = !$inQuotes;
-                continue;
+            switch (true) {
+                case $char === "'":
+                    $phpFormat .=  self::handleQuote($icuPattern, $i, $inQuotes);
+                    break;
+                case $inQuotes:
+                    // Escape any ASCII letter so PHP date() treats it as literal text
+                    $phpFormat .= \ctype_alpha($char) ? '\\' . $char : $char;
+                    break;
+                case \ctype_alpha($char) === false:
+                    $phpFormat .= $char;
+                    break;
+                default:
+                    $phpFormat .= self::icuTokenToPhpFormat($icuPattern, $i, $length);
+                    break;
             }
-
-            if ($inQuotes) {
-                // Escape any ASCII letter so PHP date() treats it as literal text
-                $phpFormat .= \ctype_alpha($char) ? '\\' . $char : $char;
-                continue;
-            }
-
-            if (\ctype_alpha($char) === false) {
-                // Punctuation, spaces, colons, slashes, etc.
-                $phpFormat .= $char;
-                continue;
-            }
-
-            // Group consecutive identical ASCII letters into one ICU token
-            $token = $char;
-            while ($i + 1 < $length && $icuPattern[$i + 1] === $char) {
-                $token .= $icuPattern[++$i];
-            }
-
-            $phpFormat .= isset(self::$icuToPhpMap[$token])
-                ? self::$icuToPhpMap[$token]
-                : \preg_replace('/([a-zA-Z])/', '\\\\$1', $token); // Escape unknown tokens as literal characters
         }
 
         return $phpFormat;
+    }
+
+    /**
+     * Handles ICU single-quote escaping.
+     *
+     * @param string $icuPattern ICU datetime pattern
+     * @param int    $index      Current pattern index
+     * @param bool   $inQuotes   Whether the current position is inside quoted text
+     *
+     * @return string
+     */
+    private static function handleQuote($icuPattern, &$index, &$inQuotes)
+    {
+        if ($icuPattern[$index + 1] === "'") {
+            // Two consecutive single quotes represent a literal single quote
+            $index++;
+            return "'";
+        }
+        $inQuotes = !$inQuotes;
+        return '';
+    }
+
+    /**
+     * Converts an ICU token to its PHP date() equivalent.
+     *
+     * @param string $icuPattern ICU datetime pattern
+     * @param int    $index      Current pattern index
+     * @param int    $length     Pattern length
+     *
+     * @return string
+     */
+    private static function icuTokenToPhpFormat($icuPattern, &$index, $length)
+    {
+        // Group consecutive identical ASCII letters into one ICU token
+        $char = $icuPattern[$index];
+        $token = $char;
+        while ($index + 1 < $length && $icuPattern[$index + 1] === $char) {
+            $token .= $icuPattern[++$index];
+        }
+
+        return isset(self::$icuToPhpMap[$token])
+            ? self::$icuToPhpMap[$token]
+            : \preg_replace('/([a-zA-Z])/', '\\\\$1', $token); // Escape unknown tokens as literal characters
     }
 }

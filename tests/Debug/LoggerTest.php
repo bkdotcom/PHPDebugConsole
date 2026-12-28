@@ -11,6 +11,7 @@ use bdk\PhpUnitPolyfill\ExpectExceptionTrait;
  *
  * @covers \bdk\Debug\LogEntry
  * @covers \bdk\Debug\Psr3\Logger
+ * @covers \bdk\Debug\Psr3\LoggerImplementation
  * @covers \bdk\Debug\ServiceProvider
  */
 class LoggerTest extends DebugTestFramework
@@ -22,7 +23,7 @@ class LoggerTest extends DebugTestFramework
         $this->helper->resetContainerValue('logger');
 
         $logger = $this->debug->logger;
-        $this->assertSame($this->debug, $logger->debug);
+        $this->assertInstanceOf('Psr\\Log\\LoggerInterface', $logger);
     }
 
     public function testLog()

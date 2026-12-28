@@ -27,7 +27,7 @@ class LogPhpVersionCheckTest extends DebugTestFramework
      */
     public function testVersions($version, array $expectedLogEntries)
     {
-        Reflection::propSet('bdk\Debug\Plugin\LogPhpVersionCheck', 'phpVersion', $version);
+        Reflection::propSet('bdk\Debug\Plugin\LogPhp', 'phpVersion', $version);
         $debug = $this->debug->getChannel('php', array(
             'channelIcon' => ':php:',
             'channelName' => 'php',

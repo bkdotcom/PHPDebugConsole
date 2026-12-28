@@ -94,9 +94,7 @@ class UnserializeLogBackwardsObject
             $values['scopeClass'] = null;
         }
         $values['__isUsed'] = true;
-        $values['methods'] = self::updateObjectMethods($values['methods'], true);
-        $values['phpDoc'] = self::updatePhpDoc($values['phpDoc']);
-        $values['properties'] = self::updateObjectProperties($values['properties'], true);
+        $values = self::updateCommonValues($values, true);
         if (
             isset($values['scopeClass'])
             && \in_array($values['scopeClass'], [
@@ -107,9 +105,47 @@ class UnserializeLogBackwardsObject
         ) {
             $values['scopeClass'] = null;
         }
+        return AbstractObject::buildValues(Definition::buildValues($values));
+    }
+
+    /**
+     * Update Definition or instance values
+     *
+     * @param array $values       Abstraction values
+     * @param bool  $isDefinition Whether we're updating definition or instance
+     *
+     * @return array
+     */
+    private static function updateCommonValues(array $values, $isDefinition = false)
+    {
+        $values['definition'] = self::updateDefinition($values['definition']);
+        $values['methods'] = self::updateObjectMethods($values['methods'], $isDefinition);
+        $values['phpDoc'] = self::updatePhpDoc($values['phpDoc']);
+        $values['properties'] = self::updateObjectProperties($values['properties'], $isDefinition);
         unset($values['debugMethod']);
         unset($values['traverseValues']);
-        return AbstractObject::buildValues(Definition::buildValues($values));
+        return $values;
+    }
+
+    /**
+     * Update class definition values (extensionName, fileName, startLine)
+     *
+     * @param array $values Key/Value pairs
+     *
+     * @return array
+     */
+    private static function updateDefinition(array $values)
+    {
+        $values = \array_merge(array(
+            'id' => null,
+        ), $values);
+        \ksort($values);
+        foreach ($values as $k => $v) {
+            if ($v === false) {
+                $values[$k] = null;
+            }
+        }
+        return $values;
     }
 
     /**
@@ -137,14 +173,18 @@ class UnserializeLogBackwardsObject
             $values['scopeClass'] = null;
         }
 
-        $values['methods'] = self::updateObjectMethods($values['methods']);
-        $values['phpDoc'] = self::updatePhpDoc($values['phpDoc']);
-        $values['properties'] = self::updateObjectProperties($values['properties']);
+        $values = self::updateCommonValues($values);
+
+        // $values['definition'] = self::updateDefinition($values['definition']);
+        // $values['methods'] = self::updateObjectMethods($values['methods']);
+        // $values['phpDoc'] = self::updatePhpDoc($values['phpDoc']);
+        // $values['properties'] = self::updateObjectProperties($values['properties']);
+
         $values = AbstractObject::buildValues($values);
 
-        unset($values['debugMethod']);
+        // unset($values['debugMethod']);
         unset($values['sort']);
-        unset($values['traverseValues']);
+        // unset($values['traverseValues']);
 
         return $values;
     }
@@ -199,21 +239,19 @@ class UnserializeLogBackwardsObject
      */
     private static function updateObjectMethod(array $info, $methodName, $isDefinition = false)
     {
-        if ($methodName === '__toString') {
-            $info['implements'] = 'Stringable';
-            $info['return']['type'] = 'string';
-        }
         $info = self::updateObjectInheritance($info);
         $info = Methods::buildValues($info);
-        $info['params'] = \array_map(static function ($paramInfo) {
-            $paramInfo = MethodParams::buildValues($paramInfo);
-            $paramInfo['name'] = \trim($paramInfo['name'], '&$.');
-            unset($paramInfo['constantName']); // v2.3
-            return $paramInfo;
-        }, \array_values($info['params']));
+
+        $info['return']['type'] = self::updateMethodReturnType($methodName, $info['return']['type']);
+
+        if ($methodName === '__toString') {
+            $info['implements'] = 'Stringable';
+        }
+        $info['params'] = \array_map([__CLASS__, 'updateObjectMethodParam'], \array_values($info['params']));
         $info['phpDoc'] = self::updatePhpDoc($info['phpDoc']);
         if (isset($info['phpDoc']['return'])) {
-            $info['return'] = $info['phpDoc']['return'];
+            $info['return']['desc'] = $info['phpDoc']['return']['desc'];
+            $info['return']['type']['phpDoc'] = $info['phpDoc']['return']['type'];
             unset($info['phpDoc']['return']);
         }
         if (isset($info['return']['desc']) === false) {
@@ -224,6 +262,55 @@ class UnserializeLogBackwardsObject
         }
         \ksort($info['return']);
         return $info;
+    }
+
+    /**
+     * Update method return type
+     *
+     * @param string $methodName Method name
+     * @param mixed  $type       Type info
+     *
+     * @return array
+     */
+    private static function updateMethodReturnType($methodName, $type)
+    {
+        if ($methodName === '__toString') {
+            return array(
+                'allowsNull' => false,
+                'php' => 'string',
+                'phpDoc' => null,
+            );
+        }
+        if (\is_array($type)) {
+            return $type;
+        }
+        return array(
+            'allowsNull' => null,
+            'php' => null,
+            'phpDoc' => $type,
+        );
+    }
+
+    /**
+     * Update method param
+     *
+     * @param array $paramInfo Method parameter info
+     *
+     * @return array
+     */
+    private static function updateObjectMethodParam(array $paramInfo)
+    {
+        $paramInfo = MethodParams::buildValues($paramInfo);
+        $paramInfo['name'] = \trim($paramInfo['name'], '&$.');
+        unset($paramInfo['constantName']); // v2.3
+        if (\is_array($paramInfo['type']) === false) {
+            $paramInfo['type'] = array(
+                'allowsNull' => false,
+                'php' => null,
+                'phpDoc' => $paramInfo['type'],
+            );
+        }
+        return $paramInfo;
     }
 
     /**
@@ -243,6 +330,13 @@ class UnserializeLogBackwardsObject
             $info['visibility'] = (array) $info['visibility'];
             if (isset($info['desc'])) {
                 $info['phpDoc']['desc'] = $info['desc'];
+            }
+            if (\is_array($info['type']) === false) {
+                $info['type'] = array(
+                    'allowsNull' => true,
+                    'php' => null,
+                    'phpDoc' => $info['type'],
+                );
             }
             if ($isDefinition) {
                 unset($info['scopeClass']);

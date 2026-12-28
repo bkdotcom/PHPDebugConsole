@@ -29,7 +29,8 @@ class ProxiedClassBuilder
     {
         $this->classDef = $classDef;
 
-        return 'use ' . __NAMESPACE__ . '\\ProxyTrait;' . "\n\n"
+        return '// id: ' . $classDef['hash'] . "\n\n"
+            . 'use ' . __NAMESPACE__ . '\\ProxyTrait;' . "\n\n"
             . \trim($this->buildClassSignature()) . "\n"
             . '{' . "\n"
             . $this->buildClassBody() . "\n"
